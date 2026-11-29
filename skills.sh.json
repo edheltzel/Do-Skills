@@ -117,8 +117,9 @@
     },
     {
       "title": "Project: Design",
-      "description": "Brand and media design - your own fonts, logos, and motion graphics videos.",
+      "description": "Brand and media design - your own fonts, logos, motion graphics videos, and editorial diagrams.",
       "skills": [
+        "do-diagram-design",
         "do-make-font",
         "do-make-logo",
         "do-make-motion"

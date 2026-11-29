@@ -92,7 +92,7 @@ Pay off only when a project uses that stack or product. Install into the project
 |-------|--------|----------|-------------|
 | [TypeScript](./skills/project/typescript/) | 4 | Language-wide TypeScript - standards, refactoring, and type-driven design. Install alongside frontend, backend, or tooling. | `do-parse-dont-validate`, `do-ts-standards`, `do-typescript-refactoring`, `do-write-typescript` |
 | [Frontend](./skills/project/frontend/) | 15 | Web frontend - Astro, CSS, React effects, design systems and their migration, tokens, component docs, landing pages, redesign audits, UI and code review, UX flows, and cleanup. | `do-astro`, `do-build-design-system`, `do-cleanup-web`, `do-component-docs`, `do-design-system`, `do-design-system-boss`, `do-landing-page`, `do-migrate-design-system`, `do-modern-css`, `do-no-use-effect`, `do-redesign`, `do-review-frontend`, `do-token-mapping`, `do-ui-review`, `do-ux-flow-plan` |
-| [Design](./skills/project/design/) | 3 | Brand and media design - your own fonts, logos, and motion graphics videos. | `do-make-font`, `do-make-logo`, `do-make-motion` |
+| [Design](./skills/project/design/) | 4 | Brand and media design - your own fonts, logos, motion graphics videos, and editorial diagrams. | `do-diagram-design`, `do-make-font`, `do-make-logo`, `do-make-motion` |
 | [Backend](./skills/project/backend/) | 1 | Backend engineering - Effect (TypeScript) services and code, and review for Effect, Go, Python, and Rust. | `do-backend` |
 | [Tooling](./skills/project/tooling/) | 3 | CLIs and lightweight tools - TypeScript CLI scaffolding, zero-dependency patterns, and performance profiling. | `do-create-cli`, `do-lean-ts-patterns`, `do-perf` |
 | [Swift](./skills/project/swift/) | 3 | Swift and Apple platforms - macOS desktop apps, iOS review, and cleanup. | `do-cleanup-swift`, `do-macos-swift-desktop`, `do-review-ios` |
@@ -160,7 +160,7 @@ Contributing: see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 
-WTFPL, except `skills/project/marketing/`, which is Apache-2.0 (see its [LICENSE](./skills/project/marketing/LICENSE)), and the design.how skills under `skills/project/frontend/` (`do-build-design-system`, `do-component-docs`, `do-design-system-boss`, `do-migrate-design-system`, `do-token-mapping`, `do-ui-review`) and `skills/project/design/` (`do-make-font`, `do-make-logo`, `do-make-motion`), which are MIT (see each folder's LICENSE).
+WTFPL, except `skills/project/marketing/`, which is Apache-2.0 (see its [LICENSE](./skills/project/marketing/LICENSE)), and the design.how skills under `skills/project/frontend/` (`do-build-design-system`, `do-component-docs`, `do-design-system-boss`, `do-migrate-design-system`, `do-token-mapping`, `do-ui-review`) and `skills/project/design/` (`do-make-font`, `do-make-logo`, `do-make-motion`), which are MIT (see each folder's LICENSE). `skills/project/design/do-diagram-design` is MIT from a different upstream (see its LICENSE).
 
 ---
 
@@ -178,3 +178,4 @@ Take a peek at [Matt Pocock Skills](https://github.com/mattpocock/skills) and [L
 `marketing` skills (renamed with the `uber-` prefix: `uber-ai-visibility`, `uber-competitor-analysis`, `uber-content-brief`, `uber-content-demand-finder`, `uber-keyword-research`, `uber-project-setup`, `uber-seo-action-plan`, `uber-seo-foundations`, `uber-site-audit`) are copied from [ubersuggest/seo-skills](https://github.com/ubersuggest/seo-skills) (Apache-2.0)
 `do-landing-page` and `do-redesign` are original to this repo. The ideas come from [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) and [elayadesign/redesign-skill](https://github.com/elayadesign/redesign-skill); nothing is copied, and no MIT grant is made (see [NOTICE.md](./skills/project/frontend/references/NOTICE.md))
 `do-build-design-system`, `do-component-docs`, `do-design-system-boss`, `do-migrate-design-system`, `do-token-mapping`, `do-ui-review` (renamed with the `do-` prefix), `do-make-font`, `do-make-logo` and `do-make-motion` (also renamed with the `do-` prefix) are copied from [arla6ka/design.how](https://github.com/arla6ka/design.how) `skills/` @ `1ce5304466db2ba47a7a7524603e86df77c702bd` (MIT)
+`do-diagram-design` (renamed with the `do-` prefix) is copied from [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) `skills/diagram-design` @ `795eec47fd376e5dda0b9e056a49520060cd2f13` (MIT)
