@@ -10,5 +10,5 @@ const parts = command.split(/(?<=\/)/);
 <div class="cmd">
   <span class="d" aria-hidden="true">$</span><code class="t"
     >{parts.map((part, i) => (i === 0 ? part : <><wbr />{part}</>))}</code
-  ><button class="cp" type="button" data-command={command}>Copy</button>
+  ><button class="cp" type="button" data-command={command}><span>Copy</span><span data-copied aria-hidden="true">Copied</span><span data-failed aria-hidden="true">Failed</span></button><span class="sr" role="status" aria-live="polite"></span>
 </div>

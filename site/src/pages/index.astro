@@ -109,14 +109,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <section id="safe" aria-labelledby="scope-title">
           <h2 id="scope-title">Install once, <span>then add stacks.</span></h2>
           <div class="pair">
-            <article class="sc">
+            <article class="sc tilt">
               <header><span class="scl">Global</span><span class="scn">{counts.global}</span></header>
               <h3>Useful in any repo</h3>
               <p class="scp">Review, planning, commits, docs. Install once per machine with <code>-g</code>.</p>
               <p class="grps">{globalGroups.map((g) => <code class="grp">{g}</code>)}</p>
               <Cmd command={installCommand} />
             </article>
-            <article class="sc">
+            <article class="sc tilt">
               <header><span class="scl">Project</span><span class="scn">{counts.project}</span></header>
               <h3>Pay off with one stack or product</h3>
               <p class="scp">Run from inside the project. Replace <code>&lt;group&gt;</code> with a group name.</p>
@@ -129,7 +129,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <h2 id="start-title">Start here</h2>
           <div class="shs">
             {starts.map((s, i) => (
-              <a class="sh" href={s.href}><span class="shn">{pad(i + 1)}</span><b>{s.title}</b><span class="shd">{s.text}</span><i aria-hidden="true">→</i></a>
+              <a class="sh tilt" href={s.href}><span class="shn">{pad(i + 1)}</span><b>{s.title}</b><span class="shd">{s.text}</span><i aria-hidden="true">→</i></a>
             ))}
           </div>
         </section>
@@ -144,21 +144,28 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <script>
   import '../scripts/hero.ts';
+  import '../scripts/tilt.ts';
 
   for (const button of document.querySelectorAll<HTMLButtonElement>('.cmd .cp')) {
     const command = button.dataset.command ?? '';
     const shown = button.parentElement?.querySelector('.t')?.textContent ?? '';
     if (shown !== command) throw new Error('install command mismatch');
+    const status = button.parentElement?.querySelector('[role="status"]');
+    let timer = 0;
     button.addEventListener('click', async () => {
+      window.clearTimeout(timer);
+      let state = 'copied';
       try {
         await navigator.clipboard.writeText(command);
-        button.textContent = 'Copied';
       } catch {
-        button.textContent = 'Failed';
+        state = 'failed';
       }
-      window.setTimeout(() => {
-        button.textContent = 'Copy';
-      }, 1200);
+      button.dataset.state = state;
+      if (status) status.textContent = state === 'copied' ? 'Copied to clipboard' : 'Copy failed';
+      timer = window.setTimeout(() => {
+        delete button.dataset.state;
+        if (status) status.textContent = '';
+      }, 1600);
     });
   }
 </script>
