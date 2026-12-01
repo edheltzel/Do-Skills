@@ -42,4 +42,4 @@ The look comes second. A `DESIGN.md` at the project root replaces the fallback o
 
 ## Where it fits
 
-The marketing-page skill in the frontend group. It hands components to [design-system](./design-system.md), an existing screen to [redesign](./redesign.md), and CSS mechanics to [modern-css](./modern-css.md). Original to this repo; the idea comes from [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills), with nothing copied. See the [notice](https://github.com/edheltzel/Do-Skills/blob/master/skills/project/frontend/references/NOTICE.md).
+The marketing-page skill in the frontend group. It hands components to [design-system](./design-system.md), an existing screen to [redesign](./redesign.md), and CSS mechanics to [Modern Web Guidance](./modern-web-guidance.md). Original to this repo; the idea comes from [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills), with nothing copied. See the [notice](https://github.com/edheltzel/Do-Skills/blob/master/skills/project/frontend/references/NOTICE.md).

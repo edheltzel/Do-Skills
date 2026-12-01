@@ -176,6 +176,11 @@ write_group_readme() {
         printf '```bash\nnpx skills add %s/skills/%s/%s%s\n```\n\n' "$REPO_URL" "$scope" "$group" "$([ "$scope" = global ] && echo ' -g')"
         printf 'One skill by exact name:\n\n'
         printf '```bash\nnpx skills add edheltzel/Do-Skills --skill=<skill-name>\n```\n\n'
+        if [ "$scope/$group" = project/frontend ]; then
+            printf '## Platform guidance\n\n'
+            printf 'Use `modern-web-guidance` for browser APIs, compatibility, performance, security and native components. Our other skills own design, framework conventions and delivery workflows; no duplicate lookup steps are needed. Whole-codebase `legacy-scan` is for explicit modernization requests, not routine UI review or changed-file cleanup.\n\n'
+            printf 'The vendored skill uses an exact npm package version. It needs Node.js 22+ and registry access on a cold cache. See [provenance and update policy](./modern-web-guidance/SOURCE.md); the local lock records content, not an npm runtime sandbox. Browser targets belong in each consuming project’s `AGENTS.md` under Browser Support.\n\n'
+        fi
         printf '## Skills\n\n| Skill | Description |\n|-------|-------------|\n'
         while IFS=$'\t' read -r name dir desc; do
             printf '| [`%s`](./%s/) | %s |\n' "$name" "$dir" "$(escape_cell "$desc")"

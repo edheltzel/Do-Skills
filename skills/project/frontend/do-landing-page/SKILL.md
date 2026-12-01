@@ -60,4 +60,4 @@ Footer carries privacy and terms. Ship a branded 404, a skip-to-content link, a 
 - Tokens and components: `do-design-system`.
 - An existing page that looks generic: `do-redesign`.
 - A whole site from scratch: `ensoul`, if installed.
-- CSS mechanics: `do-modern-css`.
+- CSS mechanics: `modern-web-guidance`.

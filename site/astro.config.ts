@@ -33,7 +33,7 @@ const nimbusConfig = defineNimbusConfig({
     ],
   },
   // Same-repo checkout of docs/ — not a second copy. Path is relative to site/.
-  sources: {
+  sources: process.env.DOCS_WORKTREE === "1" ? {} : {
     "do-skills": {
       repo: "..",
       ref: buildCommit,

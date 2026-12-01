@@ -6,7 +6,11 @@ Back to the [README](./README.md).
 
 Each skill lives in its own folder under a scope and a group. New original
 skills use the `do-` prefix for both the folder and frontmatter `name:`.
-For vendored skills, keep the exact names listed in the catalog.
+For vendored skills, keep the exact names listed in the catalog. Preserve their
+license and record the reviewed upstream commit and local changes in SOURCE.md.
+For `modern-web-guidance`, keep the CLI pinned to the reviewed exact npm version
+and update its local content hash in skills-lock.json; see its
+[source policy](./skills/project/frontend/modern-web-guidance/SOURCE.md).
 
 ```
 skills/<scope>/<group>/do-skill-name/SKILL.md

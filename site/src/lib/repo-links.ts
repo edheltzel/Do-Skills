@@ -1,4 +1,4 @@
-import { posix } from "node:path";
+import { posix, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { NimbusIntegrationOptions } from "@cloudflare/nimbus-docs";
 
@@ -19,19 +19,27 @@ const RELATIVE = /^(?![a-z][a-z0-9+.-]*:|\/|#)/i;
  */
 export function repoLinks(): HastPlugin {
   return ({ fileURL }) => {
-    const repoPath = fileURL && fileURLToPath(fileURL).match(SNAPSHOT_PATH)?.[1];
-    if (!repoPath) return null;
+    if (!fileURL) return null;
+    const filePath = fileURLToPath(fileURL);
+    const repoPath = filePath.match(SNAPSHOT_PATH)?.[1]
+      ?? relative(fileURLToPath(new URL("../../../", import.meta.url)), filePath);
+    if (!/^docs\/(global|project)\//.test(repoPath)) return null;
     return {
       name: "do-skills:repo-links",
       element: {
         filter: ["a"],
         visit(node) {
           const href = node.properties?.href;
+
           if (typeof href !== "string" || !RELATIVE.test(href)) return;
           const [, path = "", suffix = ""] = href.match(/^([^?#]*)(.*)$/) ?? [];
-          if (!path || /\.mdx?$/.test(path)) return;
+          if (!path) return;
           const target = posix.normalize(posix.join(posix.dirname(repoPath), path));
           if (target.startsWith("..")) return;
+          if (/^docs\/(global|project)\/.+\.mdx?$/.test(target)) {
+            const next = `/${target.slice(5).replace(/\.mdx?$/, "")}/${suffix}`;
+            return { ...node, properties: { ...node.properties, href: next } };
+          }
           const isDir = path.endsWith("/");
           const clean = target.replace(/\/$/, "");
           const hub = isDir ? clean.match(DOCS_DIR) : null;

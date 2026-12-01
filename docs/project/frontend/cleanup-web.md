@@ -62,7 +62,7 @@ before reviewing and reporting only through that lens:
   effects, event handlers over sync effects, `key`-resets.
 - **React performance** — component boundaries, `use client`/`use server`, data
   fetching, memoization.
-- **CSS** ([modern-css](./modern-css.md)) — native CSS over JS, logical
+- **CSS** ([Modern Web Guidance](./modern-web-guidance.md)) — native CSS over JS, logical
   properties, container queries, no legacy hacks.
 - **Comment hygiene** ([code-comments](../../global/core/code-comments.md)) — strip "what"
   comments and AI narration; keep "why".
@@ -81,5 +81,5 @@ the individual review skills it invokes are the per-topic standalones. It reache
 across [simplify](../../global/core/simplify.md),
 [adversarial-review](../../global/core/adversarial-review.md),
 [write-typescript](../typescript/write-typescript.md), [parse-dont-validate](../typescript/parse-dont-validate.md),
-[no-use-effect](./no-use-effect.md), [modern-css](./modern-css.md), and
+[no-use-effect](./no-use-effect.md), [Modern Web Guidance](./modern-web-guidance.md), and
 [code-comments](../../global/core/code-comments.md) so you don't have to run each by hand.

@@ -51,4 +51,4 @@ When `DESIGN.md` exists, audit against it. A choice it permits is not a finding,
 
 - A new landing page: `do-landing-page`.
 - New components or a `DESIGN.md`: `do-design-system`.
-- CSS mechanics: `do-modern-css`.
+- CSS mechanics: `modern-web-guidance`.

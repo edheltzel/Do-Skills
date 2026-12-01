@@ -42,4 +42,4 @@ Fixes run in order: font, color, states, layout, motion, the generic components,
 
 ## Where it fits
 
-The audit skill in the frontend group, paired with [landing-page](./landing-page.md), which builds the page this one would later critique. Both read the same visual system and defer to a project `DESIGN.md`. Original to this repo; the idea comes from [elayadesign/redesign-skill](https://github.com/elayadesign/redesign-skill), with nothing copied. See the [notice](https://github.com/edheltzel/Do-Skills/blob/master/skills/project/frontend/references/NOTICE.md).
+The audit skill in the frontend group, paired with [landing-page](./landing-page.md), which builds the page this one would later critique. Both read the same visual system and defer to a project `DESIGN.md`. [Modern Web Guidance](./modern-web-guidance.md) covers the browser APIs and compatibility behind those designs; it does not choose their look. Original to this repo; the idea comes from [elayadesign/redesign-skill](https://github.com/elayadesign/redesign-skill), with nothing copied. See the [notice](https://github.com/edheltzel/Do-Skills/blob/master/skills/project/frontend/references/NOTICE.md).
