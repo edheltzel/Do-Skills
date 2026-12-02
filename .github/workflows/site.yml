@@ -24,6 +24,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm run check:links
+      - run: npm run check:platform-migration
       - run: npm run contrast
       - run: npm run flash
       - run: npm run install-box

@@ -33,6 +33,12 @@ that build. Set `SITE_URL` for a production origin; the default is
 The docs are read from the checkout's `HEAD` commit. A checkout without a
 resolvable commit fails the build. Commit a docs edit before previewing it locally.
 
+The retired `/project/frontend/modern-css/` route redirects to
+`/project/frontend/modern-web-guidance/` so existing bookmarks still work.
+Cloudflare Pages also redirects the old `index.md` and `index.mdx` downloads
+through `public/_redirects`; `npm run check:platform-migration` verifies them
+after a build.
+
 ## Checks
 
 ```bash

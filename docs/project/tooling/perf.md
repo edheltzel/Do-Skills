@@ -38,7 +38,7 @@ slim down, find memory leaks, benchmark before and after, or produce a
 performance report.
 
 Reach for it when the claim has to survive review. For CSS technique choice
-while fixing a named rule, use [modern-css](../frontend/modern-css.md). For component
+while fixing a named rule, use [Modern Web Guidance](../frontend/modern-web-guidance.md). For component
 tokens after the measurement, use [design-system](../frontend/design-system.md) — it is
 not a required step of this loop.
 

@@ -46,7 +46,7 @@ npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project
 
 For example, in a React or Astro site, run the two `typescript` and `frontend` commands from the site's root.
 
-To install a specific skill, use its exact listed name. Names carry the `do-` prefix, except `anatomy`, which keeps its upstream name, and the Ubersuggest marketing skills, which carry `uber-`:
+To install a specific skill, use its exact listed name. Original skills carry the `do-` prefix. Vendored skills such as `anatomy` and `modern-web-guidance` keep their upstream names; Ubersuggest marketing skills carry `uber-`:
 
 ```bash
 npx skills add edheltzel/Do-Skills --skill=<skill-name>
@@ -91,7 +91,7 @@ Pay off only when a project uses that stack or product. Install into the project
 | Group | Skills | Coverage | Skill names |
 |-------|--------|----------|-------------|
 | [TypeScript](./skills/project/typescript/) | 4 | Language-wide TypeScript - standards, refactoring, and type-driven design. Install alongside frontend, backend, or tooling. | `do-parse-dont-validate`, `do-ts-standards`, `do-typescript-refactoring`, `do-write-typescript` |
-| [Frontend](./skills/project/frontend/) | 15 | Web frontend - Astro, CSS, React effects, design systems and their migration, tokens, component docs, landing pages, redesign audits, UI and code review, UX flows, and cleanup. | `do-astro`, `do-build-design-system`, `do-cleanup-web`, `do-component-docs`, `do-design-system`, `do-design-system-boss`, `do-landing-page`, `do-migrate-design-system`, `do-modern-css`, `do-no-use-effect`, `do-redesign`, `do-review-frontend`, `do-token-mapping`, `do-ui-review`, `do-ux-flow-plan` |
+| [Frontend](./skills/project/frontend/) | 15 | Web frontend - Astro, CSS, React effects, design systems and their migration, tokens, component docs, landing pages, redesign audits, UI and code review, UX flows, and cleanup. | `do-astro`, `do-build-design-system`, `do-cleanup-web`, `do-component-docs`, `do-design-system`, `do-design-system-boss`, `do-landing-page`, `do-migrate-design-system`, `do-no-use-effect`, `do-redesign`, `do-review-frontend`, `do-token-mapping`, `do-ui-review`, `do-ux-flow-plan`, `modern-web-guidance` |
 | [Design](./skills/project/design/) | 4 | Brand and media design - your own fonts, logos, motion graphics videos, and editorial diagrams. | `do-diagram-design`, `do-make-font`, `do-make-logo`, `do-make-motion` |
 | [Backend](./skills/project/backend/) | 1 | Backend engineering - Effect (TypeScript) services and code, and review for Effect, Go, Python, and Rust. | `do-backend` |
 | [Tooling](./skills/project/tooling/) | 3 | CLIs and lightweight tools - TypeScript CLI scaffolding, zero-dependency patterns, and performance profiling. | `do-create-cli`, `do-lean-ts-patterns`, `do-perf` |

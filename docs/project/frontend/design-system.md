@@ -40,7 +40,7 @@ screen-reader behavior. Pass `route:`/`mood:`/`name:`/`framework:` or ask for
 `DESIGN.md` / a style guide to run the spec loop instead. That loop does not
 run just because a `.tsx` file is open. For a new marketing page, use [landing-page](./landing-page.md). For an
 existing screen that looks generic, use [redesign](./redesign.md). For raw CSS
-techniques, use [modern-css](./modern-css.md).
+techniques, use [Modern Web Guidance](./modern-web-guidance.md).
 
 ## The patterns it enforces
 
@@ -67,6 +67,6 @@ techniques, use [modern-css](./modern-css.md).
 ## Where it fits
 
 A reach-for-it-anytime standalone for component work that sits above
-[modern-css](./modern-css.md) and pairs with
+[Modern Web Guidance](./modern-web-guidance.md) and pairs with
 [write-typescript](../typescript/write-typescript.md) for prop types like
 discriminated unions. The spec loop is the same skill, not a second install.

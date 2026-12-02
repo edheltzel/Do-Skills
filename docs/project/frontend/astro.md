@@ -31,7 +31,7 @@ Type `/do-astro`, or the agent reaches for it when you mention `.astro` files,
 Astro config, SSG, islands, content collections, or deploying an Astro site.
 
 Reach for it while building or deploying with Astro. For CSS techniques inside
-those pages, use [modern-css](./modern-css.md). For reusable UI components and
+those pages, use [Modern Web Guidance](./modern-web-guidance.md). For reusable UI components and
 tokens, use [design-system](./design-system.md). For a frontend review pass, use
 [review-frontend](./review-frontend.md).
 

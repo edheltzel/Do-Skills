@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "typecheck": "astro check",
     "check:links": "node scripts/check-links.mjs",
+    "check:platform-migration": "node scripts/check-platform-migration.mjs",
     "contrast": "node scripts/contrast.mjs",
     "flash": "node scripts/flash.mjs",
     "install-box": "node scripts/install-box.mjs"

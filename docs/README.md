@@ -10,3 +10,8 @@ for the promotion rule and the [skill catalog](../README.md#available-skills) fo
 Group descriptions live in [`skills.sh.json`](../skills.sh.json).
 
 To add or update a page, follow [`.agents/writing-docs.md`](../.agents/writing-docs.md).
+See the [site guide](../site/README.md) for building and link checks.
+
+For frontend work, [Modern Web Guidance](./project/frontend/modern-web-guidance.md)
+owns browser-platform mechanics and compatibility. Our design-system, framework
+and delivery skills keep their own roles.

@@ -19,7 +19,7 @@ const RELATIVE = /^(?![a-z][a-z0-9+.-]*:|\/|#)/i;
  */
 export function repoLinks(): HastPlugin {
   return ({ fileURL }) => {
-    const repoPath = fileURL && fileURLToPath(fileURL).match(SNAPSHOT_PATH)?.[1];
+    const repoPath = fileURL && fileURLToPath(fileURL).replaceAll("\\", "/").match(SNAPSHOT_PATH)?.[1];
     if (!repoPath) return null;
     return {
       name: "do-skills:repo-links",

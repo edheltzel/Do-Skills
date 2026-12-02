@@ -27,7 +27,7 @@ Each skill below represents a review lens. Every lens gets its own sub-agent.
 | Type-driven design | `parse-dont-validate` | Push checks into types; make invalid states unrepresentable; branded types where warranted |
 | React effects | `no-use-effect` | Derived state over effects, event handlers over sync effects, `key`-resets over effect-driven resets, `useSyncExternalStore` over manual subscriptions |
 | React performance | `vercel-react-best-practices` | Component boundaries, `use client` / `use server` placement, data fetching patterns, bundle impact, memoization |
-| CSS | `modern-css` | Native CSS over JS workarounds, logical properties, container queries, modern selectors, no legacy hacks |
+| CSS | `modern-web-guidance` | Native CSS, logical properties, container queries, modern selectors and browser compatibility within changed files only; no whole-codebase legacy scan |
 | Comment hygiene | `code-comments` | Strip "what" comments and AI narration; keep "why" comments only |
 | Correctness | `adversarial-review` | Behavior changes, dropped guards or edge cases, async/effect timing, server/client boundary, stale callers — bugs the session introduced |
 

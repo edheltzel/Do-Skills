@@ -21,7 +21,10 @@ Keep the canonical Markdown suitable for both:
 - **Links are repo-relative.** Within a group, link `./<name>.md`. To another
   group in the same scope, `../<group>/<name>.md`. To the other scope,
   `../../<scope>/<group>/<name>.md`. Link the skill's own source as the GitHub
-  tree URL (below). A relative link that resolves on GitHub is correct.
+  tree URL (below). A relative link that resolves on GitHub is correct. After a rename or retirement,
+  update sibling and cross-group links and preserve published URLs with a website
+  redirect. The site build reads committed HEAD; commit, then run
+  `npm run build` and `npm run check:links` from `site/`.
 - The **docs path is organisation only** — it mirrors the skill folder, but the
   page is about the skill, not the folder.
 
@@ -29,6 +32,8 @@ The `--skill=` value and the `[Source]` URL use the skill's full **directory
 name**, including a `do-` prefix when it has one; the docs **filename** drops
 that prefix (e.g. dir `do-git-worktree` → file `git-worktree.md`,
 `--skill=do-git-worktree`, Source `.../skills/global/workflow/do-git-worktree`).
+
+For `modern-web-guidance`, the Source button links to the original Google Developer documentation at `https://developer.chrome.com/docs/modern-web-guidance`. Keep the vendored source and provenance links separate.
 
 ## Page template
 

@@ -7,3 +7,6 @@
 2026-11-25 Wire a learnings step (do-docs) into do-it and make do-plan read learnings +doskills dep:loop-group note:docs/plans/research/2026-11-25-loop-comparison.md
 2026-11-25 Add a UI browser check and a small-diff review lane to do-work +doskills dep:loop-group note:docs/plans/research/2026-11-25-loop-comparison.md
 2026-11-25 Add a /do-it land merge grant +doskills dep:loop-group note:docs/plans/research/2026-11-25-loop-comparison.md
+x 2026-11-30 2026-11-30 Adopt pinned Modern Web Guidance and retire do-modern-css +doskills id:mwg-adoption report:docs/project/frontend/modern-web-guidance.md
+x 2026-11-30 2026-11-30 Sync all Modern Web Guidance docs and website links +doskills id:mwg-docs report:docs/project/frontend/modern-web-guidance.md
+x 2026-12-01 2026-12-01 Point Modern Web Guidance Source button to original Google docs +doskills
