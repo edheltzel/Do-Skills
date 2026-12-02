@@ -5,14 +5,16 @@ description: >-
   todo.txt tasks that have proof, archive finished plans, superseded handoffs
   and older regroup files, and list merged worktrees and branches. Use when
   the user says cleanup, clean up, tidy up, sync todos, or archive old plans.
-  Dry run first; moves files into archive/ folders and never deletes. NOT FOR
+  Dry run first; moves files into archive/ folders. Regroup files are the
+  exception: only the last five check-ins per scope stay in
+  docs/plans/regroups/, and older ones are removed with trash. NOT FOR
   a status check (`do-regroup`, if installed) or writing a handoff
   (`do-handoff`, if installed).
 ---
 
 # Cleanup
 
-Bring `todo.txt`, plans, handoffs, and regroup files in line with what is merged, and move finished records out of the way. Every change needs evidence. Nothing is deleted: finished files move to an `archive/` folder beside them, so git history and search still find them.
+Bring `todo.txt`, plans, handoffs, and regroup files in line with what is merged, and move finished records out of the way. Every change needs evidence. Nothing is deleted: finished files move to an `archive/` folder beside them, so git history and search still find them. Regroup files are the exception: only the last five check-ins per scope stay, and older ones are removed with `trash`.
 
 ## Scope
 
@@ -46,7 +48,7 @@ Anything that looks done but lacks that proof stays open and goes on the **Needs
 
 ## 3. Plans
 
-Plans live in the plans directory the project `AGENTS.md` names, else `docs/plans/`, with their `.human.md` pair. The `research/` and `handoffs/` folders are not plans.
+Plans live in the plans directory the project `AGENTS.md` names, else `docs/plans/`, with their `.human.md` pair. The `research/`, `handoffs/`, and `regroups/` folders are not plans.
 
 - **Finished.** Every implementation unit's `Done when` and `Verify` is met on the default branch (a merged PR that delivers the units, or the checks passing there), and no line in its `## todo.txt` section is still open. An empty or all-done todo section alone is not enough. Move the plan and its `.human.md` pair to `archive/` inside that plans directory with `git mv`.
 - **Open.** Leave it in place. You may tick a step that has the same hard evidence as step 2. Never rewrite its goal, steps, or decisions.
@@ -60,11 +62,15 @@ Handoffs live in the handoff directory the project `AGENTS.md` names, else `docs
 
 ## 5. Regroup files
 
-Regroup files are `regroup/*.md` with their `.human.md` pair. Group them by scope. `do-regroup` names every file `YYYY-MM-DD-regroup-status-check[-N].md`; older files may use `regroup-all` or `regroup-<project-slug>`. Read the scope from the file's `Scope:` header line. For files without one, use the filename only when it names the scope (`regroup-all`, `regroup-<project-slug>`); leave any other file in place. In each group, keep the newest file (latest date, then highest `-N` suffix) and its pair in `regroup/`. Move every older one to `regroup/archive/` with `git mv`. `do-regroup` reads the archive when `regroup/` has no earlier file, so history stays reachable.
+Live regroup files are `docs/plans/regroups/*.md` with their `.human.md` pair. If the project `AGENTS.md` names another plans directory, look in `<plans>/regroups/` instead. `do-regroup` names every file `YYYY-MM-DD-regroup-status-check[-N].md` or `YYYY-MM-DD-regroup-<project-slug>[-N].md`; older files may use `regroup-all`. Read the scope from the file's `Scope:` header line. For files without one, use the filename only when it names the scope (`regroup-all`, `regroup-<project-slug>`); leave any other file in place.
+
+Group by scope. Order each group by filename date, then numeric suffix (none, then `-2`, then `-3`). Keep the newest five check-ins, each an agent file plus its `.human.md` pair. Remove every older check-in of that scope with `trash`, both files. Never `git mv` them into an archive: `do-regroup` keeps only the last five and does not read an archive.
+
+Also look in the old `regroup/` and `regroup/archive/` directories. Move the newest five check-ins per scope that are not already in `docs/plans/regroups/` into it with `git mv`, then `trash` the rest. If the destination name already exists, leave that row blocked.
 
 ## Moving a file
 
-Before any move, find live references to the file: `grep` the repo for its path and file name (READMEs, other docs, `note:` and `report:` tags in `todo.txt` and `done.txt`). Update each to the archive path in the same apply, and rewrite the moved file's own relative links (anchors kept) so they still resolve from `archive/`, or list the move as blocked when a reference cannot be updated. Never move onto an existing archive file: if the destination exists, list the row as blocked.
+Before any move or removal, find live references to the file: `grep` the repo for its path and file name (READMEs, other docs, `note:` and `report:` tags in `todo.txt` and `done.txt`). For a move, update each to the archive path in the same apply, and rewrite the moved file's own relative links (anchors kept) so they still resolve from `archive/`, or list the move as blocked when a reference cannot be updated. Never move onto an existing archive file: if the destination exists, list the row as blocked. For a regroup check-in past the last five, do not rewrite references: list each one in the row, then remove the file with `trash`. Git history still has it.
 
 ## 6. Worktrees and branches
 
@@ -78,10 +84,10 @@ Default is a dry run: make no change, print one table, then the Needs you list.
 |---|---|---|---|
 | todo.txt | `doskills#4` Re-pin do-skills | close, archive | `report:` path on master |
 | plans | `2026-11-19-drop-gitbutler.md` | move to `docs/plans/archive/` | all todo lines done |
-| regroup | `2026-11-22-regroup-doskills.md` | move to `regroup/archive/` | newer `2026-11-23` file |
+| regroup | `2026-11-22-regroup-doskills.md` | trash | past the last 5 in `docs/plans/regroups/` |
 | worktrees | `.worktrees/x` (`feat/x`) | remove on yes | PR #70 merged, clean |
 
-Apply on the user's yes, or straight away when they said `apply`. Moves use `git mv` so they stage as renames; a file git does not track moves with `mv` into the same archive folder. Never use `rm`; when a file must leave the repo, use `trash`.
+Apply on the user's yes, or straight away when they said `apply`. Moves use `git mv` so they stage as renames; a file git does not track moves with `mv` into the same archive folder. Never use `rm`. Regroup check-ins past the last five leave with `trash`; so does any other file that must leave the repo.
 
 After applying, re-run the dry run and show it: every row should be gone or marked done. This skill never commits. Hand the result to `do-commit`, if installed, with one line: `chore(cleanup): archive finished records and close landed tasks`.
 
