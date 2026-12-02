@@ -68,7 +68,7 @@ npx -y modern-web-guidance@1.0.3 legacy-scan <path> --json
 
 - **Runner & Permissions**: Prefer `pnpx` over `npx` if `pnpm` is available (`pnpx` does not use `-y`); on Windows, use `npx.cmd`. When requesting tool permissions, allowlist `npx -y modern-web-guidance@1.0.3 *` (or `pnpx modern-web-guidance@1.0.3 *`) specifically, never bare `npx *` or `pnpx *`.
 - **Sandboxes & Network**: Fetching `modern-web-guidance` requires outbound network access. In sandboxed or approval-gated environments (e.g., Codex, Claude Code), **proactively request approval/allowlisting with network access BEFORE the first execution** to avoid timeouts, and set `NPM_CONFIG_CACHE=/tmp/npm-cache` if `~/.npm` is read-only.
-- **Offline**: If the command hangs due to being offline, retry with `npx --offline …`.
+- **Offline**: If the command hangs due to being offline, retry with `npx --offline …`. If the command and offline retry cannot run, report the CLI limitation and consult official platform documentation against the project’s Browser Support policy. Do not invent retrieved guidance or claim the search succeeded.
 
 ## Guidelines
 

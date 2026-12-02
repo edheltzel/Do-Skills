@@ -45,6 +45,7 @@ To verify those same edits in the static output:
 DOCS_WORKTREE=1 npm run typecheck
 DOCS_WORKTREE=1 npm run build
 npm run check:links
+npm run check:platform-migration
 npm run preview
 ```
 
@@ -52,6 +53,9 @@ This mode reads the canonical `../docs/` files directly, without creating a copy
 or changing the default production source. Leave `DOCS_WORKTREE` unset in CI and
 Cloudflare Pages. The retired `/project/frontend/modern-css/` route redirects to
 `/project/frontend/modern-web-guidance/` so existing bookmarks still work.
+Cloudflare Pages also redirects the old `index.md` and `index.mdx` downloads
+through `public/_redirects`. Worktree loading normalizes page links before
+Nimbus prepares HTML, Markdown and MDX, without changing the canonical files.
 
 ## Checks
 

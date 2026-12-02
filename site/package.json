@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "typecheck": "astro check",
     "check:links": "node scripts/check-links.mjs",
+    "check:platform-migration": "node scripts/check-platform-migration.mjs",
     "contrast": "node scripts/contrast.mjs",
     "flash": "node scripts/flash.mjs",
     "install-box": "node scripts/install-box.mjs"
@@ -36,9 +37,12 @@
     "@astrojs/language-server": "2.16.13",
     "@astrojs/markdown-satteri": "0.4.7",
     "@tailwindcss/vite": "^4.1.4",
+    "mdast-util-gfm": "3.1.0",
+    "mdast-util-to-markdown": "2.1.2",
     "pagefind": "^1.5.2",
     "playwright-core": "^1.64.1",
     "pngjs": "^7.0.0",
+    "satteri": "0.10.5",
     "tailwindcss": "^4.1.4",
     "typescript": "^5.8.3"
   }

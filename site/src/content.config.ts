@@ -1,8 +1,11 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
-import { docsCollection } from "@cloudflare/nimbus-docs/content";
+import { docsCollection, withNimbusMarkdown } from "@cloudflare/nimbus-docs/content";
 import { readFile } from "node:fs/promises";
 import { createSatteriMarkdownProcessor } from "@astrojs/markdown-satteri";
+import { glob } from "astro/loaders";
+import { fileURLToPath } from "node:url";
+import { normalizeWorktreeMarkdown } from "./lib/worktree-markdown";
 
 const options = {
   pattern: "{global,project}/**/*.md",
@@ -25,13 +28,22 @@ export const collections = {
 
 function configureWorktreeDocs(worktree: boolean, docs: ReturnType<typeof docsCollection>) {
   if (!worktree) return;
-  const load = docs.loader.load.bind(docs.loader);
-  docs.loader = {
-    ...docs.loader,
+  const loader = glob({ base: "../docs", pattern: options.pattern });
+  docs.loader = withNimbusMarkdown({
+    name: "worktree-docs",
     async load(context) {
       const processor = await createSatteriMarkdownProcessor({ syntaxHighlight: false });
-      await load({
+      await loader.load({
         ...context,
+        store: {
+          ...context.store,
+          set(entry) {
+            const body = entry.body && entry.filePath
+              ? normalizeWorktreeMarkdown(entry.body, fileURLToPath(new URL(entry.filePath, context.config.root)))
+              : entry.body;
+            return context.store.set({ ...entry, body });
+          },
+        },
         parseData: async (props) => {
           if (props.data.title !== undefined || !props.filePath) return context.parseData(props);
           const { metadata } = await processor.render(await readFile(props.filePath, "utf8"));
@@ -45,5 +57,5 @@ function configureWorktreeDocs(worktree: boolean, docs: ReturnType<typeof docsCo
         },
       });
     },
-  };
+  });
 }

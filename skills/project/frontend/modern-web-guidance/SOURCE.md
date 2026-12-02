@@ -2,7 +2,7 @@
 
 Vendored from [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) at commit `9eb7c2884b645e85d6da1731fcaa96f5146f01a6`. Original path: `skills/modern-web-guidance/SKILL.md`. Apache-2.0; see LICENSE.
 
-Local modifications: added a distribution notice and pinned all npm commands use `modern-web-guidance@1.0.3` instead of `@latest`. The upstream skill-version marker is preserved.
+Local modifications: added a distribution notice and an explicit official-documentation fallback when the CLI is unavailable, and pinned all npm commands use `modern-web-guidance@1.0.3` instead of `@latest`. The upstream skill-version marker is preserved.
 
 Package integrity reported by npm: `sha512-X9X/4ML15R05w8kYqc29x8h2ctlKqczLQOeTULnPIM5gTpvuYi0shE4jq1NAsMgJmQaZNX/2HAgXpjcjafIOrg==`. This is a provenance record, not an additional execution-time integrity check.
 
