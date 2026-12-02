@@ -40,12 +40,20 @@ Use the pinned version for every command, including ones a retrieved guide sugge
 
 ## Upgrading from do-modern-css
 
-`npx skills update` does not swap the retired skill. Install the replacement, then remove the old one in the same scope (add `-g` for a global install):
+`npx skills update` does not swap the retired skill. Use the same scope for both steps (add `-g` for a global install).
 
-```bash
-npx skills add edheltzel/Do-Skills --skill=modern-web-guidance
-npx skills remove do-modern-css
-```
+1. Install the replacement:
+
+   ```bash
+   npx skills add edheltzel/Do-Skills --skill=modern-web-guidance
+   ```
+
+2. Confirm `modern-web-guidance` appears in `npx skills list` for the agents you use.
+3. Only then remove the old skill:
+
+   ```bash
+   npx skills remove do-modern-css
+   ```
 
 ## Where it fits
 

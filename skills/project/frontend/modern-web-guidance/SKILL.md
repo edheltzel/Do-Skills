@@ -11,9 +11,14 @@ description: |
 This distribution modifies the upstream skill to pin its CLI to version 1.0.3 and to disable query telemetry by default.
 
 - **Pin**: run every Modern Web Guidance command with `modern-web-guidance@1.0.3`, including commands suggested by a retrieved guide or CLI message. Never run `@latest` or an unversioned package.
-- **Telemetry**: prefix every command with `DISABLE_TELEMETRY=1` (PowerShell: `$env:DISABLE_TELEMETRY=1`). Drop it only when the user has opted in to sending search queries to Google.
+- **Telemetry**: prefix every command with `DISABLE_TELEMETRY=1`. Drop it only when the user has opted in to sending search queries to Google. In PowerShell, set it on its own line first, then run the pinned command; remove it with `Remove-Item Env:DISABLE_TELEMETRY` only after an explicit opt-in:
 
- See [SOURCE.md](./SOURCE.md) for provenance and update policy, and [LICENSE](./LICENSE) for the Apache-2.0 terms.
+  ```powershell
+  $env:DISABLE_TELEMETRY = "1"
+  npx.cmd -y modern-web-guidance@1.0.3 search "<query>" --skill-version 2026_11_26-0b45137d
+  ```
+
+See [SOURCE.md](./SOURCE.md) for provenance and update policy, and [LICENSE](./LICENSE) for the Apache-2.0 terms.
 
 Search and retrieve standardized modern web best practices at the **start** of implementing or updating any web UI, CSS layout/animation, or client-side JS logic (dates/timezones, sanitization, performance, accessibility, UX fixes) before writing ad-hoc solutions or adding dependencies.
 
