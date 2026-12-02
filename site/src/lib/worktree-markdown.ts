@@ -1,26 +1,33 @@
-import { posix, relative } from "node:path";
+import { entryRouteKey } from "@cloudflare/nimbus-docs/runtime";
+import type { LoaderContext } from "astro/loaders";
+import { glob } from "astro/loaders";
 import { fileURLToPath } from "node:url";
-import { toMarkdown } from "mdast-util-to-markdown";
-import { markdownToMdast } from "satteri";
-import { gfmToMarkdown } from "mdast-util-gfm";
 
-type MarkdownNode = ReturnType<typeof markdownToMdast>;
-
-export function normalizeWorktreeMarkdown(body: string, filePath: string) {
-  const repoPath = relative(fileURLToPath(new URL("../../../", import.meta.url)), filePath);
-  const tree = markdownToMdast(body);
-  let changed = false;
-  const visit = (node: MarkdownNode) => {
-    if ((node.type === "link" || node.type === "definition") && node.url && !/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(node.url)) {
-      const [, path = "", suffix = ""] = node.url.match(/^([^?#]*)(.*)$/) ?? [];
-      const target = posix.normalize(posix.join(posix.dirname(repoPath), path));
-      if (/^docs\/(global|project)\/.+\.mdx?$/.test(target)) {
-        node.url = `/${target.slice(5).replace(/\.mdx?$/, "")}/${suffix}`;
-        changed = true;
-      }
-    }
-    if ("children" in node) node.children.forEach(visit);
-  };
-  visit(tree);
-  return changed ? toMarkdown(tree, { extensions: [gfmToMarkdown()] }) : body;
+export async function loadWorktreeRoutes(context: LoaderContext) {
+  const routes = new Map<string, string>();
+  await glob({ base: "../docs", pattern: "{global,project}/**/*.md", retainBody: false, deferRender: true }).load({
+    ...context,
+    watcher: undefined,
+    parseData: async (props) => props.data,
+    meta: { get: () => undefined, set() { }, delete() { }, has: () => false },
+    store: {
+      get: () => undefined,
+      entries: () => [],
+      values: () => [],
+      keys: () => [],
+      has: () => false,
+      clear() { },
+      delete() { },
+      addModuleImport() { },
+      set(entry) {
+        if (entry.filePath) {
+          const path = fileURLToPath(new URL(entry.filePath, context.config.root)).replaceAll("\\", "/");
+          const route = entryRouteKey(String(entry.id));
+          routes.set(path, route ? `/${route}/` : "/");
+        }
+        return true;
+      },
+    },
+  });
+  return routes;
 }

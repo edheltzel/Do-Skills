@@ -22,7 +22,7 @@ export function repoLinks(): HastPlugin {
     if (!fileURL) return null;
     const filePath = fileURLToPath(fileURL);
     const repoPath = filePath.match(SNAPSHOT_PATH)?.[1]
-      ?? relative(fileURLToPath(new URL("../../../", import.meta.url)), filePath);
+      ?? relative(fileURLToPath(new URL("../../../", import.meta.url)), filePath).replaceAll("\\", "/");
     if (!/^docs\/(global|project)\//.test(repoPath)) return null;
     return {
       name: "do-skills:repo-links",
@@ -33,13 +33,9 @@ export function repoLinks(): HastPlugin {
 
           if (typeof href !== "string" || !RELATIVE.test(href)) return;
           const [, path = "", suffix = ""] = href.match(/^([^?#]*)(.*)$/) ?? [];
-          if (!path) return;
+          if (!path || /\.mdx?$/.test(path)) return;
           const target = posix.normalize(posix.join(posix.dirname(repoPath), path));
           if (target.startsWith("..")) return;
-          if (/^docs\/(global|project)\/.+\.mdx?$/.test(target)) {
-            const next = `/${target.slice(5).replace(/\.mdx?$/, "")}/${suffix}`;
-            return { ...node, properties: { ...node.properties, href: next } };
-          }
           const isDir = path.endsWith("/");
           const clean = target.replace(/\/$/, "");
           const hub = isDir ? clean.match(DOCS_DIR) : null;

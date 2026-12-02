@@ -1,11 +1,12 @@
-import { defineCollection } from "astro:content";
-import { z } from "astro/zod";
-import { docsCollection, withNimbusMarkdown } from "@cloudflare/nimbus-docs/content";
-import { readFile } from "node:fs/promises";
 import { createSatteriMarkdownProcessor } from "@astrojs/markdown-satteri";
+import { docsCollection, withNimbusMarkdown } from "@cloudflare/nimbus-docs/content";
 import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+import { defineCollection } from "astro:content";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { normalizeWorktreeMarkdown } from "./lib/worktree-markdown";
+import { normalizeWorktreeHtml, normalizeWorktreeMarkdown } from "./lib/normalize-doc-links.js";
+import { loadWorktreeRoutes } from "./lib/worktree-markdown";
 
 const options = {
   pattern: "{global,project}/**/*.md",
@@ -33,15 +34,20 @@ function configureWorktreeDocs(worktree: boolean, docs: ReturnType<typeof docsCo
     name: "worktree-docs",
     async load(context) {
       const processor = await createSatteriMarkdownProcessor({ syntaxHighlight: false });
+      const routes = await loadWorktreeRoutes(context);
       await loader.load({
         ...context,
         store: {
           ...context.store,
           set(entry) {
             const body = entry.body && entry.filePath
-              ? normalizeWorktreeMarkdown(entry.body, fileURLToPath(new URL(entry.filePath, context.config.root)))
+              ? normalizeWorktreeMarkdown(entry.body, fileURLToPath(new URL(entry.filePath, context.config.root)), routes)
               : entry.body;
-            return context.store.set({ ...entry, body });
+            const rendered = entry.rendered && entry.filePath ? {
+              ...entry.rendered,
+              html: normalizeWorktreeHtml(entry.rendered.html, fileURLToPath(new URL(entry.filePath, context.config.root)), routes),
+            } : entry.rendered;
+            return context.store.set({ ...entry, body, rendered });
           },
         },
         parseData: async (props) => {
