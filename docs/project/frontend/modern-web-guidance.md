@@ -48,7 +48,7 @@ Use the pinned version for every command, including ones a retrieved guide sugge
    npx skills add edheltzel/Do-Skills --skill=modern-web-guidance
    ```
 
-2. Confirm `modern-web-guidance` appears in `npx skills list` for the agents you use.
+2. Confirm `modern-web-guidance` is listed for every agent that has `do-modern-css`, in the same scope you are about to remove from: `npx skills list` for a project install, `npx skills list -g` for a global one. A copy in the other scope does not count.
 3. Only then remove the old skill:
 
    ```bash
