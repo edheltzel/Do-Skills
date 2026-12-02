@@ -152,7 +152,8 @@ stops for decisions only you can make. Merging stays with you.
 
 **Step out.** `/do-handoff` from any stage writes a note to
 `docs/plans/handoffs/` and adds its open tasks to `todo.txt`, where `do-regroup`
-and `do-gh-pm` pick them up.
+and `do-gh-pm` pick them up. A regroup writes its own check-in to
+`docs/plans/regroups/` and keeps the last five per scope.
 
 Contributing: see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
