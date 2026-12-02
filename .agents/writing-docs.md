@@ -23,8 +23,8 @@ Keep the canonical Markdown suitable for both:
   `../../<scope>/<group>/<name>.md`. Link the skill's own source as the GitHub
   tree URL (below). A relative link that resolves on GitHub is correct. After a rename or retirement,
   update sibling and cross-group links and preserve published URLs with a website
-  redirect. Verify uncommitted pages with `DOCS_WORKTREE=1 npm run build` from
-  `site/`, then `npm run check:links`; the default build reads committed HEAD.
+  redirect. The site build reads committed HEAD; commit, then run
+  `npm run build` and `npm run check:links` from `site/`.
 - The **docs path is organisation only** — it mirrors the skill folder, but the
   page is about the skill, not the folder.
 

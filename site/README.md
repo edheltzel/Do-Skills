@@ -30,28 +30,10 @@ npm run dev
 that build. Set `SITE_URL` for a production origin; the default is
 `https://doskills.edheltzel.codes`.
 
-By default, docs are read from the checkout's `HEAD` commit. A checkout without a
-resolvable commit fails the build. Production builds keep this pinned snapshot.
+The docs are read from the checkout's `HEAD` commit. A checkout without a
+resolvable commit fails the build. Commit a docs edit before previewing it locally.
 
-To preview uncommitted documentation, opt into the working tree from `site/`:
-
-```bash
-DOCS_WORKTREE=1 npm run dev
-```
-
-To verify those same edits in the static output:
-
-```bash
-DOCS_WORKTREE=1 npm run typecheck
-DOCS_WORKTREE=1 npm run build
-npm run check:links
-npm run check:platform-migration
-npm run preview
-```
-
-This mode reads the canonical `../docs/` files directly, without creating a copy
-or changing the default production source. Leave `DOCS_WORKTREE` unset in CI and
-Cloudflare Pages. The retired `/project/frontend/modern-css/` route redirects to
+The retired `/project/frontend/modern-css/` route redirects to
 `/project/frontend/modern-web-guidance/` so existing bookmarks still work.
 Cloudflare Pages also redirects the old `index.md` and `index.mdx` downloads
 through `public/_redirects`. Worktree loading normalizes page links before

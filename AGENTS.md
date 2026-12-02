@@ -8,7 +8,7 @@ The vendored `modern-web-guidance` skill owns browser-platform advice. Its SOURC
 
 ## Website verification
 
-Canonical public pages live in docs/. When a skill is renamed or retired, update all public cross-links and preserve its old website URL with a redirect. Use `DOCS_WORKTREE=1` for local dev, typecheck and build to verify uncommitted docs, then run the built-site link check. Default production builds must continue to read committed HEAD. Preserve Markdown/MDX download URLs as well as HTML URLs, and run `npm run check:platform-migration` after either build mode to verify the migration.
+Canonical public pages live in docs/. When a skill is renamed or retired, update all public cross-links and preserve its old website URL with a redirect. The site reads committed HEAD, so commit docs before building. Preserve Markdown/MDX download URLs as well as HTML URLs, then run `npm run check:links` and `npm run check:platform-migration` after the build.
 
 ## Browser Support
 

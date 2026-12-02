@@ -10,8 +10,7 @@ for the promotion rule and the [skill catalog](../README.md#available-skills) fo
 Group descriptions live in [`skills.sh.json`](../skills.sh.json).
 
 To add or update a page, follow [`.agents/writing-docs.md`](../.agents/writing-docs.md).
-Preview uncommitted pages with `DOCS_WORKTREE=1 npm run dev` from `site/`; see the
-[site guide](../site/README.md) for static-build and link checks.
+See the [site guide](../site/README.md) for building and link checks.
 
 For frontend work, [Modern Web Guidance](./project/frontend/modern-web-guidance.md)
 owns browser-platform mechanics and compatibility. Our design-system, framework
