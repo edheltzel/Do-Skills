@@ -154,8 +154,9 @@ stops for decisions only you can make. Merging stays with you.
 `docs/plans/handoffs/` and adds its open tasks to `todo.txt`, where `do-regroup`
 and `do-gh-pm` pick them up. A regroup writes its own check-in to
 `docs/plans/regroups/` by default (a project `AGENTS.md` can name another
-plans directory) and keeps the newest five per scope. A check-in a task
-still points at, or one written backdated in the same run, stays.
+plans directory) and keeps the newest five per scope. One that something
+still points at, in the repo or in a task list, stays, and so does one
+written backdated in the same run.
 
 Contributing: see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
