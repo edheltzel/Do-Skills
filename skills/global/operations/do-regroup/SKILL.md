@@ -14,7 +14,9 @@ description: >-
 
 A status check-in across the projects in scope. This skill is portable. Do not assume a harness, an agent framework, a ticket prefix, or a runtime. Read the source of truth the user named (a board, issues, notes, a repo, or a todo.txt file). If they did not name one, use the project files in the current workspace plus todo.txt (below) when it exists, and say which sources were read.
 
-Read the previous regroup file of the same mode (and, for one project, the same project) in `docs/plans/regroups/`. Live files live only there: the newest five check-ins per scope, each an agent file plus its `.human.md` pair. Older check-ins are not kept. If that directory has none, look once in the old `regroup/` and `regroup/archive/` directories for a previous file, and say the previous file came from there. The all-projects reply and file say what changed since that file. Do not call other services to fill a gap the named source and the previous file do not already contain. If a fact is not there, say it is not in the source.
+Resolve the live directory once, before reading or writing: `docs/plans/regroups/` in the workspace the user named, or the current workspace when they named none. That workspace is the main checkout, never a linked worktree. If the project `AGENTS.md` names another plans directory, the live directory is `<plans>/regroups/` instead. Every read, write, and prune in this run uses that one path.
+
+Read the previous regroup file of the same mode (and, for one project, the same project) in the live directory. Live files live only there: the newest five check-ins per scope, each an agent file plus its `.human.md` pair. Older check-ins are not kept. If the live directory has none, look once in the old `regroup/` and `regroup/archive/` directories for a previous file, and say the previous file came from there. The all-projects reply and file say what changed since that file. Do not call other services to fill a gap the named source and the previous file do not already contain. If a fact is not there, say it is not in the source.
 
 ## todo.txt
 
@@ -105,11 +107,11 @@ Filename: `YYYY-MM-DD-regroup-status-check.md` for the agent version, and `YYYY-
 
 The human version follows the GAP plans contract: a diagram or table first, then what changed, what is blocked, and what is next, on one screen. It carries the same projects and status as the agent version and no raw task lines.
 
-Put both files in `docs/plans/regroups/` in the workspace the user named. If they did not name one, use the current workspace, the main checkout, never a linked worktree. Create `docs/plans/regroups/` if it is missing. If the project `AGENTS.md` names another plans directory, put `regroups/` inside that directory.
+Put both files in the live directory resolved above. Create it if it is missing.
 
-Do not overwrite an existing regroup file. If today's filename already exists, keep it and write this one with the next free numeric suffix (`-2`, then `-3`), for the agent and human versions alike.
+Do not overwrite an existing regroup file. Before writing, look for today's basename in the live directory and in the old `regroup/` and `regroup/archive/` directories. Take the highest numeric suffix already used for that basename across all three (none counts as 1), then write this check-in with the next one (none, then `-2`, then `-3`). Check both files of the pair before writing.
 
-After both files are written, keep only the last five check-ins of this scope in `docs/plans/regroups/`. A check-in is one agent file plus its `.human.md` pair. Scope is the `Scope:` header line: `all projects` is one scope, and each project name is its own. Order by the filename date, then the numeric suffix (none, then `-2`, then `-3`). Delete every older check-in of this scope, both files, with `trash`. Never delete another scope's files, and never delete a file outside `docs/plans/regroups/`. Files still sitting in the old `regroup/` or `regroup/archive/` directories stay where they are; this skill does not move them.
+After both files are written, keep only the last five check-ins of this scope in the live directory. A check-in is one agent file plus its `.human.md` pair. Scope is the `Scope:` header line: `all projects` is one scope, and each project name is its own. Order by the filename date, then the numeric suffix (none, then `-2`, then `-3`). Delete every older check-in of this scope, both files, with `trash`. Never delete another scope's files, and never delete a file outside the live directory. Files still sitting in the old `regroup/` or `regroup/archive/` directories stay where they are; this skill does not move them.
 
 The file contains, in this order:
 
@@ -130,7 +132,7 @@ Lead with the counts, then what changed since the last file. In the short form, 
 
 End the reply with the hand-off list (One-project brief, below) for every project with open work: one bold project line, then its items, numbered straight through the whole reply so each number is unique. A task that belongs to several projects gets one verb and one number, under its first project; the other projects point to that number.
 
-Do not start or change the work. The only files this skill writes are the new regroup file and its human version, and the only files it deletes are check-ins of this scope past the last five in `docs/plans/regroups/`.
+Do not start or change the work. The only files this skill writes are the new regroup file and its human version, and the only files it deletes are check-ins of this scope past the last five in the live directory.
 
 ## One-project brief
 
@@ -162,4 +164,4 @@ Say a number to start it.
 
 If the source does not say what finished last or what comes next, say that instead of guessing.
 
-Still write both files, with the same no-overwrite and last-five rule. Filename: `YYYY-MM-DD-regroup-<project-slug>.md` and `YYYY-MM-DD-regroup-<project-slug>.human.md` in the same `docs/plans/regroups/` directory. The agent version holds a title, the request date, the source that was read, the header line, the same hand-off list, and each todo.txt task's raw line. The human version holds the header line and the same hand-off list, short, with a table first.
+Still write both files in the live directory, with the same no-overwrite and last-five rule. Filename: `YYYY-MM-DD-regroup-<project-slug>.md` and `YYYY-MM-DD-regroup-<project-slug>.human.md`. The agent version holds a title, the request date, the source that was read, the header line, the same hand-off list, and each todo.txt task's raw line. The human version holds the header line and the same hand-off list, short, with a table first.

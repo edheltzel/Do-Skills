@@ -1,20 +1,19 @@
 ---
 name: do-cleanup
 description: >-
-  Tidy a project's working records against what has actually landed: close
-  todo.txt tasks that have proof, archive finished plans, superseded handoffs
-  and older regroup files, and list merged worktrees and branches. Use when
-  the user says cleanup, clean up, tidy up, sync todos, or archive old plans.
-  Dry run first; moves files into archive/ folders. Regroup files are the
-  exception: only the last five check-ins per scope stay in
-  docs/plans/regroups/, and older ones are removed with trash. NOT FOR
-  a status check (`do-regroup`, if installed) or writing a handoff
-  (`do-handoff`, if installed).
+  Tidy a project's working records against what has actually landed, keeping
+  only the last five regroup check-ins per scope and trashing the older
+  ones. Also closes todo.txt tasks that have proof, archives finished plans
+  and superseded handoffs, and lists merged worktrees and branches. Use when
+  the user says cleanup, clean up, tidy up, sync todos, or archive old
+  plans. Dry run first; moves files into archive/ folders. NOT FOR a status
+  check (`do-regroup`, if installed) or writing a handoff (`do-handoff`, if
+  installed).
 ---
 
 # Cleanup
 
-Bring `todo.txt`, plans, handoffs, and regroup files in line with what is merged, and move finished records out of the way. Every change needs evidence. Nothing is deleted: finished files move to an `archive/` folder beside them, so git history and search still find them. Regroup files are the exception: only the last five check-ins per scope stay, and older ones are removed with `trash`.
+Bring `todo.txt`, plans, handoffs, and regroup files in line with what is merged, and move finished records out of the way. Every change needs evidence. Nothing is deleted: finished files move to an `archive/` folder beside them, so git history and search still find them. Regroup check-ins are the exception: only the last five per scope stay in the live directory, and older ones are removed with `trash`.
 
 ## Scope
 
@@ -62,15 +61,13 @@ Handoffs live in the handoff directory the project `AGENTS.md` names, else `docs
 
 ## 5. Regroup files
 
-Live regroup files are `docs/plans/regroups/*.md` with their `.human.md` pair. If the project `AGENTS.md` names another plans directory, look in `<plans>/regroups/` instead. `do-regroup` names every file `YYYY-MM-DD-regroup-status-check[-N].md` or `YYYY-MM-DD-regroup-<project-slug>[-N].md`; older files may use `regroup-all`. Read the scope from the file's `Scope:` header line. For files without one, use the filename only when it names the scope (`regroup-all`, `regroup-<project-slug>`); leave any other file in place.
+Resolve the live directory once: `docs/plans/regroups/`, or `<plans>/regroups/` when the project `AGENTS.md` names another plans directory. The same path is where `do-regroup` reads, writes, and prunes. `do-regroup` names every file `YYYY-MM-DD-regroup-status-check[-N].md` or `YYYY-MM-DD-regroup-<project-slug>[-N].md`; older files may use `regroup-all`. Read the scope from the file's `Scope:` header line. For files without one, use the filename only when it names the scope (`regroup-all`, `regroup-<project-slug>`); leave any other file in place.
 
-Group by scope. Order each group by filename date, then numeric suffix (none, then `-2`, then `-3`). Keep the newest five check-ins, each an agent file plus its `.human.md` pair. Remove every older check-in of that scope with `trash`, both files. Never `git mv` them into an archive: `do-regroup` keeps only the last five and does not read an archive.
-
-Also look in the old `regroup/` and `regroup/archive/` directories. Move the newest five check-ins per scope that are not already in `docs/plans/regroups/` into it with `git mv`, then `trash` the rest. If the destination name already exists, leave that row blocked.
+Collect every check-in of a scope from the live directory and from the old `regroup/` and `regroup/archive/` directories before deciding anything. A check-in is one agent file plus its `.human.md` pair. Rank that one list by filename date, then numeric suffix (none, then `-2`, then `-3`). Keep the newest five. Move a kept check-in that is not already in the live directory into it with `git mv`. Remove every check-in outside that five, both files, with `trash`, wherever it sits. Never `git mv` a regroup file into an archive: `do-regroup` keeps only the last five and does not read one. If a move's destination name already exists, leave that row blocked.
 
 ## Moving a file
 
-Before any move or removal, find live references to the file: `grep` the repo for its path and file name (READMEs, other docs, `note:` and `report:` tags in `todo.txt` and `done.txt`). For a move, update each to the archive path in the same apply, and rewrite the moved file's own relative links (anchors kept) so they still resolve from `archive/`, or list the move as blocked when a reference cannot be updated. Never move onto an existing archive file: if the destination exists, list the row as blocked. For a regroup check-in past the last five, do not rewrite references: list each one in the row, then remove the file with `trash`. Git history still has it.
+Before any move or removal, find live references to the file: `grep` the repo for its path and file name (READMEs, other docs, `note:` and `report:` tags in `todo.txt` and `done.txt`). For a move, update each to the file's real destination in the same apply, and rewrite the moved file's own relative links (anchors kept) so they still resolve from there, or list the move as blocked when a reference cannot be updated. A plan or handoff lands in its `archive/` folder. A kept regroup check-in lands in the live directory, so point its references there, not at an archive. Never move onto an existing file: if the destination exists, list the row as blocked. For a regroup check-in past the last five, rewrite each live reference to the commit that still holds the file (`git log -1 --format=%H -- <path>`), name that commit in the row, then remove the file with `trash`. A reference you cannot rewrite leaves the row blocked.
 
 ## 6. Worktrees and branches
 
