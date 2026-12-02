@@ -36,8 +36,8 @@ resolvable commit fails the build. Commit a docs edit before previewing it local
 The retired `/project/frontend/modern-css/` route redirects to
 `/project/frontend/modern-web-guidance/` so existing bookmarks still work.
 Cloudflare Pages also redirects the old `index.md` and `index.mdx` downloads
-through `public/_redirects`. Worktree loading normalizes page links before
-Nimbus prepares HTML, Markdown and MDX, without changing the canonical files.
+through `public/_redirects`; `npm run check:platform-migration` verifies them
+after a build.
 
 ## Checks
 
