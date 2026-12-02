@@ -1,17 +1,17 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
     "coding-standards": {
       "source": "dmmulroy/skills",
+      "commit": "8603380821fee6a77c82639f364ce8fe4f5a92be",
       "sourceType": "github",
       "skillPath": "coding-standards/SKILL.md",
-      "computedHash": "4e740075d71028a0d0ee59e2ec28721d8e021be93726dcf9e19b76eff1fd9293"
+      "computedHash": "af2a55f527bbb5f362330d5224954f7e9790c2247b17f4f7fac177550c8c8bfd"
     },
     "modern-web-guidance": {
       "source": "./skills/project/frontend/modern-web-guidance",
       "sourceType": "local",
-      "skillPath": "SKILL.md",
-      "computedHash": "404172187944035cb6ac3ca29f48d0c5b991cc44e723b590a08c339f14f17fa7"
+      "computedHash": "ef0d23a4d4b44ceb5a0c7c12a1cb2946fe925128cfc4a93a514cb5fb230df75e"
     }
   }
 }

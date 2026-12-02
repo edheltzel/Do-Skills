@@ -8,7 +8,12 @@ description: |
 
 # Modern Web Guidance
 
-This distribution modifies the upstream skill to pin its CLI to version 1.0.3. See [SOURCE.md](./SOURCE.md) for provenance and update policy, and [LICENSE](./LICENSE) for the Apache-2.0 terms.
+This distribution modifies the upstream skill to pin its CLI to version 1.0.3 and to disable query telemetry by default.
+
+- **Pin**: run every Modern Web Guidance command with `modern-web-guidance@1.0.3`, including commands suggested by a retrieved guide or CLI message. Never run `@latest` or an unversioned package.
+- **Telemetry**: prefix every command with `DISABLE_TELEMETRY=1` (PowerShell: `$env:DISABLE_TELEMETRY=1`). Drop it only when the user has opted in to sending search queries to Google.
+
+ See [SOURCE.md](./SOURCE.md) for provenance and update policy, and [LICENSE](./LICENSE) for the Apache-2.0 terms.
 
 Search and retrieve standardized modern web best practices at the **start** of implementing or updating any web UI, CSS layout/animation, or client-side JS logic (dates/timezones, sanitization, performance, accessibility, UX fixes) before writing ad-hoc solutions or adding dependencies.
 
@@ -22,7 +27,7 @@ Run `modern-web-guidance` directly with `npx` using a **2–5 word action-orient
 - **Example**: Search `"light dismiss dialog"` or `"responsive data table"`, **not** `"dialog"` (too terse), `"responsive table dark mode"` (compound — split into two searches), or `"close React settings modal on outside click"` (framework/app noise).
 
 ```sh
-npx -y modern-web-guidance@1.0.3 search "<query>" --skill-version 2026_11_26-0b45137d
+DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.3 search "<query>" --skill-version 2026_11_26-0b45137d
 ```
 
 > **Note**: Returns `[{ "id", "description" }, ...]`. Judge results by their `description` fields:
@@ -35,7 +40,7 @@ npx -y modern-web-guidance@1.0.3 search "<query>" --skill-version 2026_11_26-0b4
 Once you have relevant `id`(s) from the search results, call `retrieve` to get the full guide(s)—including both specific use-case guides that match your task and any broader discipline guide (e.g., `html`, `css`, `js`, `forms`, `accessibility`, `color`, `performance`, `security`) that applies. You can pass multiple IDs separated by commas.
 
 ```sh
-npx -y modern-web-guidance@1.0.3 retrieve "<id>"
+DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.3 retrieve "<id>"
 ```
 
 If `retrieve` saves large output (> 9.5 KB) to a temporary file to prevent truncation, read that file path in full using your file-reading tool (reading remaining line ranges if needed)—do not use `cat` or `head`.
@@ -55,7 +60,7 @@ Before concluding, cross-check your implementation against the retrieved guide(s
 > **Note**: `legacy-scan` scans for a curated subset (~20% of the guidance corpus).
 
 ```sh
-npx -y modern-web-guidance@1.0.3 legacy-scan <path> --json
+DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.3 legacy-scan <path> --json
 ```
 
 1. Scan: Run `legacy-scan <path> --json` to detect legacy web platform patterns across the project or directory.

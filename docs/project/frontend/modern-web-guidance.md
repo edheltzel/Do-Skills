@@ -20,6 +20,9 @@ The skill is a vendored upstream snapshot with an exact npm package version, not
 
 ## Prerequisites
 
+Upstream sends anonymous usage telemetry to Google when online, including the agent-generated search queries. This distribution prefixes every command with `DISABLE_TELEMETRY=1`, so nothing is sent unless you opt in by removing it. See [Google’s telemetry notice](https://github.com/GoogleChrome/modern-web-guidance#-telemetry--privacy).
+
+
 Node.js 22+ and npm. A cold cache requires access to the npm registry. Package execution is still remote-code execution; version pinning is not sandboxing. If the CLI is unavailable, report that limitation and consult official platform documentation rather than silently skipping compatibility checks.
 
 ## When to reach for it
@@ -27,11 +30,22 @@ Node.js 22+ and npm. A cold cache requires access to the npm registry. Package e
 Type `/modern-web-guidance`, or the agent reaches for it automatically before browser-platform work. Use it for browser features and platform mechanics, including HTML/CSS/DOM inside frameworks. It excludes backend work and tooling-only changes. Search by a focused capability, then retrieve relevant guides:
 
 ```bash
-npx -y modern-web-guidance@1.0.3 search "responsive container queries" --skill-version 2026_11_26-0b45137d
-npx -y modern-web-guidance@1.0.3 retrieve responsive-design
+DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.3 search "responsive container queries" --skill-version 2026_11_26-0b45137d
+DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.3 retrieve responsive-design
 ```
 
 Run `legacy-scan` only for explicit broad modernization work. It is a partial scan, not a security audit or proof of accessibility.
+
+Use the pinned version for every command, including ones a retrieved guide suggests with `@latest`.
+
+## Upgrading from do-modern-css
+
+`npx skills update` does not swap the retired skill. Install the replacement, then remove the old one in the same scope (add `-g` for a global install):
+
+```bash
+npx skills add edheltzel/Do-Skills --skill=modern-web-guidance
+npx skills remove do-modern-css
+```
 
 ## Where it fits
 

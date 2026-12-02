@@ -10,6 +10,7 @@ for (const extension of ["md", "mdx"]) {
   assert.ok(links.some((link) => link.origin === site.origin && link.pathname === "/project/frontend/modern-web-guidance/"));
   assert.ok(redirects.includes(`/project/frontend/modern-css/index.${extension} /project/frontend/modern-web-guidance/index.${extension} 301`));
 }
+assert.ok(redirects.includes("/project/frontend/modern-css/ /project/frontend/modern-web-guidance/ 301"));
 const html = await read("project/frontend/modern-web-guidance/index.html");
 assert.match(html, /href="https:\/\/developer\.chrome\.com\/docs\/modern-web-guidance"/);
 console.log("Platform migration: Markdown/MDX links, download redirects and Google Source URL verified.");
