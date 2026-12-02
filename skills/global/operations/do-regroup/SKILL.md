@@ -16,7 +16,7 @@ A status check-in across the projects in scope. This skill is portable. Do not a
 
 Resolve the live directory once, before reading or writing: `docs/plans/regroups/` in the workspace the user named, or the current workspace when they named none. That workspace is the main checkout, never a linked worktree. If the project `AGENTS.md` names another plans directory, the live directory is `<plans>/regroups/` instead. Every read, write, and prune in this run uses that one path.
 
-Read the previous regroup file of the same mode (and, for one project, the same project) in the live directory. Live files live only there: the newest five check-ins per scope, each an agent file plus its `.human.md` pair. Older check-ins are not kept. If the live directory has none, look once in the old `regroup/` and `regroup/archive/` directories for a previous file, and say the previous file came from there. The all-projects reply and file say what changed since that file. Do not call other services to fill a gap the named source and the previous file do not already contain. If a fact is not there, say it is not in the source.
+Read the previous regroup file of the same mode (and, for one project, the same project) in the live directory. Live files live only there: the newest five check-ins per scope. A check-in is the agent file, with its `.human.md` companion when one exists. Older check-ins are not kept. If the live directory has none, look once in the old `regroup/` and `regroup/archive/` directories for a previous file, and say the previous file came from there. The all-projects reply and file say what changed since that file. Do not call other services to fill a gap the named source and the previous file do not already contain. If a fact is not there, say it is not in the source.
 
 ## todo.txt
 
@@ -109,9 +109,9 @@ The human version follows the GAP plans contract: a diagram or table first, then
 
 Put both files in the live directory resolved above. Create it if it is missing.
 
-Do not overwrite an existing regroup file. Before writing, look for today's basename in the live directory and in the old `regroup/` and `regroup/archive/` directories. Take the highest numeric suffix already used for that basename across all three (none counts as 1), then write this check-in with the next one (none, then `-2`, then `-3`). Check both files of the pair before writing.
+Do not overwrite an existing regroup file. Before writing, scan the live directory and the old `regroup/` and `regroup/archive/` directories for today's date and this scope, across every stem that scope uses: `regroup-status-check` and `regroup-all` for all projects, `regroup-<project-slug>` and any older name for the same project. Take the highest numeric suffix already used (none counts as 1), then write this check-in with the next one (none, then `-2`, then `-3`). Check both filenames of the pair in the live directory before writing.
 
-After both files are written, keep only the last five check-ins of this scope in the live directory. A check-in is one agent file plus its `.human.md` pair. Scope is the `Scope:` header line: `all projects` is one scope, and each project name is its own. Order by the filename date, then the numeric suffix (none, then `-2`, then `-3`). Delete every older check-in of this scope, both files, with `trash`. Never delete another scope's files, and never delete a file outside the live directory. Files still sitting in the old `regroup/` or `regroup/archive/` directories stay where they are; this skill does not move them.
+After both files are written, keep only the last five check-ins of this scope in the live directory. A check-in is the agent file, with its `.human.md` companion when one exists. Scope is the `Scope:` header line: `all projects` is one scope, and each project name is its own. Order by the filename date, then the numeric suffix (none, then `-2`, then `-3`). Before deleting, search the repo for each older check-in's path and file name. Delete an unreferenced one, both files, with `trash`. Leave a referenced one in place and name it: `do-cleanup` retires it once its references are updated. Never delete another scope's files, and never delete a file outside the live directory. Files still sitting in the old `regroup/` or `regroup/archive/` directories stay where they are; this skill does not move them.
 
 The file contains, in this order:
 
@@ -132,7 +132,7 @@ Lead with the counts, then what changed since the last file. In the short form, 
 
 End the reply with the hand-off list (One-project brief, below) for every project with open work: one bold project line, then its items, numbered straight through the whole reply so each number is unique. A task that belongs to several projects gets one verb and one number, under its first project; the other projects point to that number.
 
-Do not start or change the work. The only files this skill writes are the new regroup file and its human version, and the only files it deletes are check-ins of this scope past the last five in the live directory.
+Do not start or change the work. The only files this skill writes are the new regroup file and its human version, and the only files it deletes are unreferenced check-ins of this scope past the last five in the live directory.
 
 ## One-project brief
 
