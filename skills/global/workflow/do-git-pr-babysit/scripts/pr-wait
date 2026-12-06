@@ -177,16 +177,9 @@ def bot_check(name: str | None) -> str | None:
 
 
 def pullfrog_done(on_head: bool, run: Json | None, approval: Json | None) -> bool:
-    """Reviewed this head, and the optional approval check passed or is absent.
-
-    An absent approval check counts only once the pullfrog run's own check has
-    finished. A review alone, while that run is still pending, is not done.
-    """
-    if not on_head:
+    if run is not None and run["bucket"] != "pass":
         return False
-    if approval is not None:
-        return approval["bucket"] == "pass"
-    return run is None or run["bucket"] == "pass"
+    return approval["bucket"] == "pass" if approval is not None else on_head
 
 
 def who(node: Json) -> tuple[str, bool]:
@@ -301,6 +294,7 @@ class Watcher:
         self.require_bots = [b.lower() for b in (require_review_bot or [])]
         self.ignore_bots = {b.lower() for b in (ignore_review_bot or [])}
         self.tracked_head: str | None = None
+        self.pullfrog_result_wait: tuple[str, float] | None = None
         unknown = [b for b in [*self.require_bots, *self.ignore_bots] if b not in GATING_BOTS]
         if unknown:
             fail(f"unknown review bot: {', '.join(unknown)} (pullfrog, greptile, macroscope)")
@@ -505,6 +499,7 @@ class Watcher:
         reviewed: list[str] = []
         bot_failed: list[str] = []
         bots_pending = False
+        missing_pullfrog_result = None
         # A bot named on the command line is required for every head this run
         # sees, and only while the flag is passed. The flag itself is never
         # saved. A bot that posts on this head stays required for that head
@@ -528,8 +523,13 @@ class Watcher:
                 run = next((c for c in own_checks.values() if c["name"] == "pullfrog"), None)
                 done = pullfrog_done(on_head, run, approval)
                 latest = [r for r in own_reviews if (r.get("commit") or {}).get("oid") == head and r.get("state") in ("APPROVED", "CHANGES_REQUESTED")]
-                if bot in engaged and approval is None and latest and latest[-1]["state"] == "CHANGES_REQUESTED":
+                if bot in engaged and latest and latest[-1]["state"] == "CHANGES_REQUESTED":
                     bot_failed.append(f"pullfrog requested changes on {short}: {latest[-1].get('url', '')}")
+                if run and run["bucket"] == "pass" and approval is None:
+                    if "pullfrog-approval" in gate:
+                        missing_pullfrog_result = "the required pullfrog-approval check"
+                    elif bot in engaged and not on_head:
+                        missing_pullfrog_result = "a current-head review"
                 seen = bool(live or on_head) or bot in engaged
                 if bot in engaged and approval and approval["bucket"] == "skipping":
                     bot_failed.append(f"pullfrog approval skipped on {short}: {approval['link']}")
@@ -630,6 +630,14 @@ class Watcher:
         overdue = [b for b in absent if now - waits.get(b, now) > REQUIRED_BOT_WAIT]
         if overdue and self.until == "ready":
             self.finish(1, [f"needs-human: {', '.join(overdue)} has not started on {short} after {REQUIRED_BOT_WAIT // 60} minutes; dispatch it or drop --require-review-bot"])
+        if missing_pullfrog_result is None:
+            self.pullfrog_result_wait = None
+        elif self.until == "ready":
+            clock = time.monotonic()
+            if self.pullfrog_result_wait is None or self.pullfrog_result_wait[0] != head:
+                self.pullfrog_result_wait = (head, clock)
+            elif clock - self.pullfrog_result_wait[1] >= REQUIRED_BOT_WAIT:
+                self.finish(1, [f"needs-human: pullfrog finished without {missing_pullfrog_result} on {short}; check the Pullfrog configuration or rerun review"])
         # Decide whether to stop. A green or ready line carries the same summary
         # as the checks line, so it marks that event as reported.
         if self.until != "any-change":
