@@ -15,3 +15,7 @@ Canonical public pages live in docs/. When a skill is renamed or retired, update
 For this repository’s documentation website, target Baseline Widely available features. Use newer features only as progressive enhancements with a usable fallback across Chrome, Edge, Firefox and Safari, including mobile Safari. Verify compatibility against current official browser documentation; a pinned guide is a snapshot, not live support data.
 
 This policy does not choose browser targets for projects consuming these skills. Record those projects’ actual requirements in their own AGENTS.md under Browser Support.
+
+## PR watcher verification
+
+Run `python3 skills/global/workflow/do-git-pr-babysit/scripts/test_pr_wait.py` after changing Pullfrog readiness. Cover missing results, current-head change requests, and the opt-out before shipping.
