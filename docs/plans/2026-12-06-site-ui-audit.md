@@ -14,7 +14,7 @@ Branch `feat/site-seo` at `fd29740` (PR #87), built with `npm run build` and ser
 | Real Tab presses on home, catalog, skill page (40 each) | Every visible control shows a focus ring. Hidden links take focus, see F10. |
 | `npx skills add edheltzel/Do-Skills/skills/global --list` | Finds the 46 global skills. The `skills/project/frontend` form lists only frontend skills. |
 
-The full matrix is in `assets/site-ui-audit/`, named `<page>-<viewport>-<theme>.webp` (page: home, docs, agentskills, install, skill, nf; viewport: se, ip15, tab, desk, wide).
+Captures are in `assets/site-ui-audit/`, named `<page>-<viewport>-<theme>.webp` (viewport: se, ip15, tab, desk, wide). Home, docs and skill pages have light and dark at every viewport. Agent skills, install and the 404 page (`nf`) have dark only; light captures were not taken. A few close-ups use descriptive names (`install-box-se`, `hero-tablet`, `catalog-ip15`).
 
 ## Findings
 

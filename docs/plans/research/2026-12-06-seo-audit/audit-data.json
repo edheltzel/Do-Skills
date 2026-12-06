@@ -113,7 +113,6 @@
     ]
   },
   "artifacts": {
-    "findings_dir": "findings/",
-    "screenshots_dir": "screenshots/"
+    "findings_dir": "findings/"
   }
 }
