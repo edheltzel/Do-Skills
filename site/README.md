@@ -47,8 +47,16 @@ npm run build
 npm run check:links   # every same-origin link and #fragment in dist/
 npm run contrast      # rendered theme contrast, needs Chrome
 npm run flash         # theme flash on the landing page, needs Chrome
-npm run install-box   # install commands at 390px, needs Chrome
+npm run install-box   # install commands from 320px to 1440px, needs Chrome
 ```
+
+`install-box` fails when a hero install command breaks inside a token (the
+command may wrap only at a space or a `<wbr>`), is clipped, or wraps onto too
+many lines, or when the Copy button is taller than 48px.
+
+`/llms.txt` adds every skill under `skills/`, with a one-line description, to
+the Nimbus index (`src/pages/llms.txt.ts`). `/index.md` is the homepage as
+Markdown (`src/pages/index.md.ts`), built from the same data in `src/site.js`.
 
 `contrast`, `flash`, and `install-box` read `CHROME_PATH` (default `/usr/bin/google-chrome`).
 CI runs all of them in `.github/workflows/site.yml`.
