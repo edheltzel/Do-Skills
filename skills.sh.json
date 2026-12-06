@@ -55,13 +55,14 @@
     },
     {
       "title": "Global: Operations",
-      "description": "Operating AI agents - delegation, handoffs, prompt audits, project status check-ins, and skill drift repair.",
+      "description": "Operating AI agents - delegation, handoffs, result reports, prompt audits, project status check-ins, and skill drift repair.",
       "skills": [
         "do-bitter-pill",
         "do-cleanup",
         "do-delegation",
         "do-handoff",
         "do-regroup",
+        "do-tldr",
         "do-skill-drift"
       ]
     },
