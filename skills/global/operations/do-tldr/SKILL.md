@@ -6,10 +6,11 @@ description: >-
   report on a task that changed files, made an artifact, or ran a check.
   Examples are a build, a workflow, a background agent, an implement or
   verify run, or a release. Use it also when the user asks what happened
-  since their last message. Use it when the user asks to catch up on this
-  session. NOT FOR cross-project status (`do-regroup`, if installed), a
-  file for the next agent (`do-handoff`, if installed), or a visual
-  explainer the user asks for (`do-show-me`, if installed).
+  since their last message, or to catch up on this session. Use it when the
+  user says visually, show me visually, walk me through it visually, give
+  me some examples, draw it, diagram it, or picture. NOT FOR cross-project
+  status (`do-regroup`, if installed) or a file for the next agent
+  (`do-handoff`, if installed).
 ---
 
 A task just finished, or the user asks what happened. Give the result, not the transcript.
@@ -24,7 +25,7 @@ Rules:
 - Give the outcomes that matter. Keep exact paths, commands, names, and error strings. Link commits, PRs, and files.
 - Redact secrets. Replace a token, key, password, or connection string in a command or an error with a placeholder. Never copy it.
 - End with what needs the user now, as a question, or "nothing" when the task is done.
-- Add one small visual when the result is a new structure that prose would only list. Examples are a tree of files or calls, a flow between parts, or a layout. One new or moved file is a path in prose, not a tree. Build the visual as [visual.md](references/visual.md) says. Add one visual at most. A second visual is transcript again. A larger visual the user asks for is `do-show-me`, if installed.
+- Add one small visual when the result is a new structure that prose would only list. Examples are a tree of files or calls, a flow between parts, or a layout. One new or moved file is a path in prose, not a tree. Build the visual as [visual.md](references/visual.md) says. Add one visual at most. A second visual is transcript again. The same file also routes a picture the user asks for. Words that fire it are visually, show me visually, walk me through it visually, give me some examples, draw it, diagram it, and picture. A small inline tree, diff, or text diagram stays here. An architecture, flow, blueprint, or system diagram goes to `do-diagram-design` if installed, styled as `do-art` if installed styles a technical diagram. A technical object explainer goes to `anatomy` if installed. Generated art or an infographic goes to `do-art` if installed. Asked-for examples are concrete worked examples, and a picture only when it helps. `do-show-me` if installed is for a quick tree or sketch, and only when the user types it. `do-illo` if installed is only when the user says illo.
 - Leave out the story of the tool calls. Keep the outcomes. If the task made nothing, say so. Never invent progress.
 - Unless asked, never explain what you were about to do, how you reasoned, or why the approach is sound.
 - The user sees the diff and the output. Do not repeat them, except the evidence the run's checks require: what ran, and what it showed. Those checks are the verification from `do-work` or `do-it`, if installed, or the checks this run executed.
