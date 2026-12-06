@@ -166,13 +166,17 @@ After pushing, satisfy **Gate 6**: `git status` and `git status -sb`. Confirm a 
 
 ## Step 6: PR and Land
 
-Modes `cpp` and `land` only. Run after Gate 6 passes. If No Mistakes already opened the PR, reuse it; do not open a second one.
+Modes `cpp` and `land` only.
 
-**Open the PR** (`cpp`, `land`):
+**Granted land.** Check this before anything else on the land path, including commit, publish, gates 4-6, and opening a PR. A `do-it` grant of `user-go: do-it land`, with the PR URL and the head SHA babysit cleared, is merge-only for the already-open PR at that head. Skip the commit, the publish, every gate, and `gh pr create`. Confirm the local HEAD and the PR head both equal the cleared SHA; if either differs, return `needs-human` and do not merge. Then merge that PR as below, adding `--match-head-commit <cleared SHA>`.
+
+Otherwise run this step after Gate 6 passes. If No Mistakes already opened the PR, reuse it; do not open a second one.
+
+**Open the PR** (`cpp`, and `land` with no grant):
 `gh pr create --fill` (title and body from the commits). Pass `--title` and `--body` for a custom title and body.
 
 For `cpp`, report the PR URL, then continue to Next in SKILL.md. Do not land.
 
-**Land** (`land`): merge through the forge with `gh pr merge <number> --squash --delete-branch` (or the method the repo allows). If required checks are still pending, add `--auto` and report it as pending. If the merge is refused (protected branch, missing approval), stop and report it.
+**Land** (`land`): merge through the forge with `gh pr merge <number> --squash --delete-branch` (or the method the repo allows). The grant path adds `--match-head-commit <cleared SHA>` and never adds `--auto`. A granted land merges that SHA now or not at all. If the base branch uses a merge queue, `gh pr merge` would enqueue instead of merging, so return `needs-human` without running it. If the merge cannot happen now, including required checks still pending, return `needs-human` and hand the PR back to do-git-pr-babysit. Do not enable auto-merge: a later push would merge a head the grant never cleared. Without a grant, if required checks are still pending, add `--auto` and report it as pending. If the merge is refused (protected branch, missing approval), stop and report it.
 
-Verify: `gh pr view <number> --json state,mergedAt` shows `MERGED` (or auto-merge enabled and pending checks, which you report as pending, not merged).
+Verify: `gh pr view <number> --json state,mergedAt` shows `MERGED`. Without a grant, auto-merge enabled with pending checks is reported as pending, not merged. A granted land is merged or handed back; it is never pending auto-merge.

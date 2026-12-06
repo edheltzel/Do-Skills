@@ -23,7 +23,7 @@ npx skills update do-it
 
 `do-it` is the LFG runner: one explicit end-to-end ask, no menus, from the request to a shipped artifact. It routes by request shape. A vague idea runs [brainstorm](./brainstorm.md) when you are present, and [plan](./plan.md) in assumption mode when you are not. A feature goes plan, then build, then ship, then a watch on the PR until it is ready. A bug skips the plan and starts on the fix path. A PR you were asked to review goes to [git-pr-review](../workflow/git-pr-review.md) and never edits code.
 
-It stops for missing plan input, a debug rethink, a no-mistakes ask-user gate, or a blocked child. Assumption mode writes its stated assumptions into the plan instead of stopping. Shipping follows [commit's publication routing](../workflow/commit.md#what-it-does). `do-it` never lands or merges. `/do-it commit` stops at a local commit instead of opening a PR.
+It stops for missing plan input, a debug rethink, a no-mistakes ask-user gate, or a blocked child. Assumption mode writes its stated assumptions into the plan instead of stopping. Shipping follows [commit's publication routing](../workflow/commit.md#what-it-does). Plain `/do-it` never lands or merges. `/do-it land` is your go to merge, and only after babysit reports ready. `/do-it commit` stops at a local commit instead of opening a PR.
 
 ## Example
 
@@ -43,7 +43,7 @@ Reach for this when you want the whole loop run without a stop at each skill. Fo
 
 After the build or a verified fix, a **learning** runs only when this run corrected a wrong belief. [docs](../workflow/docs.md) learning mode returns `done` either way: it writes one note, or skips with a reason when the code already carries it. Both continue to ship.
 
-The run ends with a short report: what ran, artifact paths, PR URL if one exists, and why it stopped if it did. Then a Next block. After babysit reports the PR ready, next is land only when you say go, or review triage when comments land. A babysit stop after the PR opened is reported; the PR and branch stay as they are. After `/do-it commit`, next is publishing that commit.
+The run ends with a short report: what ran, artifact paths, PR URL if one exists, and why it stopped if it did. Then a Next block. After babysit reports the PR ready, next is land only when you say go, or review triage when comments land. `/do-it land` skips that wait and merges. A babysit stop after the PR opened is reported; the PR and branch stay as they are. After `/do-it commit`, next is publishing that commit.
 
 Leaving mid-run is `/do-handoff`, not a substitute summary.
 
@@ -52,7 +52,7 @@ Leaving mid-run is `/do-handoff`, not a substitute summary.
 - You were not asked to pick a skill in the middle of the run.
 - A feature produced a plan path, a build, and either a PR URL or a stated stop.
 - A bug did not grow a new plan.
-- Nothing merged.
+- Nothing merged, unless you typed `/do-it land` and babysit reported ready.
 
 ## Where it fits
 

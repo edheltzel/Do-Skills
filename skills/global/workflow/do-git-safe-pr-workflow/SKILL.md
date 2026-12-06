@@ -73,7 +73,7 @@ Use this as the default GitHub workflow for low-experience users:
 4. When the branch falls behind `main`, merge `origin/main` into the feature branch.
 5. Resolve conflicts carefully and verify the final code, not just the merge markers.
 6. Push the updated branch, after roborev passes when this checkout opted in.
-7. Watch the PR with `do-git-pr-babysit`, if installed. It watches CI and review.
+7. Watch the PR with `do-git-pr-babysit`, if installed. It waits for CI, and for Pullfrog when this checkout opted in.
 8. Merge with `Squash and merge`, only on the user's go.
 9. Delete the feature branch after merge.
 
@@ -216,4 +216,4 @@ Before undoing:
 - Review comments on the open PR: `do-git-pr-review-triage`, if installed.
 - An old PR whose idea needs re-checking: `do-git-pr-modernize`, if installed.
 - Committing and publishing, with the roborev local review when this checkout opted in: `do-commit`, if installed. Suggest the user run `/do-commit cp` or `/do-commit cpp`.
-- Watching the PR through CI and review after a push: `do-git-pr-babysit`, if installed.
+- Watching the PR through CI after a push, and through Pullfrog when this checkout opted in: `do-git-pr-babysit`, if installed.

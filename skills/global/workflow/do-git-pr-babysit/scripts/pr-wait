@@ -18,6 +18,13 @@ Progress and errors that do not end the run go to stderr.
               Pullfrog, Greptile, or Macroscope with --require-review-bot
   any-change  stop after the first poll that prints an event
 
+  --require-review-bot is per head and is not saved. Pass it on every start and
+  restart while that bot is still required, including after the head moves.
+  Dropping the flag drops the requirement, even when an earlier run passed it.
+  --ignore-review-bot removes that bot for this run only: a live check, a review
+  of the head, and a saved observed entry do not re-engage it, and it is not
+  required. GitHub-required CI checks stay. Repeat it per bot. It is not saved.
+
 Exit codes
   0  the --until condition is met, or the PR merged
   1  the condition cannot be met without action: a required check failed, the
@@ -44,7 +51,10 @@ edits are never events, and top-level comments from CI and deploy bots
 State lives in ~/.local/state/pr-wait/. A lock makes a second watcher for the
 same PR exit at once. A state file lets a restarted watcher report what arrived
 while no watcher ran. The first run for a PR records what already exists and
-reports only what comes after.
+reports only what comes after. Bots that posted on a head are saved under
+"observed". An older file that stored flag-only bots under "engaged" is ignored
+for that field. A required bot's wait deadline is saved under "bot_wait" and
+kept across restarts of the same head.
 """
 
 from __future__ import annotations
@@ -72,6 +82,7 @@ STATE_DIR = Path.home() / ".local" / "state" / "pr-wait"
 # instead of replaying hours of comments as new events.
 STALE_STATE_SECONDS = 6 * 3600
 MAX_FAILED_POLLS = 10
+REQUIRED_BOT_WAIT = 600
 TRANSIENT = re.compile(
     r"HTTP (5\d\d|429)|rate limit|timed? ?out|connection (reset|refused)|EOF|"
     r"temporar|could not resolve host|TLS handshake|Something went wrong",
@@ -163,6 +174,19 @@ def bot_check(name: str | None) -> str | None:
     if lowered in ("pullfrog", "pullfrog-approval"):
         return "pullfrog"
     return next((bot for bot in ("greptile", "macroscope", "coderabbit") if lowered == bot), None)
+
+
+def pullfrog_done(on_head: bool, run: Json | None, approval: Json | None) -> bool:
+    """Reviewed this head, and the optional approval check passed or is absent.
+
+    An absent approval check counts only once the pullfrog run's own check has
+    finished. A review alone, while that run is still pending, is not done.
+    """
+    if not on_head:
+        return False
+    if approval is not None:
+        return approval["bucket"] == "pass"
+    return run is None or run["bucket"] == "pass"
 
 
 def who(node: Json) -> tuple[str, bool]:
@@ -272,24 +296,33 @@ def required_checks(repo: str, base: str) -> set[str]:
 
 
 class Watcher:
-    def __init__(self, repo: str, pr: int, until: str, interval: int, require_review_bot: list[str] | None = None) -> None:
+    def __init__(self, repo: str, pr: int, until: str, interval: int, require_review_bot: list[str] | None = None, ignore_review_bot: list[str] | None = None) -> None:
         self.repo, self.pr, self.until, self.interval = repo, pr, until, interval
         self.require_bots = [b.lower() for b in (require_review_bot or [])]
-        unknown = [b for b in self.require_bots if b not in GATING_BOTS]
+        self.ignore_bots = {b.lower() for b in (ignore_review_bot or [])}
+        self.tracked_head: str | None = None
+        unknown = [b for b in [*self.require_bots, *self.ignore_bots] if b not in GATING_BOTS]
         if unknown:
             fail(f"unknown review bot: {', '.join(unknown)} (pullfrog, greptile, macroscope)")
+        both = sorted(set(self.require_bots) & self.ignore_bots)
+        if both:
+            fail(f"review bot both required and ignored: {', '.join(both)}")
         self.owner, self.name = repo.split("/")
         self.path = STATE_DIR / f"{repo.replace('/', '__')}__{pr}.json"
         state = self.load()
         # First run for this PR: record what exists and report nothing.
         self.baseline = state is None
         self.state: Json = state or {"reported": [], "summaries": {}, "base_oid": None, "merge_state": None}
+        # Older watchers saved the flag itself under "engaged". That is not
+        # proof a bot posted, so drop it and start the latch from this run.
+        self.state.pop("engaged", None)
+        self.state.setdefault("observed", {})
+        self.state.setdefault("bot_wait", {})
         self.reported: set[str] = set(self.state["reported"])
         self.printed: set[str] = set()
         self.events = 0
         self.required: set[str] | None = None
         self.prev_snapshot: list[str] | None = None
-        self.start_head: str | None = None
         self.required_base: str | None = None
         self.pr_files: dict[str, set[str]] = {}
 
@@ -388,8 +421,6 @@ class Watcher:
             log(f"watching {self.repo}#{self.pr} until {self.until}; required checks: {gate}")
         head = pr["headRefOid"]
         short = head[:7]
-        if self.start_head is None:
-            self.start_head = head
         checks = self.fetch_checks()
         again = self.fetch_pr()
         tip = lambda node: ((node.get("baseRef") or {}).get("target") or {}).get("oid")
@@ -397,6 +428,14 @@ class Watcher:
             log(f"head or base moved during the poll of {short}; waiting for the next one")
             return "retry"
         pr = again
+        if head != self.tracked_head:
+            moved = self.tracked_head is not None
+            self.tracked_head = head
+            if self.until == "ready" and "pullfrog" in self.require_bots and not any(bot_check(name) == "pullfrog" and checks[name]["bucket"] != "skipping" for name in checks):
+                line = f"{'new head' if moved else 'head'} {head}: pullfrog has no run; dispatch it"
+                if moved:
+                    self.finish(1, [line])
+                self.say(line)
         if self.state.get("base_ref") != base:
             self.state["base_ref"] = base
             self.state["base_oid"] = None
@@ -466,22 +505,31 @@ class Watcher:
         reviewed: list[str] = []
         bot_failed: list[str] = []
         bots_pending = False
-        # A bot named on the command line, or one that posts on this head
-        # during the watch, is required for this head from then on.
-        engaged: set[str] = set(self.state.setdefault("engaged", {}).get(head, []))
-        if head == self.start_head:
-            engaged |= set(self.require_bots)
+        # A bot named on the command line is required for every head this run
+        # sees, and only while the flag is passed. The flag itself is never
+        # saved. A bot that posts on this head stays required for that head
+        # after a restart, from saved state.
+        ignored = self.ignore_bots
+        required = set(self.require_bots) - ignored
+        latched: set[str] = set(self.state["observed"].get(head, [])) - ignored
+        engaged: set[str] = latched | required
+        observed: set[str] = set(latched)
         for bot in GATING_BOTS + ADVISORY_BOTS:
             own_checks = {name: c for name, c in checks.items() if bot_check(name) == bot}
             summaries = [c for c in comments if bot_login(who(c)[0]) == bot]
             own_reviews = [r for r in reviews if bot_login(who(r)[0]) == bot]
             on_head = any((r.get("commit") or {}).get("oid") == head for r in own_reviews)
             live = {name: c for name, c in own_checks.items() if c["bucket"] != "skipping"}
-            if bot in GATING_BOTS and (live or on_head):
+            if bot in GATING_BOTS and bot not in ignored and (live or on_head):
                 engaged.add(bot)
+                observed.add(bot)
             if bot == "pullfrog":
                 approval = next((c for c in own_checks.values() if c["name"] == "pullfrog-approval"), None)
-                done = on_head and bool(approval) and approval["bucket"] == "pass"
+                run = next((c for c in own_checks.values() if c["name"] == "pullfrog"), None)
+                done = pullfrog_done(on_head, run, approval)
+                latest = [r for r in own_reviews if (r.get("commit") or {}).get("oid") == head and r.get("state") in ("APPROVED", "CHANGES_REQUESTED")]
+                if bot in engaged and approval is None and latest and latest[-1]["state"] == "CHANGES_REQUESTED":
+                    bot_failed.append(f"pullfrog requested changes on {short}: {latest[-1].get('url', '')}")
                 seen = bool(live or on_head) or bot in engaged
                 if bot in engaged and approval and approval["bucket"] == "skipping":
                     bot_failed.append(f"pullfrog approval skipped on {short}: {approval['link']}")
@@ -496,6 +544,9 @@ class Watcher:
                 named = any(short in s["body"] for s in summaries)
                 done = on_head or named
                 seen = on_head or named or bot in engaged
+                if bot in GATING_BOTS and bot not in ignored and named:
+                    engaged.add(bot)
+                    observed.add(bot)
             if bot in ADVISORY_BOTS and own_checks:
                 desc = next(iter(own_checks.values()))
                 bot_status[bot] = f"{bot} {desc['description'] or desc['bucket']} (advisory)"
@@ -503,7 +554,7 @@ class Watcher:
                 bot_status[bot] = f"{bot} {'done' if done else 'pending'}{' (advisory)' if bot in ADVISORY_BOTS else ''}"
             key = f"bot:{bot}:{head}"
             was_done = key in self.reported
-            if bot == "pullfrog" and approval and approval["bucket"] in FAILED:
+            if bot == "pullfrog" and bot not in self.ignore_bots and approval and approval["bucket"] in FAILED:
                 bot_failed.append(f"pullfrog approval failed on {short}: {approval['link']}")
             if done:
                 failed = [name for name, c in own_checks.items() if c["bucket"] in FAILED]
@@ -568,7 +619,17 @@ class Watcher:
         summary = "; ".join(p for p in parts if p)
         checks_key = f"checks:{head}"
 
-        self.state["engaged"][head] = sorted(engaged)
+        self.state["observed"][head] = sorted((observed - ignored) & set(GATING_BOTS))
+        absent = sorted(required - observed)
+        now = time.time()
+        waits: dict[str, float] = self.state["bot_wait"].setdefault(head, {})
+        for bot in required:
+            waits.setdefault(bot, now)
+        for bot in [b for b in waits if b not in required]:
+            del waits[bot]
+        overdue = [b for b in absent if now - waits.get(b, now) > REQUIRED_BOT_WAIT]
+        if overdue and self.until == "ready":
+            self.finish(1, [f"needs-human: {', '.join(overdue)} has not started on {short} after {REQUIRED_BOT_WAIT // 60} minutes; dispatch it or drop --require-review-bot"])
         # Decide whether to stop. A green or ready line carries the same summary
         # as the checks line, so it marks that event as reported.
         if self.until != "any-change":
@@ -628,10 +689,11 @@ def main() -> None:
     parser.add_argument("--until", choices=("green", "ready", "any-change"), default="ready")
     parser.add_argument("--interval", type=int, default=20, help="seconds between polls (default 20, min 5)")
     parser.add_argument("--require-review-bot", action="append", default=[], metavar="BOT", help="bot that must review the head before ready; repeat for several (pullfrog, greptile, macroscope)")
+    parser.add_argument("--ignore-review-bot", action="append", default=[], metavar="BOT", help="bot to drop for this run, including a live check, a head review, and saved observed state; repeat for several. Not saved. GitHub-required CI checks stay")
     args = parser.parse_args()
     repo, pr = parse_target(args.pr, args.repo)
     _lock = lock(repo, pr)
-    Watcher(repo, pr, args.until, max(args.interval, 5), args.require_review_bot).run()
+    Watcher(repo, pr, args.until, max(args.interval, 5), args.require_review_bot, args.ignore_review_bot).run()
 
 
 if __name__ == "__main__":

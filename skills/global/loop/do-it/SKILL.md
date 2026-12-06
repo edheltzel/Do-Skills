@@ -8,7 +8,7 @@ description: >-
   do-work, do-docs learning mode only when a wrong belief was corrected,
   do-commit cpp, then do-git-pr-babysit. A bug starts at do-debug's fix path.
   An external PR review runs do-git-pr-review. `/do-it commit` stops at a
-  local commit. Do NOT use
+  local commit. `/do-it land` merges after babysit reports ready. Do NOT use
   for step-by-step review; use `do-plan`, `do-work`, `do-debug`, or
   `do-commit` for those.
 ---
@@ -17,7 +17,7 @@ description: >-
 
 One run, no menus. The user already chose end-to-end. Fire only on an explicit LFG, "let's go", `/do-it`, or an ask to take this all the way. A vague "continue" is not a trigger.
 
-Pass `mode:return-to-caller` to every child. Children return `status: done | blocked | needs-human` plus the artifact path. Do not print their Next blocks. `do-it` never lands or merges. Do not post review replies; external PR review comments post only when the user's ask named commenting, never on a caller's permission.
+Pass `mode:return-to-caller` to every child. Children return `status: done | blocked | needs-human` plus the artifact path. Do not print their Next blocks. Plain `/do-it` never lands or merges. `/do-it land` is the user's explicit go to merge, and only after babysit reports ready. Do not post review replies; external PR review comments post only when the user's ask named commenting, never on a caller's permission.
 
 ## Route
 
@@ -27,7 +27,8 @@ Pass `mode:return-to-caller` to every child. Children return `status: done | blo
 4. **Feature.** A settled change to the product. When the user names a plan path, that path is the work source: hand it straight to `do-work` and do not invoke `do-plan` on it. `do-plan` revises an existing plan in place, so calling it would change the plan the user gave you. Otherwise invoke `do-plan`, if installed, with the request. Missing plan input (`blocked` or `needs-human`, including no requirements to plan from) stops. Do not search `docs/plans/` for a plan you were not given. A plan path assumption mode just wrote is the work source; do not replan over it.
 5. **Build.** After the vague-idea route or the feature route returns `done` with a plan path, or when the user named a plan path, invoke `do-work`, if installed, with that plan path. `do-work` owns simplify and review. Anything but `done` stops. A verified bug fix skips this step and goes to Learnings.
 6. **Learnings.** After Build returns `done`, or after a verified bug fix, and only when this run corrected a wrong belief (a diagnosis, plan, or fix that was believed and then disproved). Invoke `do-docs` learning mode, if installed, with `mode:return-to-caller`. Its caller return is `done` for either outcome: a saved note, or a justified skip when the code, tests, or docs already carry the reason. The artifact path is present only when a note was written (the solutions path the project's AGENTS.md names, otherwise `docs/solutions/`). Continue to Ship on that `done`. `blocked` or `needs-human` stops. Skip this step when no wrong belief was corrected. A missing `do-docs` does not stop the run; say the learning was not written.
-7. **Ship.** Invoke `do-commit`, if installed. Default is `cpp` (commit, push, PR). `/do-it commit` is a local commit and stops there. Roborev runs only when this checkout opted in, by the test `do-commit` owns; findings it cannot clear in three rounds return `needs-human` and stop. No Mistakes runs only when this repo was already initialized; otherwise `do-commit` publishes the normal way and the run continues. An unavailable gate in an initialized repo returns `blocked` and stops without publishing. A no-mistakes `ask-user` gate, or any `needs-human`, stops. Never pass `land` on this step. After successful `cpp`, invoke `do-git-pr-babysit` with the PR URL and `mode:return-to-caller`; it watches for CI and review. Stop at ready.
+7. **Ship.** Invoke `do-commit`, if installed. Default is `cpp` (commit, push, PR). `/do-it commit` is a local commit and stops there. Roborev runs only when this checkout opted in, by the test `do-commit` owns; findings it cannot clear in three rounds return `needs-human` and stop. No Mistakes runs only when this repo was already initialized; otherwise `do-commit` publishes the normal way and the run continues. An unavailable gate in an initialized repo returns `blocked` and stops without publishing. A no-mistakes `ask-user` gate, or any `needs-human`, stops. Never pass `land` on this step. After successful `cpp`, invoke `do-git-pr-babysit` with the PR URL and `mode:return-to-caller`; it waits for CI, and for Pullfrog only when this checkout opted in. Plain `/do-it` stops at ready. `/do-it land` continues to Merge.
+8. **Merge.** `/do-it land` only, and only after babysit returns `done` (ready). Invoke `do-commit land` with `mode:return-to-caller`, the grant `user-go: do-it land`, the PR URL, and the head SHA babysit cleared. The user typing `/do-it land` is the explicit go, so do-commit merges instead of returning `needs-human`. Anything but `done` stops and reports. Deploy stays out of scope. Plain `/do-it` never reaches this step.
 
 A missing child skill stops the run. Say which one.
 
@@ -44,7 +45,7 @@ Stop, say why, and leave nothing newly pushed, when:
 
 ## Report
 
-Short. What ran, each artifact path, the PR URL when one exists, and why a stop happened. On the external PR route, stop after reporting. Do not offer Post comments and do not invoke `do-git-pr-comment`; posting already happened inside `do-git-pr-review` when the ask named it, and an unauthorized review returns `needs-human` instead of a menu. On `/do-it commit`, Next is `do-commit cp` (publish the local commit). After babysit returns ready, use the block below; otherwise report the stop without offering land.
+Short. What ran, each artifact path, the PR URL when one exists, and why a stop happened. On the external PR route, stop after reporting. Do not offer Post comments and do not invoke `do-git-pr-comment`; posting already happened inside `do-git-pr-review` when the ask named it, and an unauthorized review returns `needs-human` instead of a menu. On `/do-it commit`, Next is `do-commit cp` (publish the local commit). After `/do-it land` merges, report the merged PR and skip the block below. After babysit returns ready on plain `/do-it`, use the block below; otherwise report the stop without offering land.
 
 ## Next
 

@@ -35,7 +35,7 @@ Write a report artifact under `docs/plans/` naming the disposition and evidence,
 - Publish an authorized comment: `do-git-pr-comment`.
 - Safe branch and publication rules: `do-git-safe-pr-workflow`.
 - Roborev before the push, when this checkout opted in: `do-commit`.
-- Watch the updated PR through CI and review: `do-git-pr-babysit`.
+- Watch the updated PR through CI, and through Pullfrog when this checkout opted in: `do-git-pr-babysit`.
 
 ## Next
 

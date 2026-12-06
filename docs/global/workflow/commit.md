@@ -23,7 +23,7 @@ npx skills update do-commit
 
 `do-commit` turns the current local changes into a Conventional Commit. It commits with `git add` / `git commit`.
 
-It never pushes unless the mode or the user asks. `/do-commit` ends after the commit. `cp` (or `push`) publishes. `cpp` also opens a PR. `land` merges, and only when you say go.
+It never pushes unless the mode or the user asks. `/do-commit` ends after the commit. `cp` (or `push`) publishes. `cpp` also opens a PR. `land` merges, and only when you say go. Typing `/do-it land` is that go: `do-it` passes the grant `user-go: do-it land` with the PR URL and the cleared head SHA, and land merges that already-open PR at that head only. That path commits nothing, publishes nothing, and opens no PR. Any other caller that asks for land does not.
 
 On the push path, roborev reviews every commit locally before anything leaves the machine, only when this checkout opted in. Opt-in is `roborev = true` under `[review]` in your GAP config (`~/.config/gap/gap.toml`, or `$XDG_CONFIG_HOME/gap/gap.toml`) or in the repo's `.gap/gap.toml`, or this checkout already runs it (`grep -E '^[[:space:]]*[^#]' <post-commit hook> | sed -E 's/(^|[[:space:]])#.*$//' | grep -qw roborev`, so a full-line comment does not count and a trailing ` #...` comment preceded by whitespace does not either; a quoted `#` after whitespace is a known limit, or `roborev repo list` shows the checkout). Installing the binary is not an opt-in. `roborev = false` in the repo's `.gap/gap.toml` turns it off for that repo, whatever your GAP config says. Real findings get fixed in new commits; false ones are commented and closed; three failing rounds stop for you. The skill's [Roborev procedure](https://github.com/edheltzel/Do-Skills/blob/master/skills/global/workflow/do-commit/references/procedure.md#roborev) owns the command details.
 
@@ -41,7 +41,7 @@ Type `/do-commit`, or the agent reaches for it when you say commit, push, ship, 
 
 Reach for it when local work should be recorded or published. For sync, conflicts, or undo, use [git-safe-pr-workflow](./git-safe-pr-workflow.md). For review comments, use [git-pr-review-triage](./git-pr-review-triage.md). Dependent PRs belong in [gh-stack](./gh-stack.md).
 
-`/do-commit cp` is commit and push. `/do-commit cpp` also opens a PR. `/do-commit land` then runs `gh pr merge`. Land does not run because a caller asked.
+`/do-commit cp` is commit and push. `/do-commit cpp` also opens a PR. `/do-commit land` then runs `gh pr merge`. Land does not run because a caller asked, except when you invoked `/do-it land` and that run passes the grant. A granted land merges that cleared SHA immediately, with `--match-head-commit`, and never turns on auto-merge. If it cannot merge now, it hands the PR back to babysit instead of waiting.
 
 ## The gates
 
