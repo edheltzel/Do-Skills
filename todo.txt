@@ -1,12 +1,22 @@
 2026-10-14 Move the Tern Plannotator launcher from /tmp into dotfiles and export PLANNOTATOR_BROWSER, falling back to open outside Tern +doskills
-2026-11-19 Decide whether to salvage GAP commit f37e089 (Foundry forge/ scaffold) from gap.bundle; gitbutler/workspace is deleted and 7673fd8 + c346119 are already on GAP master +doskills @waiting Ed's call report:/Users/ed/Developer/Atlas/branch-backups-2026-11-19
-2026-11-22 Finish do-gh-pm Phase 4 golden templates: build views and automations on GAT boards #2-#6, resolve #6 Type field, and record template numbers in do-gh-pm +doskills issue:https://github.com/edheltzel/GAP/issues/26
-2026-11-19 Run but teardown in Do-Skills; .git/gitbutler and virtual_branches.toml are still present +doskills dep:drop-gitbutler
-2026-11-23 PR workflow skills route through roborev and Pullfrog (do-commit cpp starts babysit; babysit waits for Pullfrog after roborev) +doskills
-2026-11-25 Add intake routing and assumption-mode planning to do-it and do-plan +doskills dep:loop-group note:docs/plans/research/2026-11-25-loop-comparison.md
-2026-11-25 Wire a learnings step (do-docs) into do-it and make do-plan read learnings +doskills dep:loop-group note:docs/plans/research/2026-11-25-loop-comparison.md
-2026-11-25 Add a UI browser check and a small-diff review lane to do-work +doskills dep:loop-group note:docs/plans/research/2026-11-25-loop-comparison.md
-2026-11-25 Add a /do-it land merge grant +doskills dep:loop-group note:docs/plans/research/2026-11-25-loop-comparison.md
-x 2026-11-30 2026-11-30 Adopt pinned Modern Web Guidance and retire do-modern-css +doskills id:mwg-adoption report:docs/project/frontend/modern-web-guidance.md
-x 2026-11-30 2026-11-30 Sync all Modern Web Guidance docs and website links +doskills id:mwg-docs report:docs/project/frontend/modern-web-guidance.md
-x 2026-12-01 2026-12-01 Point Modern Web Guidance Source button to original Google docs +doskills
+2026-11-22 Finish do-gh-pm Phase 4 by hand on GAT boards #2-#6: enable workflows (Item added, Item closed, Auto-close issue), group Board by Status, pick Roadmap date field; add Docs and Chore org issue types (needs admin:org) +doskills issue:https://github.com/edheltzel/GAP/issues/26
+x 2026-12-05 2026-11-23 PR workflow skills route through roborev and Pullfrog (do-commit cpp starts babysit; babysit waits for Pullfrog after roborev) +doskills report:branch-feat/loop-upgrades
+x 2026-12-05 2026-11-25 Add intake routing and assumption-mode planning to do-it and do-plan +doskills dep:loop-group note:docs/plans/research/2026-11-25-loop-comparison.md
+x 2026-12-05 2026-11-25 Wire a learnings step (do-docs) into do-it and make do-plan read learnings +doskills dep:loop-group note:docs/plans/research/2026-11-25-loop-comparison.md
+x 2026-12-05 2026-11-25 Add a UI browser check and a small-diff review lane to do-work +doskills dep:loop-group note:docs/plans/research/2026-11-25-loop-comparison.md report:branch-feat/loop-upgrades
+x 2026-12-05 2026-11-25 Add a /do-it land merge grant +doskills dep:loop-group note:docs/plans/research/2026-11-25-loop-comparison.md
+x 2026-12-05 2026-12-01 Merge PR #85 Modern Web Guidance adoption +doskills pr:https://github.com/edheltzel/Do-Skills/pull/85 report:merged-2026-12-02
+x 2026-12-05 2026-11-19 Run but teardown in Do-Skills; .git/gitbutler and virtual_branches.toml are still present. docs/doskills-cutover-status (644a884) is not on master +doskills dep:drop-gitbutler report:.git/gitbutler+log.excludeDecoration-removed-2026-12-05 644a884-in-feat/loop-upgrades
+2026-12-05 Push feat/loop-upgrades and open its PR (4 commits, 4bfef34..491a6ef), then build the site and run check:links and check:platform-migration +doskills
+2026-12-06 Push feat/site-seo and open its PR (SEO titles, descriptions, agent skills page, structured data) +doskills
+2026-12-06 Layout cleanup P0: record the audit before-list (no new script) +doskills id:layout-0 @waiting plan review note:docs/plans/2026-12-06-skill-layout-cleanup.md
+2026-12-06 Layout cleanup P1: lowercase, unified skill subfolder names (reference, template, Workflows, Tools, playbooks) +doskills id:layout-1 dep:layout-0 @waiting plan review note:docs/plans/2026-12-06-skill-layout-cleanup.md
+2026-12-06 Layout cleanup P2: move loose skill docs into references/ +doskills id:layout-2 dep:layout-1 @waiting plan review note:docs/plans/2026-12-06-skill-layout-cleanup.md
+2026-12-06 Layout cleanup P3: move skills/project/frontend/references to shared/frontend +doskills id:layout-3 dep:layout-0 @waiting plan review note:docs/plans/2026-12-06-skill-layout-cleanup.md
+2026-12-06 Layout cleanup P4: per-skill LICENSE for uber-* and SOURCE.md for copied skills +doskills id:layout-4 dep:layout-0 @waiting plan review note:docs/plans/2026-12-06-skill-layout-cleanup.md
+2026-12-06 Layout cleanup P5: link or delete the 16 unlinked sub-skills +doskills id:layout-5 dep:layout-0 @waiting plan review note:docs/plans/2026-12-06-skill-layout-cleanup.md
+2026-12-06 Layout cleanup P6: merge project/personal into global/personal +doskills id:layout-6 dep:layout-0 @waiting plan review note:docs/plans/2026-12-06-skill-layout-cleanup.md
+2026-12-06 Layout cleanup P7: install docs with -y, group table, --list preview, bulk update +doskills id:layout-7 dep:layout-6 @waiting plan review note:docs/plans/2026-12-06-skill-layout-cleanup.md
+2026-12-06 Layout cleanup P9: verify layout, links, real install and site build +doskills id:layout-9 dep:layout-1 dep:layout-2 dep:layout-3 dep:layout-4 dep:layout-5 dep:layout-7 dep:layout-8 @waiting plan review note:docs/plans/2026-12-06-skill-layout-cleanup.md
+2026-12-06 Layout cleanup P8: write Managing skills workflow (add, edit, improve, update, rename, delete do- skills) in CONTRIBUTING.md using npx skills and gap, linked from README and AGENTS.md +doskills id:layout-8 dep:layout-6 @waiting plan review note:docs/plans/2026-12-06-skill-layout-cleanup.md
+2026-12-06 Apply approved site UI audit fixes on feat/site-seo +doskills @waiting fix list pick note:.worktrees/site-seo/docs/plans/2026-12-06-site-ui-audit.md
