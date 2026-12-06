@@ -1,3 +1,10 @@
+---
+title: "do-brainstorm: vague idea to a requirements file"
+description: "In Claude Code, turn a vague idea into a requirements file: behavior, audience, what is out, and a success test. It does not pick libraries."
+sidebar:
+  label: "Brainstorm"
+---
+
 # Brainstorm
 
 Quickstart:

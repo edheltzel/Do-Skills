@@ -1,3 +1,10 @@
+---
+title: "do-create-cli: generate a TypeScript CLI"
+description: "Generates a TypeScript CLI with Bun setup, docs, JSON output, and exit codes, starting at the simplest tier. Use it in Cursor to make or extend a CLI."
+sidebar:
+  label: "CreateCLI"
+---
+
 # CreateCLI
 
 Quickstart:

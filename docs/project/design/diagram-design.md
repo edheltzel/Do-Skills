@@ -1,3 +1,10 @@
+---
+title: "do-diagram-design: diagrams from plain English"
+description: "Turns plain English into editorial diagrams as HTML with inline SVG, across 52 types. Use it in Cursor when a diagram should match your brand."
+sidebar:
+  label: "Diagram Design"
+---
+
 # Diagram Design
 
 Quickstart:

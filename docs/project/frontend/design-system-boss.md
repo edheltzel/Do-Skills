@@ -1,3 +1,10 @@
+---
+title: "do-design-system-boss: route design work"
+description: "Routes design-system work: reads the app, matches one playbook, and copies its steps into state. Use it when you are unsure which design skill fits."
+sidebar:
+  label: "Design system boss"
+---
+
 # Design system boss
 
 Quickstart:

@@ -1,3 +1,10 @@
+---
+title: "do-work: execute a plan one unit at a time"
+description: "In Claude Code, execute a named plan or accepted PR feedback, one unit at a time, in the checkout you already have. It does not commit or push."
+sidebar:
+  label: "Work"
+---
+
 # Work
 
 Quickstart:

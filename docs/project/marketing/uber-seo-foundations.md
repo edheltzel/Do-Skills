@@ -1,3 +1,10 @@
+---
+title: "uber-seo-foundations: SEO rules and routing"
+description: "Shared SEO rulebook mapping a goal to the right Ubersuggest tool or sibling skill. Every figure comes from a tool call, and a failed call is said plainly."
+sidebar:
+  label: "Uber: SEO Foundations"
+---
+
 # Uber: SEO Foundations
 
 Quickstart:

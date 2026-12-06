@@ -1,3 +1,10 @@
+---
+title: "do-backend: Effect, Go, Python, Rust"
+description: "Writes and reviews Effect TypeScript plus Go, Python, and Rust backends. Reach for it in Claude Code or Codex for an Effect service or a backend review."
+sidebar:
+  label: "Backend"
+---
+
 # Backend
 
 Quickstart:

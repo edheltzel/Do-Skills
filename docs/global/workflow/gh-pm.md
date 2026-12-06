@@ -1,3 +1,10 @@
+---
+title: "do-gh-pm: GitHub Projects boards from the CLI"
+description: "From Claude Code or Codex, drive GitHub Projects v2 with gh: scaffold a board and an Epic to Task tree. Field changes are dry-run first."
+sidebar:
+  label: "GitHub Projects CLI"
+---
+
 # GitHub Projects CLI
 
 Quickstart:

@@ -1,3 +1,10 @@
+---
+title: "do-no-use-effect: drop needless useEffect"
+description: "Steers React and Next.js away from unnecessary useEffect, toward derived state and event handlers. Use it in Cursor before you write an Effect."
+sidebar:
+  label: "No useEffect"
+---
+
 # No useEffect
 
 Quickstart:

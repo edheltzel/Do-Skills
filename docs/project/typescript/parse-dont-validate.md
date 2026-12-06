@@ -1,3 +1,10 @@
+---
+title: "do-parse-dont-validate: parse at the boundary"
+description: "Turns raw input into precise types at the boundary so illegal states cannot exist later. A parser keeps the proof in the type; a validator drops it."
+sidebar:
+  label: "Parse, Don't Validate"
+---
+
 # Parse, Don't Validate
 
 Quickstart:

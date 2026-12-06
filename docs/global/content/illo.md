@@ -1,3 +1,10 @@
+---
+title: "do-illo: print-style editorial illustrations"
+description: "Turn an idea or article into a print-style illustration: one scene, a mini-comic, a diagram, or a cutout. It runs only when you ask for illo."
+sidebar:
+  label: "Illo"
+---
+
 # Illo
 
 Quickstart:

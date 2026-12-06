@@ -1,3 +1,10 @@
+---
+title: "do-council: three models review one request"
+description: "Ask Claude Code or Codex to convene three models from three providers on one request. They do not edit or push, and a missing provider stops the run."
+sidebar:
+  label: "Council"
+---
+
 # Council
 
 Quickstart:

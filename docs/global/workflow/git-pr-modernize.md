@@ -1,3 +1,10 @@
+---
+title: "do-git-pr-modernize: update an old pull request"
+description: "Reassess an old pull request against its current base and update it only if the idea still belongs. A clean rebase does not prove it is still needed."
+sidebar:
+  label: "PR Modernize"
+---
+
 # PR Modernize
 
 Quickstart:

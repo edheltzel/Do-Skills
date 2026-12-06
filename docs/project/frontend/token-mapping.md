@@ -1,3 +1,10 @@
+---
+title: "do-token-mapping: map styles to tokens"
+description: "Reports how hardcoded hex, px, and shadow values map onto a project's existing design tokens. It finds the matches and never edits the code."
+sidebar:
+  label: "Token mapping"
+---
+
 # Token mapping
 
 Quickstart:

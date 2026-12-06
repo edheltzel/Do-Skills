@@ -1,3 +1,10 @@
+---
+title: "do-first-principles: rebuild from hard facts"
+description: "Break a problem into facts that cannot change, challenge the soft constraints, and rebuild from those. Policies and hunches are not treated as truths."
+sidebar:
+  label: "First Principles"
+---
+
 # First Principles
 
 Quickstart:

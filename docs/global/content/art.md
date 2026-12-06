@@ -1,3 +1,10 @@
+---
+title: "do-art: static diagrams, charts, and headers"
+description: "From Codex or Cursor, turn an idea into a static visual: a header, diagram, chart, or icon. Use it for something people see, not a UI control."
+sidebar:
+  label: "Art"
+---
+
 # Art
 
 Quickstart:

@@ -1,3 +1,10 @@
+---
+title: "modern-web-guidance: browser platform guides"
+description: "Searches vendored browser-platform guides before HTML, CSS, and client-side JavaScript work. Check current support data against your browser targets."
+sidebar:
+  label: "Modern Web Guidance"
+---
+
 # Modern Web Guidance
 
 Quickstart:

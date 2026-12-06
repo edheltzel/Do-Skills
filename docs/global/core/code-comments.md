@@ -1,3 +1,10 @@
+---
+title: "do-code-comments: comments that carry the why"
+description: "Write comments a later reader cannot get from the structure: why, why not, what must stay true, and what already went wrong here."
+sidebar:
+  label: "Code Comments"
+---
+
 # Code Comments
 
 Quickstart:

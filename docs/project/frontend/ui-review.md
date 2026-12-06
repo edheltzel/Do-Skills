@@ -1,3 +1,10 @@
+---
+title: "do-ui-review: critique a screen or flow"
+description: "Critiques a screen, flow, prototype, or build, accessibility included, and ranks what is broken. In Claude Code a finding needs evidence, not taste."
+sidebar:
+  label: "UI Review"
+---
+
 # UI Review
 
 Quickstart:

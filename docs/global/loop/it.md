@@ -1,3 +1,10 @@
+---
+title: "do-it: one skill from idea to pull request"
+description: "Run one end-to-end ask in Claude Code or Codex: plan, build, and open a PR, or skip the plan for a bug. It never merges."
+sidebar:
+  label: "LFG"
+---
+
 # LFG
 
 Quickstart:

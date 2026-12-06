@@ -1,3 +1,10 @@
+---
+title: "uber-project-setup: first Ubersuggest setup"
+description: "Sets a website up in Ubersuggest: project, competitors, AI-answer topics, and keywords to track. Nothing is saved until you review the proposed set."
+sidebar:
+  label: "Uber: Project Setup"
+---
+
 # Uber: Project Setup
 
 Quickstart:

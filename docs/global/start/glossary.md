@@ -1,3 +1,10 @@
+---
+title: "Agent skills glossary: SKILL.md, harness, LFG"
+description: "Definitions for terms in these docs: SKILL.md, agent harness, scope, LFG, and the do-commit modes. Use it when a page uses a word you have not met."
+sidebar:
+  label: "Glossary"
+---
+
 # Glossary
 
 Short definitions for terms used across these docs. To get set up, see [Install](./install.md).

@@ -1,3 +1,10 @@
+---
+title: "do-git-pr-comment: draft and post PR comments"
+description: "Draft and post GitHub PR comments, inline review comments, and replies. It posts only when you asked to post in this run."
+sidebar:
+  label: "PR Comment"
+---
+
 # PR Comment
 
 Quickstart:

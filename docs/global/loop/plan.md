@@ -1,3 +1,10 @@
+---
+title: "do-plan: write an implementation plan"
+description: "In Cursor or Codex, write a plan a later run can execute: ordered units, each with a done test and a check that can fail. It does not implement."
+sidebar:
+  label: "Plan"
+---
+
 # Plan
 
 Quickstart:

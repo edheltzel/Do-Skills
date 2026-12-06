@@ -1,3 +1,10 @@
+---
+title: "do-redesign: diagnose an existing screen"
+description: "Diagnoses an interface that already exists, listing every generic pattern it finds, then fixes only the findings you keep. It never rewrites the page."
+sidebar:
+  label: "Redesign"
+---
+
 # Redesign
 
 Quickstart:
