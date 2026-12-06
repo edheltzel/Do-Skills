@@ -1,0 +1,118 @@
+{
+  "summary": {
+    "health_score": 57,
+    "business_type": "Open-source developer tool / documentation site",
+    "top_findings": [
+      "79 of 81 pages share one meta description",
+      "Homepage title and H1 never say 'agent skills', 'Claude Code' or 'SKILL.md'",
+      "Page titles are internal names (LFG, Art, Simplify)",
+      "GitHub repo has no topics, homepage, or search-friendly description",
+      "Not listed in any skill directory; brand exists only as the repo"
+    ],
+    "quick_wins": [
+      "Set GitHub topics, description and homepage (5 minutes)",
+      "Retitle the homepage and rewrite its description",
+      "Add a description line to each docs page",
+      "Redirect /project/frontend/modern-css/",
+      "Add the skills.sh badge to the README"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 80,
+      "what_works": [],
+      "findings": []
+    },
+    {
+      "name": "Content Quality",
+      "score": 54,
+      "what_works": [],
+      "findings": []
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 35,
+      "what_works": [],
+      "findings": []
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 45,
+      "what_works": [],
+      "findings": []
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 62,
+      "what_works": [],
+      "findings": []
+    },
+    {
+      "name": "Images",
+      "score": 70,
+      "what_works": [],
+      "findings": []
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": null,
+      "what_works": [],
+      "findings": [
+        {
+          "title": "Not measured",
+          "severity": "Info",
+          "description": "PageSpeed Insights quota was 0 per day",
+          "recommendation": "Run Lighthouse or add a PSI API key"
+        }
+      ]
+    }
+  ],
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Critical Fixes",
+        "timeframe": "Week 1",
+        "items": [
+          "Set GitHub About: description, homepage https://doskills.edheltzel.codes, 18 topics (findings/discovery.md)",
+          "Homepage title, H1, intro and description lead with 'agent skills for Claude Code, Codex and Cursor' (site/src/pages/index.astro, site/src/site.js, site/astro.config.ts)",
+          "Give every docs page a unique title and description in frontmatter, and require it in .agents/writing-docs.md",
+          "Rewrite the README first screen around the claim and the npx skills install"
+        ]
+      },
+      {
+        "name": "Phase 2: High-Impact Improvements",
+        "timeframe": "Weeks 2-3",
+        "items": [
+          "Add 'What are agent skills?' page and retitle /docs/ as the agent skills catalog with one-line descriptions",
+          "Fix the double H1 on 79 pages; redirect /project/frontend/modern-css/ and drop it from the sitemap; rename the second 'Docs' page",
+          "Add Person author, dateModified, BreadcrumbList, SoftwareSourceCode and HowTo (install) JSON-LD in BaseLayout.astro",
+          "List every skill in llms.txt; give the homepage a real index.md",
+          "Add an about page naming the author and which skills are vendored"
+        ]
+      },
+      {
+        "name": "Phase 3: Content & Authority",
+        "timeframe": "Month 2",
+        "items": [
+          "Share the npx skills add install link so skills.sh picks up installs; add the skills.sh badge",
+          "Submit the strongest single skill to AgenticSkills and Skills Directory, then VoltAgent and Composio lists once installs exist",
+          "Expand the 13 pages under 300 words from their SKILL.md; move Quickstart below 'What it does'",
+          "Publish one off-site piece (blog or YouTube walkthrough of the loop)"
+        ]
+      },
+      {
+        "name": "Phase 4: Monitoring & Iteration",
+        "timeframe": "Ongoing",
+        "items": [
+          "Add Google Search Console and Bing Webmaster Tools; submit sitemap-index.xml",
+          "Measure LCP, INP, CLS with Lighthouse or a PSI key (quota blocked this run)",
+          "Apply to Awesome Claude Code after 14 days of active development or 100 stars"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/"
+  }
+}
