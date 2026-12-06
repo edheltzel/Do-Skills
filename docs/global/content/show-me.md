@@ -1,3 +1,10 @@
+---
+title: "do-show-me: explain a topic with a small visual"
+description: "In Claude Code or Cursor, explain the current topic with a compact visual instead of prose: a tree, a Mermaid diagram, a diff, or one HTML file."
+sidebar:
+  label: "Show Me"
+---
+
 # Show Me
 
 Quickstart:

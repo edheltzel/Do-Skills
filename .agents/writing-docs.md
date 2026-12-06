@@ -37,12 +37,21 @@ For `modern-web-guidance`, the Source button links to the original Google Develo
 
 ## Page template
 
+Every page opens with frontmatter. `title` is at most 48 characters, starts with the skill's directory name, and names the job in the words people search for. `description` is 120 to 155 characters and unique across the site. `sidebar.label` repeats the H1. The site shows `title` as the page heading and drops the Markdown H1.
+
 Fill the template below. The **fixed frame** (Quickstart, Source link,
 `## What it does`, `## When to reach for it`, `## Where it fits`) appears on
 every page. The **adaptable middle** — `## Prerequisites` and the free-form
 substance sections — carries only what this skill earns; delete the rest.
 
 <page-template>
+
+---
+title: "<dir-name>: <the job, in the words a searcher types>"
+description: "<120 to 155 characters: what the skill does and when to use it, unique to this page>"
+sidebar:
+  label: "<Skill Title>"
+---
 
 # <Skill Title>
 

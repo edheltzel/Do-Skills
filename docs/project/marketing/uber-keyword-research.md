@@ -1,3 +1,10 @@
+---
+title: "uber-keyword-research: ranked keyword list"
+description: "Runs keyword research for a topic or product and returns clusters ranked by opportunity, not volume. In Claude Code it states the market of every figure."
+sidebar:
+  label: "Uber: Keyword Research"
+---
+
 # Uber: Keyword Research
 
 Quickstart:

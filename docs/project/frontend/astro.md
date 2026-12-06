@@ -1,3 +1,10 @@
+---
+title: "do-astro: Astro agent skill for Claude Code"
+description: "Steers pages, components, CLI, adapters, and layout in an Astro project, with docs.astro.build as the API source. Use it for Astro work in Claude Code."
+sidebar:
+  label: "Astro"
+---
+
 # Astro
 
 Quickstart:

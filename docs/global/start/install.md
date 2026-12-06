@@ -1,3 +1,10 @@
+---
+title: "Install agent skills for Claude Code and Codex"
+description: "Install one skill or a whole group with npx skills, for Claude Code, Codex, Cursor, or Pi. You need a harness and Node.js 22 or newer first."
+sidebar:
+  label: "Install"
+---
+
 # Install
 
 ## What you are installing

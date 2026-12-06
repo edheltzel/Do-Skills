@@ -1,3 +1,10 @@
+---
+title: "do-tech-writing: terse commits, issues, specs"
+description: "Use in Cursor or Claude Code to keep commits, issues, and specs terse for a human and a machine. A sentence that earns nothing gets cut."
+sidebar:
+  label: "Technical Writing"
+---
+
 # Technical Writing
 
 Quickstart:

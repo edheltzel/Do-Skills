@@ -1,3 +1,10 @@
+---
+title: "do-git-safe-pr-workflow: safer pull requests"
+description: "Walk a GitHub pull request with reversible steps: branch, sync, resolve conflicts, undo, and land. It keeps main clean without fluent git."
+sidebar:
+  label: "Git Safe PR Workflow"
+---
+
 # Git Safe PR Workflow
 
 Quickstart:

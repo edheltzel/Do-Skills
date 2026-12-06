@@ -1,3 +1,10 @@
+---
+title: "do-build-design-system: build from your UI"
+description: "Builds a design system, or one phase of it, from UI an app already ships. Use it to extract tokens or replace hardcoded colors without inventing values."
+sidebar:
+  label: "Build a design system"
+---
+
 # Build a design system
 
 Quickstart:

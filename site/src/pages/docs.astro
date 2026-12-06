@@ -20,12 +20,13 @@ for (const page of pages) {
 const scopes = ["global", "project"] as const;
 const hrefFor = (id: string) => withBase(`/${id}/`, import.meta.env.BASE_URL);
 const label = (value: string) => (value === "start" ? "Start here" : value.replace(/-/g, " "));
+const labelOf = (page: (typeof pages)[number]) => (page.data.sidebar && page.data.sidebar.label) || page.data.title;
 const rank = (entry: { scope: string; group: string }) => (entry.scope === "global" && entry.group === "start" ? 0 : 1);
 ---
 
 <BaseLayout
-  title="Docs"
-  description="Human-facing pages for the skills in Do-Skills. One page per promoted skill, read from the repo docs/ tree."
+  title="Agent skills catalog"
+  description="Docs pages for the Do Skills agent skills for Claude Code, Codex and Cursor: the loop from idea to pull request, and the stack skills per project."
 >
   <div class="flex min-h-screen flex-col">
     <Header collection="docs" showSidebar={false} />
@@ -35,12 +36,13 @@ const rank = (entry: { scope: string; group: string }) => (entry.scope === "glob
         class="mt-2 text-foreground"
         style="font-size: var(--nb-h1-size); font-weight: var(--nb-h1-weight); letter-spacing: var(--nb-h1-tracking); line-height: var(--nb-h1-leading);"
       >
-        Docs
+        Agent skills catalog
       </h1>
       <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-muted-foreground">
-        Human-facing pages for the skills in this repository, one per promoted skill.
-        Each page explains what a skill does, when to reach for it, and where it sits among the others.
-        Internal plans and agent-only notes stay out of this site.
+        An agent skill is a SKILL.md file your coding agent reads and follows: Claude Code, Codex, Cursor, Pi or Empryo.
+        Each skill with a docs page is listed here, with what it does, when to reach for it, and where it sits among the others.
+        The <a class="text-foreground underline underline-offset-2" href="https://github.com/edheltzel/Do-Skills#readme">repository README</a> lists every skill.
+        New to skills? Read <a class="text-foreground underline underline-offset-2" href="/global/start/agent-skills/">What are agent skills?</a>
       </p>
       <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-muted-foreground">
         Global skills are installed once and work in any repo. Project skills are installed per stack, from inside the project that needs them.
@@ -64,14 +66,15 @@ const rank = (entry: { scope: string; group: string }) => (entry.scope === "glob
                   <ul class="mt-3 grid gap-2 sm:grid-cols-2">
                     {entry.pages
                       .slice()
-                      .sort((a, b) => a.data.title.localeCompare(b.data.title))
+                      .sort((a, b) => labelOf(a).localeCompare(labelOf(b)))
                       .map((page) => (
                         <li>
                           <a
                             href={hrefFor(page.id)}
                             class="block rounded-lg border border-border px-3 py-2 text-foreground no-underline transition-colors hover:border-border-strong hover:bg-accent"
                           >
-                            {page.data.title}
+                            <span class="block">{labelOf(page)}</span>
+                            {page.data.description && <span class="mt-0.5 block text-sm text-muted-foreground">{page.data.description}</span>}
                           </a>
                         </li>
                       ))}

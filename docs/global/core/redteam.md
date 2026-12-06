@@ -1,3 +1,10 @@
+---
+title: "do-redteam: attack an idea, do not implement"
+description: "Attack an idea, judge one named option against the evidence, or build alternatives and pick one. It does not implement the winner or review a code diff."
+sidebar:
+  label: "Red Team"
+---
+
 # Red Team
 
 Quickstart:

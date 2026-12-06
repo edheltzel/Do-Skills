@@ -1,3 +1,10 @@
+---
+title: "uber-content-demand-finder: content ideas"
+description: "Turns a business description into 50 customer-driven content opportunities with no data tools and no measurements. Use it when you have no account yet."
+sidebar:
+  label: "Uber: Content Demand Finder"
+---
+
 # Uber: Content Demand Finder
 
 Quickstart:

@@ -1,3 +1,10 @@
+---
+title: "do-gh-stack: stacked branches and pull requests"
+description: "Manage an ordered stack of branches and pull requests with the gh stack CLI. Each PR shows only that layer's diff, one parent and at most one child."
+sidebar:
+  label: "gh-stack"
+---
+
 # gh-stack
 
 Quickstart:

@@ -1,3 +1,10 @@
+---
+title: "do-design-patterns-gof: name a GoF pattern"
+description: "Name and choose among the 23 Gang of Four patterns without the old class ceremony. Use it when a review questions whether an abstraction earns its keep."
+sidebar:
+  label: "Design Patterns (Gang of Four)"
+---
+
 # Design Patterns (Gang of Four)
 
 Quickstart:

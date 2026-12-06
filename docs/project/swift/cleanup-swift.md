@@ -1,3 +1,10 @@
+---
+title: "do-cleanup-swift: end-of-session Swift pass"
+description: "Reviews the Swift you touched this session across correctness, types, and macOS conventions, and proposes changes. Nothing lands until you approve it."
+sidebar:
+  label: "Cleanup Swift"
+---
+
 # Cleanup Swift
 
 Quickstart:

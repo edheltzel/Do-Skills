@@ -1,3 +1,10 @@
+---
+title: "do-humanize: flag stiff prose, then rewrite"
+description: "In Cursor or Codex, scan developer text for sentences that fail a plain-prose test. Default mode only writes a report; fix mode applies safe findings."
+sidebar:
+  label: "Humanize"
+---
+
 # Humanize
 
 Quickstart:

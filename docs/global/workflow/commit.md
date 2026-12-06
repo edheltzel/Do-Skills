@@ -1,3 +1,10 @@
+---
+title: "do-commit: Conventional Commits and PRs"
+description: "In Claude Code or Codex, turn local changes into a Conventional Commit. cp pushes, cpp opens a PR, and land merges only when you say go."
+sidebar:
+  label: "Commit"
+---
+
 # Commit
 
 Quickstart:

@@ -1,3 +1,10 @@
+---
+title: "do-make-logo: logo, mark, or wordmark"
+description: "Makes a logo, mark, or wordmark measured against logos you like, and delivers six original directions. Use it to start a product identity."
+sidebar:
+  label: "Make a logo"
+---
+
 # Make a logo
 
 Quickstart:

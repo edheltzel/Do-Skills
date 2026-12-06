@@ -1,3 +1,10 @@
+---
+title: "uber-content-brief: brief from rankings"
+description: "Builds a writer brief for one keyword from the pages that already rank for it. It writes the brief, not the article, and waits before generating one."
+sidebar:
+  label: "Uber: Content Brief"
+---
+
 # Uber: Content Brief
 
 Quickstart:

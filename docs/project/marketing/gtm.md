@@ -1,3 +1,10 @@
+---
+title: "do-gtm: go-to-market from the product"
+description: "Turns what a product does into reasons to try it, paths in, and a way to measure what the work learned. In Codex, claims come only from code and analytics."
+sidebar:
+  label: "GTM"
+---
+
 # GTM
 
 Quickstart:

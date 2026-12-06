@@ -1,3 +1,10 @@
+---
+title: "do-debug: reproduce a failure before any fix"
+description: "In Claude Code or Codex, find why something fails and reproduce it before you pick fix, diagnosis only, or rethink. Commits stay with you."
+sidebar:
+  label: "Debug"
+---
+
 # Debug
 
 Quickstart:

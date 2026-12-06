@@ -1,3 +1,10 @@
+---
+title: "do-component-docs: draft a component's docs"
+description: "Writes a draft documentation entry for one component from its code, stories, and real call sites. Gaps stay marked, and it publishes nothing."
+sidebar:
+  label: "Component docs"
+---
+
 # Component docs
 
 Quickstart:

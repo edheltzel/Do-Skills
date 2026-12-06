@@ -1,3 +1,10 @@
+---
+title: "do-doc-review: fix a plan or requirements doc"
+description: "Read one requirements or plan doc and fix gaps, contradictions, and unverifiable steps in place. An adequate doc gets no other edits."
+sidebar:
+  label: "Doc review"
+---
+
 # Doc review
 
 Quickstart:

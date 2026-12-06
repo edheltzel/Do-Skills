@@ -1,3 +1,10 @@
+---
+title: "do-simplify: same behavior, clearer code"
+description: "Refine code you just changed so its intent is easier to see, without changing behavior, APIs, or error handling. Safety checks stay."
+sidebar:
+  label: "Simplify"
+---
+
 # Simplify
 
 Quickstart:

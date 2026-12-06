@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 export const siteName = 'Do Skills';
 
 export const siteDescription =
-  'A curated set of skills for coding agents: a loop from idea to pull request, plus stack skills you add per project. Install the global set once with npx skills.';
+  'Agent skills for Claude Code, Codex and Cursor: a curated loop from idea to pull request, plus stack skills you add per project. Install with npx skills.';
 
 export const installCommand =
   'npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global -g';
@@ -47,5 +47,5 @@ export const ogImage = {
   path: '/og.png',
   width: 1200,
   height: 630,
-  alt: 'Do Skills. A curated set of skills for coding agents: a loop from idea to pull request, plus stack skills you add per project. Install the global set once with npx skills.',
+  alt: 'Do Skills. Agent skills for Claude Code, Codex and Cursor: a curated loop from idea to pull request, plus stack skills you add per project.',
 };

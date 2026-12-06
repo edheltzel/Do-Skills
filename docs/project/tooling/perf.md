@@ -1,3 +1,10 @@
+---
+title: "do-perf: measure, fix, remeasure speed"
+description: "Turns a speed complaint into a number you can defend: measure a build, fix the named cause, remeasure. Use it in Codex for Electron or web speed."
+sidebar:
+  label: "Perf"
+---
+
 # Perf
 
 Quickstart:

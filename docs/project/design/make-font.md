@@ -1,3 +1,10 @@
+---
+title: "do-make-font: build a font from references"
+description: "Makes an open-licence font from fonts you like, measuring them and fitting an OFL base to those numbers. Use it in Claude Code for your own family."
+sidebar:
+  label: "Make a font"
+---
+
 # Make a font
 
 Quickstart:

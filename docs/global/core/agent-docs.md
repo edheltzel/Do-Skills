@@ -1,3 +1,10 @@
+---
+title: "do-agent-docs: make a repo readable to agents"
+description: "Make a repository legible to Claude Code, Codex, and Cursor: the entry file, the docs it routes through, and the repo shape. One mode loads one reference."
+sidebar:
+  label: "Agent docs"
+---
+
 # Agent docs
 
 Quickstart:

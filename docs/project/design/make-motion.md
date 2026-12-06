@@ -1,3 +1,10 @@
+---
+title: "do-make-motion: short motion graphics video"
+description: "Turns a product or launch idea into a 15 to 25 second motion graphics video built in Remotion. Use it in Codex when the clip must work with the sound off."
+sidebar:
+  label: "Make motion"
+---
+
 # Make motion
 
 Quickstart:

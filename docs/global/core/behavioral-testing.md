@@ -1,3 +1,10 @@
+---
+title: "do-behavioral-testing: test what users see"
+description: "Write tests on what a user observes, not on how the code is wired. A refactor that keeps behavior and breaks a test means the test was wrong."
+sidebar:
+  label: "Behavioral Testing"
+---
+
 # Behavioral Testing
 
 Quickstart:

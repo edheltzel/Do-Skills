@@ -1,3 +1,10 @@
+---
+title: "do-ts-standards: change TypeScript safely"
+description: "A method for TypeScript changes: set local rules, design public types, implement, then verify. In Claude Code, failures stay explicit values."
+sidebar:
+  label: "TypeScript Coding Standards"
+---
+
 # TypeScript Coding Standards
 
 Quickstart:

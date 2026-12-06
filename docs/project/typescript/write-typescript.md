@@ -1,3 +1,10 @@
+---
+title: "do-write-typescript: clear, typed TypeScript"
+description: "Steers new TypeScript toward small composable functions, discriminated unions, and plain control flow. In Cursor, readability wins: a style, not a rewrite."
+sidebar:
+  label: "Pragmatic TypeScript"
+---
+
 # Pragmatic TypeScript
 
 Quickstart:

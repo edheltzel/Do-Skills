@@ -1,3 +1,10 @@
+---
+title: "do-migrate-design-system: adopt a system"
+description: "Moves an app onto a design system that already exists, by audit or full rollout, keeping behaviour unchanged. Use it when the system is settled."
+sidebar:
+  label: "Migrate to a design system"
+---
+
 # Migrate to a design system
 
 Quickstart:

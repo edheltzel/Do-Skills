@@ -1,3 +1,10 @@
+---
+title: "do-docs: write one Diataxis page or a learning"
+description: "In Claude Code, author or improve one Diataxis page, or write a short learning when a fix's reasoning is not in the code. A page stays one type."
+sidebar:
+  label: "Docs"
+---
+
 # Docs
 
 Quickstart:

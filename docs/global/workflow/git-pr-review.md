@@ -1,3 +1,10 @@
+---
+title: "do-git-pr-review: review a remote pull request"
+description: "From Claude Code or Codex, review a remote pull request by URL or number and draft comments. It reviews the PR head and never edits or merges."
+sidebar:
+  label: "PR Review"
+---
+
 # PR Review
 
 Quickstart:
