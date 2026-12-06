@@ -48,14 +48,14 @@ Each scope is split into groups, which are folders of related skills. The global
 Every global skill, once per machine:
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global -g
+npx skills add edheltzel/Do-Skills/skills/global -g
 ```
 
 One stack, from inside a project. For a frontend project, add the shared TypeScript group too:
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/typescript
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/frontend
+npx skills add edheltzel/Do-Skills/skills/project/typescript
+npx skills add edheltzel/Do-Skills/skills/project/frontend
 ```
 
 To install one skill by name, use its exact listed name:

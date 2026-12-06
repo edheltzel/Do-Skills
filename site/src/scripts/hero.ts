@@ -233,7 +233,7 @@ function layout() {
   // Disc geometry is tuned per page with data-* on the stage, as fractions of the stage.
   const data = stageEl.dataset;
   const tune = (key: string, fallback: number) => (data[key] ? parseFloat(data[key]) : fallback);
-  const radius = narrow ? width * tune('nr', 0.36) : Math.min(height * tune('rh', 0.4), width * tune('rw', 0.25));
+  const radius = narrow ? Math.min(width * tune('nr', 0.36), 240) : Math.min(height * tune('rh', 0.4), width * tune('rw', 0.25));
   const cx = narrow ? width * tune('ncx', 0.6) : width * tune('cx', 0.72);
   const cy = narrow ? height * tune('ncy', 0.7) : height * tune('cy', 0.5);
   const lx = -0.65;

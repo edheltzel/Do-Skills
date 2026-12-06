@@ -3,12 +3,14 @@ interface Props {
   command: string;
 }
 const { command } = Astro.props;
-// Break opportunities after each slash so the command wraps instead of clipping.
-const parts = command.split(/(?<=\/)/);
+const parts = command.split(/(?<= )/).flatMap((token) => {
+  const repo = token.match(/^([^/\s]+\/[^/\s]+\/)(\S.*)$/);
+  return repo ? [repo[1], repo[2]] : [token];
+});
 ---
 
 <div class="cmd">
   <span class="d" aria-hidden="true">$</span><code class="t"
-    >{parts.map((part, i) => (i === 0 ? part : <><wbr />{part}</>))}</code
+    >{parts.map((part, i) => (i === 0 ? <span class="w">{part}</span> : <><wbr /><span class="w">{part}</span></>))}</code
   ><button class="cp" type="button" data-command={command}><span>Copy</span><span data-copied aria-hidden="true">Copied</span><span data-failed aria-hidden="true">Failed</span></button><span class="sr" role="status" aria-live="polite"></span>
 </div>

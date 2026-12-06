@@ -2,28 +2,27 @@
 import Base from '../layouts/LandingLayout.astro';
 import ThemeToggle from '../components/landing/ThemeToggle.astro';
 import Cmd from '../components/landing/Cmd.astro';
-import { counts, docsHref, installCommand, installHref, projectCommand, siteDescription, siteName } from '../site.js';
+import {
+  aboutHref,
+  counts,
+  docsHref,
+  globalGroups,
+  installCommand,
+  installHowTo,
+  installHref,
+  jsonLd,
+  projectCommand,
+  projectGroups,
+  repo,
+  siteDescription,
+  siteName,
+  starts,
+  steps,
+} from '../site.js';
 import '../styles/landing.css';
 
 export const prerender = true;
 
-const repo = 'https://github.com/edheltzel/Do-Skills';
-const steps = [
-  { phase: 'Shape', name: 'do-brainstorm', text: 'Decide what to build, not how.' },
-  { phase: 'Shape', name: 'do-plan', text: 'Ordered units, each with a check. You approve before the build.' },
-  { phase: 'Build', name: 'do-work', text: 'Run the plan one unit at a time.' },
-  { phase: 'Build', name: 'do-simplify', text: 'Simplify the change without changing behavior.' },
-  { phase: 'Build', name: 'do-adversarial-review', text: 'Hunt the diff for bugs. Reports, never edits.' },
-  { phase: 'Ship', name: 'do-commit', text: 'Commit your changes, and add <code>cpp</code> to push and open a pull request.' },
-];
-const globalGroups = ['core', 'loop', 'workflow', 'operations', 'content', 'personal'];
-const projectGroups = ['typescript', 'frontend', 'design', 'backend', 'tooling', 'swift', 'marketing', 'personal'];
-const starts = [
-  { title: 'Install', text: 'Prerequisites, global vs project, and checking it worked.', href: installHref },
-  { title: 'Start small with /do-it', text: 'Install one skill and run it on a change.', href: '/global/loop/it/' },
-  { title: 'Which skills should I install?', text: 'Pick the groups your project needs.', href: docsHref },
-  { title: 'Glossary', text: 'LFG, harness, plan approval, cpp and other terms.', href: '/global/start/glossary/' },
-];
 const siteUrl = new URL('/', import.meta.env.SITE).href;
 const author = { '@type': 'Person', name: 'Ed Heltzel', url: 'https://github.com/edheltzel' };
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -58,10 +57,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
       author,
     })}
   />
+  <script slot="head" type="application/ld+json" set:html={jsonLd(installHowTo(siteUrl))} />
   <div class="cb">
     <a class="skip" href="#content">Skip to content</a>
     <main id="content">
-      <div class="stage" id="stage" data-cx="0.8" data-rh="0.44" data-rw="0.27" data-ncx="0.84" data-ncy="0.16" data-nr="0.4">
+      <div class="stage" id="stage" data-cx="0.8" data-rh="0.44" data-rw="0.27" data-ncx="0.84" data-ncy="0.16" data-nr="0.36">
         <canvas id="field" aria-hidden="true"></canvas>
         <div class="shade"></div>
         <p class="sr">Illustration: a large dithered disc of text glyphs, lit on its upper left rim in amber.</p>
@@ -77,11 +77,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <h1>Agent skills<br /><span class="l2">for Claude Code,</span><br /><span class="l3">Codex and Cursor.</span></h1>
           <p class="sub">A curated set of agent skills: a loop from idea to pull request, plus stack skills you add per project. Install the global set once with <code>npx skills</code>.</p>
           <p class="sub what">A skill is an instruction file your coding agent follows. You need an agent harness such as Claude Code, Codex or Pi, plus Node.js 22+.</p>
+          <p class="count">Do Skills ships {counts.skills} agent skills: {counts.global} global skills installed once per machine, and {counts.project} project skills installed per stack.</p>
           <div class="console">
             <div class="crow"><span class="lab"><b>1</b> Once per machine <em>global</em></span><Cmd command={installCommand} /></div>
-            <div class="crow"><span class="lab"><b>2</b> Inside each project <em>per stack</em></span><Cmd command={projectCommand} /><p class="hint">Example: swap <code>&lt;group&gt;</code> for <code>frontend</code>, so the path ends in <code>…/skills/project/frontend</code>.</p></div>
+            <div class="crow"><span class="lab"><b>2</b> Inside each project <em>per stack</em></span><Cmd command={projectCommand} /><p class="hint">Example: swap <code>&lt;group&gt;</code> for <code>frontend</code>, so the path ends in <code>…/skills/project/frontend</code>. Read a skill before you install it.</p></div>
           </div>
-          <p class="hint">Skills are instructions your agent follows. Read a skill before you install it.</p>
           <div class="cta"><a class="btn" href={installHref}>Read the install guide</a><a class="ghost" href={repo}>GitHub</a></div>
         </div>
         <i class="spark" id="sp1" aria-hidden="true"></i><i class="spark v" id="sp2" aria-hidden="true"></i>
@@ -92,14 +92,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <div><dt>Project</dt><dd>{counts.project}</dd></div>
             <div><dt>Groups</dt><dd>{counts.groups}</dd></div>
           </dl>
-          <div class="legal"><span>WTFPL · work in progress</span></div>
         </div>
       </div>
       <div class="wrap">
         <section id="how" aria-labelledby="how-title">
           <div class="lhead">
             <h2 id="how-title">Idea to pull request. <span>Six steps, in order.</span></h2>
-            <p class="lead">LFG takes a change from an idea to an open pull request. Run each step yourself, or let <code>/do-it</code> take a request through plan, work, and commit, then watch the pull request through CI and review. It skips brainstorm, and it never merges. Every step ends by naming the next one.</p>
+            <p class="lead">LFG takes a change from an idea to an open pull request. Run each step yourself, or let <code>/do-it</code> take a request through plan, work, and commit, then watch the pull request through CI and review. Every step ends by naming the next one.</p>
           </div>
           <div class="flow">
             <div class="phases" aria-hidden="true"><span style="grid-column:span 2">Shape</span><span style="grid-column:span 3">Build</span><span style="grid-column:span 1">Ship</span></div>
@@ -121,7 +120,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 </li>
               ))}
             </ol>
-            <div class="doit"><span class="br" aria-hidden="true"></span><p><code>/do-it</code> runs plan, work, and commit for you, then watches the pull request until it is ready to merge. It skips brainstorm, and it never merges.</p><span class="pr">Open pull request</span></div>
+            <div class="doit"><span class="br" aria-hidden="true"></span><p><code>/do-it</code> runs plan, work, and commit for you, then watches the pull request until it is ready to merge.</p><span class="pr">Open pull request</span></div>
           </div>
         </section>
         <section id="safe" aria-labelledby="scope-title">
@@ -132,14 +131,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
               <h3>Useful in any repo</h3>
               <p class="scp">Review, planning, commits, docs. Install once per machine with <code>-g</code>.</p>
               <p class="grps">{globalGroups.map((g) => <code class="grp">{g}</code>)}</p>
-              <Cmd command={installCommand} />
+              <a class="more" href="#install">Copy the command</a>
             </article>
             <article class="sc tilt">
               <header><span class="scl">Project</span><span class="scn">{counts.project}</span></header>
               <h3>Pay off with one stack or product</h3>
               <p class="scp">Run from inside the project. Replace <code>&lt;group&gt;</code> with a group name.</p>
               <p class="grps">{projectGroups.map((g) => <code class="grp">{g}</code>)}</p>
-              <Cmd command={projectCommand} />
+              <a class="more" href="#install">Copy the command</a>
             </article>
           </div>
         </section>
@@ -154,7 +153,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </div>
     </main>
     <footer class="base">
-      <span>Do Skills is curated by Ed Heltzel. Root license WTFPL; some skills carry their own license, so check a skill&rsquo;s folder before you reuse it.<br />Work in progress. It changes often.</span>
+      <span>Do Skills is curated by <a href={aboutHref}>Ed Heltzel</a>. Root license WTFPL; some skills carry their own license, so check a skill&rsquo;s folder before you reuse it. Work in progress. It changes often.</span>
       <nav aria-label="Footer"><a href={docsHref}>Docs</a><a href={repo}>GitHub</a><a href="https://github.com/edheltzel/Do-Skills/blob/master/LICENSE">License</a></nav>
     </footer>
   </div>
