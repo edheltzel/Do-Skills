@@ -2,10 +2,10 @@
 title: "do-no-comments: drop comments that earn nothing"
 description: "Delete comments in a diff that do not earn a keep. License headers and real vendor workarounds stay, and the caller fixes the code they excused."
 sidebar:
-  label: "No Comments"
+  label: "No comments"
 ---
 
-# No Comments
+# No comments
 
 Quickstart:
 

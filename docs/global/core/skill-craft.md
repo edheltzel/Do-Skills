@@ -2,10 +2,10 @@
 title: "do-skill-craft: write and review SKILL.md files"
 description: "Write a SKILL.md for Claude Code, Codex, or Cursor, distill a source into one, or review a change. The same process should run every time."
 sidebar:
-  label: "Skill Craft"
+  label: "Skill craft"
 ---
 
-# Skill Craft
+# Skill craft
 
 Quickstart:
 

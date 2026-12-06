@@ -2,10 +2,10 @@
 title: "do-lean-ts-patterns: zero-dependency tools"
 description: "Playbook for lightweight, zero-dependency TypeScript tools, inlining a few lines instead of adding a package. Use it for CLIs, loggers, and fetch wrappers."
 sidebar:
-  label: "Lean TypeScript Patterns"
+  label: "Lean TypeScript patterns"
 ---
 
-# Lean TypeScript Patterns
+# Lean TypeScript patterns
 
 Quickstart:
 

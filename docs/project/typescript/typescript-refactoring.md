@@ -2,10 +2,10 @@
 title: "do-typescript-refactoring: clean code, safely"
 description: "Turns messy TypeScript into clean code through small verified steps, one smell at a time. A commit changes structure or behaviour, never both."
 sidebar:
-  label: "TypeScript Refactoring"
+  label: "TypeScript refactoring"
 ---
 
-# TypeScript Refactoring
+# TypeScript refactoring
 
 Quickstart:
 

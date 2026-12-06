@@ -2,10 +2,10 @@
 title: "do-git-pr-review-triage: sort PR review comments"
 description: "Pull review comments on a PR, classify each one, and draft a reply. Accepted items go to a feedback file; this skill does not edit the code."
 sidebar:
-  label: "PR Review Triage"
+  label: "PR review triage"
 ---
 
-# PR Review Triage
+# PR review triage
 
 Quickstart:
 

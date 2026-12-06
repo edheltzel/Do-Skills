@@ -2,10 +2,10 @@
 title: "uber-site-audit: crawl for technical SEO"
 description: "Crawls a domain for technical SEO problems and reports fixes with Core Web Vitals. In Cursor, indexing blockers come first, and no issue id is invented."
 sidebar:
-  label: "Uber: Site Audit"
+  label: "Uber: Site audit"
 ---
 
-# Uber: Site Audit
+# Uber: Site audit
 
 Quickstart:
 

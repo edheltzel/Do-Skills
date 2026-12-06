@@ -2,10 +2,10 @@
 title: "do-readme-update: fix a README that drifted"
 description: "Point Claude Code or Codex at a README that drifted from install steps, commands, and flags. It fixes only the drift, or runs the repo's generator."
 sidebar:
-  label: "README Update"
+  label: "README update"
 ---
 
-# README Update
+# README update
 
 Quickstart:
 

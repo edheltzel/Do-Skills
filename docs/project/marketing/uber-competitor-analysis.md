@@ -2,10 +2,10 @@
 title: "uber-competitor-analysis: keyword gaps"
 description: "Analyses a domain and its organic competitors, then ranks the keyword and content gaps. Use it to see whether you lose on content or authority."
 sidebar:
-  label: "Uber: Competitor Analysis"
+  label: "Uber: Competitor analysis"
 ---
 
-# Uber: Competitor Analysis
+# Uber: Competitor analysis
 
 Quickstart:
 

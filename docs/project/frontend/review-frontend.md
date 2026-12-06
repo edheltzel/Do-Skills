@@ -2,10 +2,10 @@
 title: "do-review-frontend: review React changes"
 description: "Reviews changed React and TypeScript frontend files, detecting the router and libraries in the diff. Use it for a frontend review in Cursor or Codex."
 sidebar:
-  label: "Frontend Code Review"
+  label: "Frontend code review"
 ---
 
-# Frontend Code Review
+# Frontend code review
 
 Quickstart:
 

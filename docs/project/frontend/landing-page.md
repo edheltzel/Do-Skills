@@ -2,10 +2,10 @@
 title: "do-landing-page: one offer, one page"
 description: "Builds a landing page for one offer, one audience, and one action, settling copy before visuals. In Codex, missing facts stay placeholders, never invented."
 sidebar:
-  label: "Landing Page"
+  label: "Landing page"
 ---
 
-# Landing Page
+# Landing page
 
 Quickstart:
 

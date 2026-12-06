@@ -2,10 +2,10 @@
 title: "uber-ai-visibility: brand mentions in AI"
 description: "Reports how visible a brand is inside AI answers using Ubersuggest data from a configured project. No data and not mentioned stay separate findings."
 sidebar:
-  label: "Uber: AI Visibility"
+  label: "Uber: AI visibility"
 ---
 
-# Uber: AI Visibility
+# Uber: AI visibility
 
 Quickstart:
 

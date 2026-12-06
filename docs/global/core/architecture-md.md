@@ -2,10 +2,10 @@
 title: "do-architecture-md: short ARCHITECTURE.md map"
 description: "Write a short, stable ARCHITECTURE.md so a newcomer can see where a change belongs. It names files and types that will not churn."
 sidebar:
-  label: "ARCHITECTURE.md Generator"
+  label: "ARCHITECTURE.md generator"
 ---
 
-# ARCHITECTURE.md Generator
+# ARCHITECTURE.md generator
 
 Quickstart:
 

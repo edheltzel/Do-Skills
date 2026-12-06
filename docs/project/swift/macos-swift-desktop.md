@@ -2,10 +2,10 @@
 title: "do-macos-swift-desktop: native macOS apps"
 description: "Supplies patterns for native macOS apps in Swift: bundles, documents, menu bars, and persistence. In Codex, non-trivial apps use AppKit plus SwiftUI."
 sidebar:
-  label: "macOS Swift Desktop"
+  label: "macOS Swift desktop"
 ---
 
-# macOS Swift Desktop
+# macOS Swift desktop
 
 Quickstart:
 

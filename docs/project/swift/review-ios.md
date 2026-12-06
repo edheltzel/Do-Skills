@@ -2,10 +2,10 @@
 title: "do-review-ios: review changed Swift files"
 description: "Reviews changed Swift files: runs SwiftLint, detects the Apple frameworks used, then loads those reviews. In Claude Code an empty scope invents nothing."
 sidebar:
-  label: "iOS Code Review"
+  label: "iOS code review"
 ---
 
-# iOS Code Review
+# iOS code review
 
 Quickstart:
 

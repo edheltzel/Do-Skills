@@ -2,10 +2,10 @@
 title: "do-cleanup-web: end-of-session web cleanup"
 description: "Reviews the TypeScript, React, and web code changed this session and proposes cleanup with before and after. In Cursor, nothing lands until you approve it."
 sidebar:
-  label: "Web Cleanup Pass"
+  label: "Web cleanup pass"
 ---
 
-# Web Cleanup Pass
+# Web cleanup pass
 
 Quickstart:
 

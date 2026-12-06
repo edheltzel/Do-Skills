@@ -2,10 +2,10 @@
 title: "uber-seo-action-plan: what to do next"
 description: "Looks at a website and picks the single SEO problem that most explains the missing traffic, then offers to run that step. It never ends with a menu."
 sidebar:
-  label: "Uber: SEO Action Plan"
+  label: "Uber: SEO action plan"
 ---
 
-# Uber: SEO Action Plan
+# Uber: SEO action plan
 
 Quickstart:
 

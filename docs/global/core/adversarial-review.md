@@ -2,10 +2,10 @@
 title: "do-adversarial-review: find bugs, do not edit"
 description: "In Claude Code or Codex, hunt bugs and regressions a change introduced and report a file:line plus a reproducing input. The caller applies the fix."
 sidebar:
-  label: "Adversarial Review"
+  label: "Adversarial review"
 ---
 
-# Adversarial Review
+# Adversarial review
 
 Quickstart:
 

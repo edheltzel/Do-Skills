@@ -2,10 +2,10 @@
 title: "do-ux-flow-plan: plan from user journeys"
 description: "Plans architecture from the user's experience outward, drawing flow trees before attaching functions, files, and tests. Boundaries come before file paths."
 sidebar:
-  label: "UX Flow Plan"
+  label: "UX flow plan"
 ---
 
-# UX Flow Plan
+# UX flow plan
 
 Quickstart:
 

@@ -2,10 +2,10 @@
 title: "do-git-worktree: parallel worktrees per branch"
 description: "In Claude Code, Codex, or Cursor, add a linked worktree at .worktrees/<name>, one branch each. Shared files stay in the main checkout."
 sidebar:
-  label: "Git Worktree Management"
+  label: "Git worktree management"
 ---
 
-# Git Worktree Management
+# Git worktree management
 
 Quickstart:
 

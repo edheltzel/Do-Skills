@@ -2,10 +2,10 @@
 title: "do-design-system: tokens, a11y, components"
 description: "Steers UI components toward accessible, themeable, composable design, and can capture a brand into DESIGN.md. Use it in Claude Code for APIs and tokens."
 sidebar:
-  label: "Design Systems"
+  label: "Design systems"
 ---
 
-# Design Systems
+# Design systems
 
 Quickstart:
 

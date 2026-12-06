@@ -2,10 +2,10 @@
 title: "do-git-pr-takeover: finish someone else's PR"
 description: "Take over an existing PR, branch, or handoff and finish the original goal. Authorship stays with the people who did the work, and closing needs your go."
 sidebar:
-  label: "PR Takeover"
+  label: "PR takeover"
 ---
 
-# PR Takeover
+# PR takeover
 
 Quickstart:
 

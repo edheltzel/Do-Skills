@@ -2,10 +2,10 @@
 title: "do-git-pr-babysit: watch a PR through CI"
 description: "Have Codex or Cursor watch your pull request through CI and review until it is ready. It fixes failing checks and never merges without your go."
 sidebar:
-  label: "PR Babysit"
+  label: "PR babysit"
 ---
 
-# PR Babysit
+# PR babysit
 
 Quickstart:
 
