@@ -246,10 +246,17 @@
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
+  background:
+    linear-gradient(90deg, var(--nb-background) 30%, transparent) left / 1.5rem 100% no-repeat local,
+    linear-gradient(270deg, var(--nb-background) 30%, transparent) right / 1.5rem 100% no-repeat local,
+    linear-gradient(90deg, rgb(0 0 0 / 0.18), transparent) left / 0.75rem 100% no-repeat,
+    linear-gradient(270deg, rgb(0 0 0 / 0.18), transparent) right / 0.75rem 100% no-repeat;
+  background-attachment: local, local, scroll, scroll;
 }
 
 .docs-content :where(th:not([class])),
 .docs-content :where(td:not([class])) {
+  min-width: 12ch;
   padding: 0.625rem 0.875rem;
   text-align: start;
   vertical-align: top;

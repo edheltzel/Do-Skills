@@ -24,9 +24,9 @@
 :root {
 	color-scheme: light;
 
-	/* Surfaces (paired with foregrounds for contrast) */
-	--nb-background: oklch(0.99 0 0);
-	--nb-foreground: oklch(0.21 0 0);
+	/* Surfaces match the landing page: warm paper, near-black ink. */
+	--nb-background: #f6f5f1;
+	--nb-foreground: #111111;
 
 	--nb-card: oklch(1 0 0);
 	--nb-card-foreground: var(--nb-foreground);
@@ -109,13 +109,13 @@
 	/* Used only by the API reference (registry: api-layout); harmless elsewhere. */
 	--nb-code-rail-width: 34rem;
 
-	/* Typography — self-hosted via @fontsource-variable in BaseLayout.astro */
+	/* Typography — the same Geist stacks the landing page uses. */
 	--nb-font-sans:
-		"Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
-		sans-serif;
+		"Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+		Roboto, sans-serif;
 	--nb-font-mono:
-		"JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Cascadia Code",
-		"Source Code Pro", Menlo, Consolas, monospace;
+		"Geist Mono Variable", "Geist Mono", ui-monospace, "SFMono-Regular", Menlo,
+		Consolas, monospace;
 	/* Type scale: one ratio, √1.5, stepping up from the 16px body. Two steps
 	   make 1.5, so body → h2 → h1 is the same interval twice and lands on
 	   whole pixels: 16 → 24 → 36, with h3 at the half step (19.6 → 20).
@@ -158,8 +158,8 @@
 [data-mode="dark"] {
 	color-scheme: dark;
 
-	--nb-background: oklch(0.085 0 0);
-	--nb-foreground: oklch(0.97 0 0);
+	--nb-background: #0b1113;
+	--nb-foreground: #ededed;
 
 	--nb-card: #0F0F0F;
 	--nb-card-foreground: var(--nb-foreground);
