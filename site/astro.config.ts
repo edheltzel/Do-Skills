@@ -5,6 +5,7 @@ import nimbus, {
   defineConfig as defineNimbusConfig,
 } from "@cloudflare/nimbus-docs";
 import { tableScroll } from "@cloudflare/nimbus-docs/markdown";
+import { dropTitle } from "./src/lib/drop-title";
 import { repoLinks } from "./src/lib/repo-links";
 
 const buildCommit = execSync("git rev-parse --verify HEAD^{commit}", {
@@ -18,13 +19,13 @@ const nimbusConfig = defineNimbusConfig({
   site,
   title: "Do Skills",
   description:
-    "A curated set of skills for coding agents: a loop from idea to pull request, plus stack skills you add per project.",
+    "Agent skills for Claude Code, Codex and Cursor: a curated loop from idea to pull request, plus stack skills you add per project.",
   locale: "en",
   homeLabel: "Home",
   github: "https://github.com/edheltzel/Do-Skills",
   socialImage: "/og.png",
   socialImageAlt:
-    "Do Skills. A curated set of skills for coding agents: a loop from idea to pull request, plus stack skills you add per project.",
+    "Do Skills. Agent skills for Claude Code, Codex and Cursor: a curated loop from idea to pull request, plus stack skills you add per project.",
   sidebar: {
     items: [
       { label: "Home", link: "/" },
@@ -46,6 +47,12 @@ const nimbusConfig = defineNimbusConfig({
 export default defineConfig({
   site,
   output: "static",
+  redirects: {
+    "/project/frontend/modern-css/": {
+      status: 301,
+      destination: "/project/frontend/modern-web-guidance/",
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },
@@ -62,7 +69,7 @@ export default defineConfig({
         "nimbus/internal-link": "error",
       },
       markdown: {
-        hastPlugins: [tableScroll(), repoLinks()],
+        hastPlugins: [tableScroll(), repoLinks(), dropTitle()],
         features: { headingAttributes: true },
       },
     }),

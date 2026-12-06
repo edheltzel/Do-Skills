@@ -25,10 +25,11 @@ const starts = [
   { title: 'Glossary', text: 'LFG, harness, plan approval, cpp and other terms.', href: '/global/start/glossary/' },
 ];
 const siteUrl = new URL('/', import.meta.env.SITE).href;
+const author = { '@type': 'Person', name: 'Ed Heltzel', url: 'https://github.com/edheltzel' };
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<Base title={`${siteName}: skills for coding agents`}>
+<Base title={`${siteName}: agent skills for Claude Code, Codex and Cursor`}>
   <script
     slot="head"
     type="application/ld+json"
@@ -38,6 +39,23 @@ const pad = (n: number) => String(n).padStart(2, '0');
       name: siteName,
       url: siteUrl,
       description: siteDescription,
+      author,
+    })}
+  />
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareSourceCode',
+      name: siteName,
+      description: siteDescription,
+      codeRepository: repo,
+      url: siteUrl,
+      license: `${repo}/blob/master/LICENSE`,
+      programmingLanguage: 'Markdown',
+      keywords: 'agent skills, SKILL.md, Claude Code skills, Codex skills, Cursor skills',
+      author,
     })}
   />
   <div class="cb">
@@ -56,8 +74,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
           </nav>
         </header>
         <div class="copy" id="install">
-          <h1>Install the loop.<br /><span class="l2">Then add</span> <span class="l3">your stack.</span></h1>
-          <p class="sub">A curated set of skills for coding agents. A loop from idea to pull request, plus stack skills you add per project. Install the global set once with <code>npx skills</code>.</p>
+          <h1>Agent skills<br /><span class="l2">for Claude Code,</span><br /><span class="l3">Codex and Cursor.</span></h1>
+          <p class="sub">A curated set of agent skills: a loop from idea to pull request, plus stack skills you add per project. Install the global set once with <code>npx skills</code>.</p>
           <p class="sub what">A skill is an instruction file your coding agent follows. You need an agent harness such as Claude Code, Codex or Pi, plus Node.js 22+.</p>
           <div class="console">
             <div class="crow"><span class="lab"><b>1</b> Once per machine <em>global</em></span><Cmd command={installCommand} /></div>

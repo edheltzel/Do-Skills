@@ -87,9 +87,42 @@ const hasPageTitle = Astro.slots.has("page-title");
 const hasContentFooter = Astro.slots.has("content-footer");
 const hasPagination = Astro.slots.has("pagination");
 const showToc = headings !== false && (hasToc || headings.length > 0);
+
+const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.href;
+const absolute = (href: string) => (Astro.site ? new URL(href, Astro.site).href : href);
+const author = { "@type": "Person", name: "Ed Heltzel", url: "https://github.com/edheltzel" };
+const crumbs = [
+  ...breadcrumbs.filter((crumb) => crumb.href).map((crumb) => ({ name: crumb.label, item: absolute(crumb.href!) })),
+  { name: title, item: pageUrl },
+].filter((crumb, index, all) => all.findIndex((other) => other.item === crumb.item) === index);
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: title,
+    ...(description ? { description } : {}),
+    url: pageUrl,
+    author,
+    publisher: author,
+    ...(lastUpdated ? { dateModified: lastUpdated.toISOString() } : {}),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((crumb, index) => ({ "@type": "ListItem", position: index + 1, ...crumb })),
+  },
+];
+const pageHead = [
+  ...head,
+  ...structuredData.map((data) => ({
+    tag: "script" as const,
+    attrs: { type: "application/ld+json" },
+    content: JSON.stringify(data).replaceAll("<", "\\u003c"),
+  })),
+];
 ---
 
-<BaseLayout title={title} description={description} noindex={noindex || draft} markdownUrl={markdownUrl} socialImage={socialImage} lastUpdated={lastUpdated} head={head} collection={collection} entryId={entryId}>
+<BaseLayout title={title} description={description} noindex={noindex || draft} markdownUrl={markdownUrl} socialImage={socialImage} lastUpdated={lastUpdated} head={pageHead} collection={collection} entryId={entryId}>
   <div class="flex flex-col min-h-screen">
     {hasHeader ? <slot name="header" /> : <Header collection={collection} entryId={entryId} showSidebar={showSidebar} />}
 
