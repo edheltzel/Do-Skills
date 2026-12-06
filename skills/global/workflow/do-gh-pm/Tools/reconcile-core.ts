@@ -110,6 +110,8 @@ const BUILTIN_FIELDS = new Set([
   "Created",
   "Updated",
   "Closed",
+    // Reserved for native issue types. A custom field with this name is rejected.
+  "Type",
 ]);
 
 const norm = (s: string | undefined): string => (s ?? "").trim();
@@ -173,8 +175,9 @@ export function desiredSelects(spec: Archetype): DesiredSelect[] {
 }
 
 // Non-single-select fields that are create-if-missing (TEXT/NUMBER/DATE/ITERATION).
-export function desiredPlainFields(spec: Archetype): Field[] {
-  return spec.fields.filter((f) => f.type !== "SINGLE_SELECT");
+// ISSUE_TYPE is GitHub's built-in column and is never created.
+  export function desiredPlainFields(spec: Archetype): Field[] {
+    return spec.fields.filter((f) => f.type !== "SINGLE_SELECT" && f.type !== "ISSUE_TYPE");
 }
 
 // ──────────────────── §6 core: single-select option diff ────────────────────

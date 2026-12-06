@@ -38,7 +38,7 @@ This forks three defaults:
 
 ## Roborev
 
-Roborev is in use when the repo's post-commit hook calls it (`grep -q roborev "$(git rev-parse --git-path hooks/post-commit)"`) or `roborev repo list` lists this checkout. Then every push, PR, or sync push waits for roborev first: `roborev job wait <sha> [...]` for each commit about to be published must exit 0. Fix real findings in new commits, and close false ones with `roborev job comment` and `roborev job close`. `do-commit`, if installed, owns that loop: publish through `do-commit cp` rather than a bare `git push`. A merge commit from syncing `origin/main` is a commit too; wait for its review before pushing. Not in use: skip. Do not run `roborev init`.
+Roborev is in use only when this checkout opted in and the repo's `.gap/gap.toml` does not set `roborev = false`, by the same test `do-commit` uses: `roborev = true` under `[review]` in the user's GAP config (`$XDG_CONFIG_HOME/gap/gap.toml`, or `~/.config/gap/gap.toml`) or in `.gap/gap.toml` at the repo root, or this checkout already runs it (`grep -E '^[[:space:]]*[^#]' "$(git rev-parse --git-path hooks/post-commit)" | sed -E 's/(^|[[:space:]])#.*$//' | grep -qw roborev`, so a full-line comment does not count and a trailing ` #...` comment preceded by whitespace does not either; a quoted `#` after whitespace is a known limit, or `roborev repo list` lists the checkout). Then every push, PR, or sync push waits for roborev first: `roborev job wait <sha> [...]` for each commit about to be published must exit 0. Fix real findings in new commits, and close false ones with `roborev job comment` and `roborev job close`. `do-commit`, if installed, owns that loop: publish through `do-commit cp` rather than a bare `git push`. A merge commit from syncing `origin/main` is a commit too; wait for its review before pushing. Not opted in: skip, and the normal push stands. Do not run `roborev init`, and do not create or edit a config file.
 
 ## Safe Defaults
 
@@ -72,8 +72,8 @@ Use this as the default GitHub workflow for low-experience users:
 3. Open a PR early.
 4. When the branch falls behind `main`, merge `origin/main` into the feature branch.
 5. Resolve conflicts carefully and verify the final code, not just the merge markers.
-6. Push the updated branch, after roborev passes when it is in use.
-7. Watch the PR with `do-git-pr-babysit`, if installed. It waits for Pullfrog and CI on the pushed head.
+6. Push the updated branch, after roborev passes when this checkout opted in.
+7. Watch the PR with `do-git-pr-babysit`, if installed. It watches CI and review.
 8. Merge with `Squash and merge`, only on the user's go.
 9. Delete the feature branch after merge.
 
@@ -215,5 +215,5 @@ Before undoing:
 - Splitting work into dependent PRs: `do-gh-stack`, if installed.
 - Review comments on the open PR: `do-git-pr-review-triage`, if installed.
 - An old PR whose idea needs re-checking: `do-git-pr-modernize`, if installed.
-- Committing and publishing, with the roborev local review: `do-commit`, if installed. Suggest the user run `/do-commit cp` or `/do-commit cpp`.
-- Watching the PR through Pullfrog and CI after a push: `do-git-pr-babysit`, if installed.
+- Committing and publishing, with the roborev local review when this checkout opted in: `do-commit`, if installed. Suggest the user run `/do-commit cp` or `/do-commit cpp`.
+- Watching the PR through CI and review after a push: `do-git-pr-babysit`, if installed.

@@ -4,7 +4,15 @@
 
 Push path only. Skip this section on the commit-only path. Run it after the commit and before No Mistakes or `git push`, so every commit is reviewed locally before it leaves the machine.
 
-Roborev is in use when this repo's post-commit hook calls it (`grep -q roborev "$(git rev-parse --git-path hooks/post-commit)"`) or `roborev repo list` lists this checkout's path. Otherwise skip this section without asking, and do not run `roborev init`. In a repo that uses it, a missing `roborev` binary or a daemon that will not start is a blocker: stop without pushing.
+Roborev is in use only when this checkout opted in, by any one of these, and not merely because the binary or a hook is installed:
+
+- The user's GAP config opts in: `"$XDG_CONFIG_HOME/gap/gap.toml"` when `XDG_CONFIG_HOME` is set, otherwise `~/.config/gap/gap.toml`, has `roborev = true` under `[review]`.
+- This repo opts in: `.gap/gap.toml` at the repo root has `roborev = true` under `[review]`.
+- This checkout already runs it: an uncommented line of the post-commit hook invokes it (`grep -E '^[[:space:]]*[^#]' "$(git rev-parse --git-path hooks/post-commit)" | sed -E 's/(^|[[:space:]])#.*$//' | grep -qw roborev`; a full-line comment does not count, and a trailing ` #...` comment preceded by whitespace does not either; a quoted `#` after whitespace is a known limit) or `roborev repo list` lists this checkout's path.
+
+A repo opt-out wins over every opt-in: when `.gap/gap.toml` at the repo root has `roborev = false` under `[review]`, roborev is off for this repo even if the user's GAP config turns it on or a hook remains.
+
+Read only the `[review]` table. Do not treat any other key in those files as an opt-in, and do not create or edit either file. Otherwise skip this section without asking, and do not run `roborev init`. When it is in use, a missing `roborev` binary or a daemon that will not start is a blocker: stop without pushing.
 
 1. List the commits this push would publish, against the live branch on origin. Run `git fetch --no-prune --no-prune-tags origin refs/heads/<branch>` and list `git rev-list --reverse FETCH_HEAD..HEAD`. When that fetch fails with `couldn't find remote ref` (no such branch yet), run `git fetch --no-prune --no-prune-tags origin refs/heads/<base>` and list `git rev-list --reverse FETCH_HEAD..HEAD`. Any other fetch failure is a blocker: stop without pushing. List them again after adding fix commits. When nothing is unpushed (a caller such as `do-git-pr-babysit` sent you back for an already pushed head), the list is `HEAD` alone.
 2. Wait for their reviews: `roborev job wait <sha> [<sha> ...]`. The hook already queued one per commit. A commit with no job (it predates the hook) gets `roborev review <sha> --wait`. Run long waits as one background job; never write a sleep or poll loop.

@@ -186,16 +186,11 @@ export const ARCHETYPES: Record<string, Archetype> = {
     ],
     fields: [
       PRIORITY,
-      {
-        name: "Type",
-        type: "SINGLE_SELECT",
-        options: [
-          { name: "Bug", color: "RED" },
-          { name: "Feature", color: "GREEN" },
-          { name: "Docs", color: "BLUE" },
-          { name: "Chore", color: "GRAY" },
-        ],
-      },
+      // Not a custom field. GitHub reserves the name "Type" for the built-in
+        // issue-type column, so createProjectV2Field rejects it ("Name cannot
+        // have a reserved value"). Work kind lives on the org's native issue
+        // types instead. Golden board #6 has no custom Type field on purpose.
+        { name: "Type", type: "ISSUE_TYPE" },
       {
         name: "Difficulty",
         type: "SINGLE_SELECT",

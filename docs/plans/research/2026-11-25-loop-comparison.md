@@ -7,12 +7,12 @@ Sources: Compound Engineering v3.38.3 (2026-11-23, `EveryInc/compound-engineerin
 | | Do-Skills `do-it` | CE `lfg` | PStack |
 |---|---|---|---|
 | Runner | One LFG chain, no menus | One chain, routes by request shape (`lfg/references/intake.md`) | None; `/poteto-mode` picks one of 22 playbooks |
-| Vague idea | Stops `needs-human` | Brainstorm if a human is present, else plan with stated assumptions | Playbook todo; design skills on demand |
-| Build review | simplify, then adversarial review loop | simplify (skip under 10 lines), one reviewer under 30 lines, `ce-code-review mode:agent`, fixes committed | Subagent writes, parent reviews diff |
-| Browser test | None | `ce-test-browser mode:pipeline` | Verify on the real surface (feature playbook) |
-| Learnings | `do-docs` can write one learning; not wired into the loop | `ce-compound` only when a wrong belief was corrected; `ce-plan` reads `<root>/solutions/` | `/reflect`, `/correct`, opt-in with approval |
+| Vague idea | Brainstorm if you are present, else plan with stated assumptions | Brainstorm if a human is present, else plan with stated assumptions | Playbook todo; design skills on demand |
+| Build review | simplify, then adversarial review loop; under about 30 lines, one adversarial round and no simplify | simplify (skip under 10 lines), one reviewer under 30 lines, `ce-code-review mode:agent`, fixes committed | Subagent writes, parent reviews diff |
+| Browser test | `do-ui-review` before ship when the diff touches UI | `ce-test-browser mode:pipeline` | Verify on the real surface (feature playbook) |
+| Learnings | After `do-work` or a verified fix, `do-docs` learning mode only when a wrong belief was corrected; `do-plan` reads `docs/solutions/` (or the AGENTS.md path) first | `ce-compound` only when a wrong belief was corrected; `ce-plan` reads `<root>/solutions/` | `/reflect`, `/correct`, opt-in with approval |
 | Ends at | PR ready after babysit | PR open, CI decided, `<promise>DONE</promise>` | PR merge-ready; Autopilot-full merges after a clean swarm verdict |
-| Merge | Only `do-commit land`, never from `do-it` | Only with a user grant, on a managed stack | Only on explicit merge, or Autopilot-full |
+| Merge | `do-it` does not merge; watcher and merge grant tracked separately | Only with a user grant, on a managed stack | Only on explicit merge, or Autopilot-full |
 | Deploy | None | None (drops land intent that waits on a deploy) | None |
 
 ## What to adopt
@@ -30,7 +30,7 @@ Sources: Compound Engineering v3.38.3 (2026-11-23, `EveryInc/compound-engineerin
 
 ## todo.txt
 
-- Add intake routing and assumption-mode planning to do-it and do-plan +doskills
-- Wire a learnings step (do-docs) into do-it and make do-plan read learnings +doskills
-- Add a UI browser check and a small-diff review lane to do-work +doskills
-- Add a `/do-it land` merge grant +doskills
+- x Add intake routing and assumption-mode planning to do-it and do-plan +doskills
+- x Wire a learnings step (do-docs) into do-it and make do-plan read learnings +doskills
+- x Add a UI browser check and a small-diff review lane to do-work +doskills
+- [ ] Add a `/do-it land` merge grant +doskills

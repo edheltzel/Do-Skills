@@ -133,6 +133,110 @@ describe("runScaffold", () => {
     expect(records[5]).toContain("--apply");
   });
 
+  test("a copy of the target owner's project 2 is not treated as the golden board", async () => {
+      const result = await runScaffold(args({
+        apply: false,
+        sourceProject: 2,
+      }));
+
+      const joined = result.manualSteps.join("\n");
+      expect(joined).toContain("Board by Status");
+      expect(joined).toContain('Create view "Ready"');
+      expect(joined).toContain("Configure and enable Auto-add to project for edheltzel/example");
+      expect(joined).toContain("Turn on Item added to project and set Status to Backlog");
+      expect(joined).not.toContain("copied-but-disabled");
+    expect(joined).toContain("Status to Done");
+    });
+
+    test("a golden project 2 copy lists only views the copy does not already have", async () => {
+    const result = await runScaffold(args({
+      apply: false,
+      sourceProject: 2,
+      sourceOwner: "Gentle-Art-Technologies",
+      feedback: true,
+      repoPath: "/tmp/unused",
+    }));
+
+    const joined = result.manualSteps.join("\n");
+    expect(joined).not.toContain("Board by Status");
+    expect(joined).not.toContain('Create view "Ready"');
+    expect(joined).not.toContain('Create view "Roadmap"');
+    expect(joined).toContain("Feedback Intake");
+    expect(joined).toContain("Configure and enable Auto-add to project for edheltzel/example");
+    expect(joined).toContain("Turn on Item added to project and set Status to Backlog");
+    expect(joined).toContain("copied-but-disabled");
+      expect(joined).toContain("Status to Done");
+  });
+
+  test("a fresh board prints view creation with Status grouping", async () => {
+    const result = await runScaffold(args({ apply: false }));
+    const board = result.manualSteps.find((step) => step.includes("Board by Status"));
+    expect(board).toContain("group columns by Status");
+    expect(result.manualSteps.join("\n")).toContain("Enable Auto-add to project for edheltzel/example");
+      expect(result.manualSteps.join("\n")).toContain("closed → Done");
+  });
+
+  test("content and research boards close on their own completed status", async () => {
+    const content = await runScaffold(args({
+      apply: false,
+      workKind: "writing",
+      sourceProject: 3,
+      sourceOwner: "Gentle-Art-Technologies",
+    }));
+    const research = await runScaffold(args({
+      apply: false,
+      workKind: "research",
+      sourceProject: 4,
+      sourceOwner: "Gentle-Art-Technologies",
+    }));
+    expect(content.manualSteps.join("\n")).toContain("Status to Published");
+    expect(content.manualSteps.join("\n")).not.toContain("Status to Done");
+    expect(research.manualSteps.join("\n")).toContain("Status to Concluded");
+  });
+
+  test("a writing overlay on the research golden board closes on Published, not Concluded", async () => {
+    const result = await runScaffold(args({
+      apply: false,
+      workKind: "writing",
+      sourceProject: 4,
+      sourceOwner: "Gentle-Art-Technologies",
+    }));
+    const joined = result.manualSteps.join("\n");
+    expect(joined).toContain("Status to Published");
+    expect(joined).not.toContain("Status to Concluded");
+    expect(joined).not.toContain("Status to Done");
+    expect(joined).toContain('Change the filter of view "Ready"');
+    expect(joined).not.toContain('Create view "Ready"');
+  });
+
+  test("a lowercase golden owner still matches the recorded board", async () => {
+    const result = await runScaffold(args({
+      apply: false,
+      sourceProject: 2,
+      sourceOwner: "gentle-art-technologies",
+    }));
+    const joined = result.manualSteps.join("\n");
+    expect(joined).not.toContain("Board by Status");
+    expect(joined).not.toContain('Create view "Ready"');
+    expect(joined).toContain("copied-but-disabled");
+  });
+
+  test("a fresh board with a roadmap names the Target Date field", async () => {
+    const result = await runScaffold(args({ apply: false, roadmap: true }));
+    const roadmap = result.manualSteps.find((step) => step.includes('Create view "Roadmap"'));
+    expect(roadmap).toContain("date field: Target Date");
+  });
+
+  test("a golden copy that already has Roadmap skips the date-field step", async () => {
+    const result = await runScaffold(args({
+      apply: false,
+      roadmap: true,
+      sourceProject: 2,
+      sourceOwner: "Gentle-Art-Technologies",
+    }));
+    expect(result.manualSteps.join("\n")).not.toContain('Create view "Roadmap"');
+  });
+
   test("copies a golden project when a source is supplied", async () => {
     const records: string[][] = [];
     __setCommandExec(fakeExec(records, 43));

@@ -149,6 +149,10 @@ function createField(owner: string, number: number, name: string, type: string, 
     console.warn(`  ! skipping ITERATION field "${name}" — not creatable via gh CLI (GraphQL/UI only). Create it manually.`);
     return;
   }
+  if (type === "ISSUE_TYPE") {
+    console.warn(`  ! skipping ISSUE_TYPE field "${name}". GitHub reserves that name for the built-in issue-type column. Set work kind with native issue types.`);
+    return;
+  }
   const args = ["project", "field-create", String(number), "--owner", owner, "--name", name, "--data-type", type];
   if (type === "SINGLE_SELECT") {
     // CLI sets option NAMES only; the option-union pass below recolours them.

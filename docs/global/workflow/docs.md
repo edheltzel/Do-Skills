@@ -43,7 +43,7 @@ The leading idea is the **compass**: action or cognition, acquisition or applica
 
 Improve is a two-phase loop: analyze and classify, then refine section by section (`yes` / `skip` / `modify`) and write only after every open issue has a terminal choice.
 
-A **learning** is the other case: one note per run, stating the problem, the obvious fix that failed, what worked, and how to tell next time. If the code already carries that, write nothing.
+A **learning** is the other case: one note per run, stating the problem, the obvious fix that failed, what worked, and how to tell next time. If the code already carries that, write nothing. Called with `mode:return-to-caller`, a written note returns `done` plus the path, and a justified skip returns `done` plus the reason. A failure is `blocked` or `needs-human`, not a skip.
 
 ## It's working if
 

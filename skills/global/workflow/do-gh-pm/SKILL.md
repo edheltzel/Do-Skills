@@ -192,6 +192,20 @@ The board's intended shape is config-as-code: five **archetypes** (`templates/ar
 
 `templates/resolve.ts` resolves `(archetype key, overlay keys, priority scheme)` to one merged spec — pure and deterministic, returning a detached clone. Priority is selected as `p0-p3`, `high-medium-low`, or `none`. Merge semantics (`templates/merge.ts`): dedupe by name, first occurrence wins; overlay status options prepend, while fields, labels, and views append. Self-test: `bun templates/smoke.ts`.
 
+### Golden templates (`templates/golden.ts`)
+
+`gh project copy` reproduces fields, views, and configured workflows from these boards, owned by the `Gentle-Art-Technologies` org. Each is `template=true`. Auto-add to project is the one workflow a copy drops, and the API cannot turn a workflow on, so configure and enable Auto-add to project for the linked repository and its filter after every copy. Item added to project is a different workflow: it only sets Status on items already on the board, and it copies across disabled. Turn that on separately, along with Item closed, Auto-close issue, and Auto-archive, aimed at the resolved archetype's completed status.
+
+| Archetype | Project | Copy |
+|---|---|---|
+| `solo-software` | Template: Solo Software | `gh project copy 2 --source-owner Gentle-Art-Technologies --target-owner OWNER` |
+| `content-pipeline` | Template: Content Pipeline | `gh project copy 3 --source-owner Gentle-Art-Technologies --target-owner OWNER` |
+| `research-tracker` | Template: Research Tracker | `gh project copy 4 --source-owner Gentle-Art-Technologies --target-owner OWNER` |
+| `life-os-tasks` | Template: Life-OS Tasks | `gh project copy 5 --source-owner Gentle-Art-Technologies --target-owner OWNER` |
+| `open-source-repo` | Template: Open-Source Repo | `gh project copy 6 --source-owner Gentle-Art-Technologies --target-owner OWNER` |
+
+Pass the same numbers to the scaffold as `--source-owner Gentle-Art-Technologies --source-project N`. The owner match is case-insensitive, so `gentle-art-technologies` selects the same boards. `templates/golden.ts` records each board's number, node id, Ready filter, completed status, view inventory, and the manual steps that remain. The shared views are `Board by Status` (grouped by Status), a filtered `Ready` table, `Roadmap` (dated on Target Date), and the untouched default `View 1`. A copy of one of these boards already has those views, so the scaffold lists only views the copy does not have, such as an overlay's Feedback Intake. Grouping a newly created board by Status, the roadmap date field, and every workflow stay web-UI steps: the API can create a view and set its filter, but it cannot set group-by, sort, the roadmap date field, or `enabled` on a workflow. A fresh Roadmap view therefore includes setting its date field to Target Date. `open-source-repo` has no custom `Type` field; GitHub reserves that name for native issue types. Completed status comes from the resolved archetype after overlays, not from the copied board: Done except on Content Pipeline (Published) and Research Tracker (Concluded). Copying one archetype's board into another's setup still closes on the selected archetype.
+
 ## Interview scaffold (`Tools/Scaffold.ts`)
 
 `ProjectSetup` conducts eight explicit `AskUserQuestion` choices, and `Tools/scaffold-core.ts` deterministically maps them to an archetype, ordered overlays, visibility, and Priority scheme. `Tools/Scaffold.ts` is dry-run by default: it prints the create-or-copy, visibility, repository-link, reconcile-plan, and safe-apply operations without executing them.

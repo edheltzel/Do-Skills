@@ -92,7 +92,7 @@ gh stack submit --auto          # push every branch and open draft PRs
 gh stack view --json            # confirm the layers and their PR numbers
 ```
 
-When the repo uses roborev, `roborev job wait <sha> [...]` must exit 0 for every unpushed commit on every layer before `push` or `submit`. After `submit` opens or updates the PRs, start `do-git-pr-babysit`, if installed, once per PR.
+When this checkout opted in to roborev and the repo's `.gap/gap.toml` does not set `roborev = false` (the same test `do-commit` uses: `roborev = true` under `[review]` in the user's GAP config or the repo's `.gap/gap.toml`, or this checkout already runs it via `grep -E '^[[:space:]]*[^#]' "$(git rev-parse --git-path hooks/post-commit)" | sed -E 's/(^|[[:space:]])#.*$//' | grep -qw roborev` or `roborev repo list`; a full-line comment does not count, and a trailing ` #...` comment preceded by whitespace does not either; a quoted `#` after whitespace is a known limit), review before `push` or `submit`. For each unpushed commit on every layer that has no job, run `roborev review <sha> --wait` first, then `roborev job wait <sha> [...]` must exit 0 across all layers. After `submit` opens or updates the PRs, start `do-git-pr-babysit`, if installed, once per PR.
 
 Add `--open` to `submit` to create PRs ready for review instead of drafts. Branch names are
 verbatim — `gh stack add refactor/foo` creates `refactor/foo`.
@@ -104,7 +104,7 @@ gh stack sync                   # fetch, reconcile with GitHub, rebase, push, re
 gh stack sync --prune           # also delete local branches for merged PRs
 ```
 
-When the repo uses roborev, do not run `gh stack sync`: it rebases and pushes in one step, so the rebased commits leave before roborev sees them. Do the parts separately. Reconcile with GitHub first: `git fetch`, then read both chains. A new layer added on GitHub is fine: import it with the stack tool's import command, which must not push, then continue. Stop only when the same layer differs on both sides. Then rebase the layers with `gh stack rebase`. A rebase rewrites commits, so review every commit the push will publish, old ones included: `roborev review <sha> --wait` for each one that has no job, then `roborev job wait <sha> [...]` must exit 0. Then `gh stack push`. `gh stack link` with a branch argument pushes too, so review first. After any of these opens or updates PRs, start `do-git-pr-babysit`, if installed, once per PR.
+When this checkout opted in to roborev, do not run `gh stack sync`: it rebases and pushes in one step, so the rebased commits leave before roborev sees them. Do the parts separately. Reconcile with GitHub first: `git fetch`, then read both chains. A new layer added on GitHub is fine: import it with the stack tool's import command, which must not push, then continue. Stop only when the same layer differs on both sides. Then rebase the layers with `gh stack rebase`. A rebase rewrites commits, so review every commit the push will publish, old ones included: `roborev review <sha> --wait` for each one that has no job, then `roborev job wait <sha> [...]` must exit 0. Then `gh stack push`. `gh stack link` with a branch argument pushes too, so review first. After any of these opens or updates PRs, start `do-git-pr-babysit`, if installed, once per PR.
 
 Pruning never happens without `--prune` when non-interactive. If the local and remote stacks have
 diverged, `sync` prints both chains, makes no changes, and exits 0 with `Sync aborted` — see
@@ -193,6 +193,6 @@ Open the reference whose trigger matches the task; no need to preload all three.
 ## Related skills
 
 - One branch, not a stack (sync, conflicts, recovery, squash merge): `do-git-safe-pr-workflow`, if installed.
-- The roborev local review before `push`, `submit`, or `sync`: `do-commit`, if installed, owns it. When the repo uses roborev, `roborev job wait <sha> [...]` must exit 0 for every unpushed commit on every layer first.
-- Watching each opened PR through Pullfrog and CI: `do-git-pr-babysit`, if installed, one watcher per PR.
+- The roborev local review before `push`, `submit`, or `sync`: `do-commit`, if installed, owns it, and only when this checkout opted in. A commit with no job gets `roborev review <sha> --wait` first, then `roborev job wait <sha> [...]` must exit 0 for every unpushed commit on every layer.
+- Watching each opened PR through CI and review: `do-git-pr-babysit`, if installed, one watcher per PR.
 - Review comments on a layer's PR: `do-git-pr-review-triage`, if installed.

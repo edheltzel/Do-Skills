@@ -21,12 +21,12 @@ Pick the mode from the argument (`/do-commit cpp`, or a caller passing `cpp`) or
 | Mode | Shorthand | Does |
 |------|-----------|------|
 | Commit (default) | none, `commit` | Commit. Then Next. |
-| Push | `push`, `cp` | Commit, roborev, push. Then Watch, or Next when no PR is open. |
-| Commit, push, PR | `cpp` | Commit, roborev, push, open a PR. Then Watch. |
-| Land | `land` | Commit, roborev, push, open a PR, land it. No Next. |
+| Push | `push`, `cp` | Commit, push. Then Watch, or Next when no PR is open. Roborev runs first only when this checkout opted in. |
+| Commit, push, PR | `cpp` | Commit, push, open a PR. Then Watch. Roborev runs first only when this checkout opted in. |
+| Land | `land` | Commit, push, open a PR, land it. No Next. Roborev runs first only when this checkout opted in. |
 
 - **Commit (default).** Any request that does not ask to push and passes no push mode. Do not push, do not run roborev or No Mistakes, and skip gates 4-6 and Step 5.
-- **Every other mode** runs the push path: the roborev local review when this repo uses roborev, then No Mistakes when this repo was already initialized, otherwise the normal push, then gates 4-6, publish, and Step 5. Nothing leaves the machine until roborev passes. If initialized but the binary is missing or the gate cannot run, return `blocked` without publishing. `cpp` and `land` then run Step 6. If there is nothing uncommitted, skip the commit and publish existing commits.
+- **Every other mode** runs the push path: the roborev local review when this checkout opted in (see the procedure), then No Mistakes when this repo was already initialized, otherwise the normal push, then gates 4-6, publish, and Step 5. When roborev is opted in, nothing leaves the machine until it passes. If initialized but the binary is missing or the gate cannot run, return `blocked` without publishing. `cpp` and `land` then run Step 6. If there is nothing uncommitted, skip the commit and publish existing commits.
 - **`land` only on the user's explicit go.** They typed `land` or picked it. A caller that passes `land` with `mode:return-to-caller` is not that go: return `status: needs-human` and do not merge.
 
 ## Caller
@@ -39,11 +39,11 @@ Pick the mode from the argument (`/do-commit cpp`, or a caller passing `cpp`) or
 
 ## Watch
 
-After `cp` or `cpp` passes Gate 6 and a PR is open for the branch, invoke `do-git-pr-babysit`, if installed, with the PR URL. The push or PR ask already includes the watch, so do not offer it as a menu. Babysit waits for Pullfrog and CI, and routes any fix back here as `do-commit cp`, which runs roborev again before the push. Its own Next block ends the run. With `mode:return-to-caller`, skip this step: the caller starts the watch.
+After `cp` or `cpp` passes Gate 6 and a PR is open for the branch, invoke `do-git-pr-babysit`, if installed, with the PR URL. The push or PR ask already includes the watch, so do not offer it as a menu. Babysit watches CI and review, and routes any fix back here as `do-commit cp`, which runs roborev again before the push when roborev is opted in. Its own Next block ends the run. With `mode:return-to-caller`, skip this step: the caller starts the watch.
 
 ## Related skills
 
-- Watching the PR through roborev, Pullfrog, and CI: `do-git-pr-babysit`, if installed.
+- Watching PR checks and review: `do-git-pr-babysit`, if installed.
 - Review comments on the PR: `do-git-pr-review-triage`, if installed.
 - Syncing, conflicts, undo, or merging after the commit: `do-git-safe-pr-workflow`, if installed.
 - Work that should land as dependent PRs: `do-gh-stack`, if installed.
