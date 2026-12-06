@@ -1,31 +1,30 @@
+# Do Skills
+
+Agent skills for Claude Code, Codex, Cursor, and Pi. 87 curated `SKILL.md` workflows for planning, coding, review, GitHub, design, and project stacks. Install the set, or one skill.
+
+[![skills.sh](https://skills.sh/b/edheltzel/Do-Skills)](https://skills.sh/edheltzel/Do-Skills)
+[![License: WTFPL](https://img.shields.io/badge/license-WTFPL-blue.svg)](./LICENSE)
+[![Release](https://img.shields.io/github/v/release/edheltzel/Do-Skills)](https://github.com/edheltzel/Do-Skills/releases/latest)
+[![Docs](https://img.shields.io/badge/docs-doskills.edheltzel.codes-f5a524)](https://doskills.edheltzel.codes/docs/)
+
+```bash
+npx skills add edheltzel/Do-Skills
 ```
-██████╗  ██████╗    ███████╗██╗  ██╗██╗██╗     ██╗     ███████╗
-██╔══██╗██╔═══██╗   ██╔════╝██║ ██╔╝██║██║     ██║     ██╔════╝
-██║  ██║██║   ██║   ███████╗█████╔╝ ██║██║     ██║     ███████╗
-██║  ██║██║   ██║   ╚════██║██╔═██╗ ██║██║     ██║     ╚════██║
-██████╔╝╚██████╔╝██╗███████║██║  ██╗██║███████╗███████╗███████║
-╚═════╝  ╚═════╝ ╚═╝╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚══════╝
-```
+
+Works with Claude Code, Codex, Cursor, Pi, and Empryo. Needs Node.js 22+. Browse the [skill docs](https://doskills.edheltzel.codes/docs/), the [install guide](./docs/global/start/install.md), and the [glossary](./docs/global/start/glossary.md).
+
+**What's inside.** Global skills install once per machine (`-g`) and help in any repo: core review and reasoning, the idea-to-PR loop, git and GitHub workflow, agent operations, and illustrations. Project skills install into a repo that uses that stack: TypeScript, frontend, design, Swift, backend, tooling, and marketing. Original skills use the `do-` prefix. Vendored skills keep their upstream name and license; see [Attributions](#attributions).
 
 > [!WARNING]
 > Skills are instructions your agent follows, so read a skill's `SKILL.md` before installing it.
 
 ## New here?
 
-A skill is a folder of instructions that your coding agent reads and follows. You need an agent (Claude Code, Codex, Pi, Cursor, or Empryo) and Node.js 22+ for `npx`.
-
 1. Install one skill to check your setup: `npx skills add edheltzel/Do-Skills --skill=do-it`
 2. Run `/do-it` in your agent. For a full first run, install the global set (see Installation) so `do-it` finds the skills it calls.
-3. Read the [install guide](./docs/global/start/install.md) and the [glossary](./docs/global/start/glossary.md).
+3. Read the [install guide](./docs/global/start/install.md).
 
-# Do Skills
-
-This is a collection of skills I've curated from across the inter-webs.
-
-Browse the [public skill docs](https://doskills.edheltzel.codes/docs/).
 For site development, see [site/README.md](./site/README.md).
-
-[Skills.sh](https://skills.sh) is a good way to discover and install skills, but it lacks many features. This repo is my temporary solution for installing skills on a per-project and global basis for day-to-day work and personal projects. Many are from people I've copied, borrowed, improved, and modified to fit my use cases.
 
 ## Installation
 

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these skills, please cite the repository."
+title: "Do Skills"
+abstract: "Curated agent skills (SKILL.md) for Claude Code, Codex, Cursor, and Pi. Coding-agent workflows for planning, implementation, review, GitHub, design, and project stacks."
+type: software
+authors:
+  - family-names: Heltzel
+    given-names: Ed
+    alias: edheltzel
+repository-code: "https://github.com/edheltzel/Do-Skills"
+url: "https://doskills.edheltzel.codes"
+license: WTFPL
+keywords:
+  - agent-skills
+  - claude-code
+  - codex
+  - cursor
+  - SKILL.md
+version: 0.3.2
+date-released: "2026-12-03"

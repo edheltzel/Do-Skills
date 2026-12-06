@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <rect width="1280" height="640" fill="#0b1113"/>
+  <rect x="0" y="0" width="14" height="640" fill="#f5a524"/>
+  <text x="72" y="168" fill="#f5a524" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="6">AGENT SKILLS</text>
+  <text x="72" y="292" fill="#ededed" font-family="ui-sans-serif, system-ui, sans-serif" font-size="92" font-weight="700">Do Skills</text>
+  <text x="72" y="372" fill="#a1a1a1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="34">Claude Code · Codex · Cursor · Pi</text>
+  <text x="72" y="470" fill="#ededed" font-family="ui-monospace, ui-sans-serif, monospace" font-size="30">npx skills add edheltzel/Do-Skills</text>
+  <text x="72" y="560" fill="#8c8c8c" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24">87 SKILL.md workflows · doskills.edheltzel.codes</text>
+</svg>
