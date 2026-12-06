@@ -1,0 +1,5 @@
+# Source
+
+Adapted from [pwguler/skills](https://github.com/pwguler/skills) `skills/tldr` at commit `62b253607938338ca5d6f7901bc9c77bf36033f6` (2026-10-15). Upstream URL: https://github.com/pwguler/skills/tree/62b253607938338ca5d6f7901bc9c77bf36033f6/skills/tldr. The upstream repo is MIT (https://github.com/pwguler/skills/blob/62b253607938338ca5d6f7901bc9c77bf36033f6/LICENSE). Its license is kept in [LICENSE](LICENSE).
+
+Local changes: renamed to `do-tldr`; description rewritten in the house style with NOT FOR neighbors; ASD-STE100 replaced by plain words, short sentences, and active voice, with answer-first reply order; `recall` replaced by earlier-sessions out of scope plus `do-handoff` resume and `do-regroup`; `verify` replaced by the checks the run executed (`do-work` / `do-it`); land-path ADRs and specs replaced by `do-plan` plans and `do-docs` learnings; added precedence so a caller's own final output wins; catch-up action items asked as questions; visual.md points larger visuals at `do-show-me`.
