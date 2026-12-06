@@ -28,7 +28,7 @@ Slash-command transitions among `needs:triage`, `needs:info`, and `agent:ready` 
 
 - **`:`-namespaced, color-grouped.** Every label carries a `prefix:` (except the GitHub default `wontfix`). Prefixes group visually and prevent collisions.
 - **`risk:` is a label, not the Priority field.** Priority is a board field (`P0–P3`, `High/Medium/Low`, or omitted), chosen in the ProjectSetup interview. Do not encode risk as that field, and do not add `priority:` labels.
-- **Work-kind = `type:` labels.** On an org repo, native issue types may later supersede `type:*`; until that migration is decided, `type:*` labels are canonical.
+- **Work-kind = `type:` labels.** Native issue types already exist on the Gentle-Art-Technologies org (Task, Bug, Feature, Epic) and the project column named `Type` is reserved for them, so no archetype creates a custom field with that name. `type:*` labels stay canonical until a migration off them is decided. Adding Docs and Chore issue types needs the `admin:org` scope, which the project token does not have.
 - **Status and Phase are board fields, not labels.** Blocked/blocking relationships are native issue dependencies, not a `blocked` label.
 
 ## Before applying any label

@@ -39,7 +39,9 @@ Reach for it when the work is already specified. For an open-ended bug, use [deb
 
 A plan unit carries `Change:`, `Files:`, `Done when:`, and `Verify:`. `Files:` lists the only paths it may create or edit. A feedback unit is one `###` item under `## Accepted`; its `Change:` is the work and the item names the file. `Reply:` lines and items under `## Held` are not work.
 
-The skill finishes that unit and runs its check before starting the next. After the last unit it runs [simplify](../core/simplify.md) and [adversarial-review](../core/adversarial-review.md), unless the diff is docs-only or about ten lines of mechanical change. It applies the findings you accept, re-runs the checks, and then offers a local commit.
+The skill finishes that unit and runs its check before starting the next. After the last unit it runs [simplify](../core/simplify.md) and [adversarial-review](../core/adversarial-review.md), unless the diff is docs-only or about ten lines of mechanical change. A diff under about 30 changed lines (added plus deleted) gets one adversarial review round and skips simplify. The count is `git diff --numstat` plus untracked text files in the same scope, counted with `git diff --numstat --no-index` against `/dev/null` so an unterminated last line counts and the index stays untouched. It applies the findings you accept, re-runs the checks, and then offers a local commit.
+
+Before it can count as done, a diff that touches UI gets a real-browser check through [ui-review](../../project/frontend/ui-review.md). UI means a changed file a person sees rendered: markup, style, or view code, or a file under `components`, `pages`, `views`, or `templates`. The skill reads the diff's paths to decide. A blocking finding stops the run. [behavioral-testing](../core/behavioral-testing.md) writes tests; it is not this check. The check runs again after a later simplify or review fix that can change what a reviewed screen renders, including a hook or helper a UI file imports. A fix that leaves that behavior unchanged keeps the earlier result.
 
 `do-it` can start this skill with `mode:return-to-caller`. That run skips the menu and returns `done`, `blocked`, or `needs-human` plus the artifact path.
 
@@ -47,7 +49,8 @@ The skill finishes that unit and runs its check before starting the next. After 
 
 - Each unit's check passed before the next unit started.
 - The checkout gained no branch and no push.
-- Simplify and review ran, or the skip was named.
+- Simplify and review ran, the small-diff lane was named, or the skip was named.
+- A UI diff was checked in a real browser, or the missing tool was named.
 - The next offer is a local commit, not a push.
 
 ## Where it fits

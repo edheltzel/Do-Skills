@@ -30,7 +30,9 @@ Load [improve](references/improve.md) and follow its two-phase analyze/refine wo
 
 ## Learning
 
-Write one short learning when a verified fix's reasoning is not carried by the final code, tests, or existing docs. If this note disappeared, would a later reader of the implementation repeat the mistake or redo the investigation? If no, write nothing and say why. Effort and diff size do not qualify. An explicit ask still has to pass that test.
+Write one short learning when a verified fix's reasoning is not carried by the final code, tests, or existing docs. If this note disappeared, would a later reader of the implementation repeat the mistake or redo the investigation? If no, write nothing. Effort and diff size do not qualify. An explicit ask still has to pass that test.
+
+Under `mode:return-to-caller`, return `status: done` plus the artifact path when a note was written. When the test says to write nothing, return `status: done` plus the reason, with no path. `blocked` and `needs-human` stay for failures, not for a justified skip.
 
 One learning per run. If a note already covers this problem, update it. Do not add a second.
 

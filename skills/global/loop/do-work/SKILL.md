@@ -13,9 +13,11 @@ description: >-
 Finish the named work in the checkout you are already in. A unit is one
 Implementation Unit from the plan, or one accepted item from the feedback file.
 
-Done when every in-scope unit is implemented and verified, simplify and review
-have run or been skipped on purpose, accepted findings are applied and
-re-verified, and the run either returns to its caller or offers the Next block.
+Done when every in-scope unit is implemented and verified, the UI check has
+passed or been skipped on purpose, simplify and review have run on the lane
+that fits the diff or been skipped on purpose, accepted findings are applied
+and re-verified, and the run either returns to its caller or offers the Next
+block.
 
 ## Stay here
 
@@ -71,10 +73,45 @@ names.
 
 A unit is done when its checks pass and its requirements show up in the diff.
 
+## Before ship
+
+When the diff touches UI, run `do-ui-review` with `mode:return-to-caller`
+before the run can count as done. A UI file is one a person sees rendered:
+markup, style, or view code (`.html`, `.css`, `.scss`, `.vue`, `.svelte`,
+`.astro`, `.tsx`, `.jsx`), or a file under a `components`, `pages`, `views`,
+or `templates` directory. Tests, docs, config, and generated files do not
+count. Read the diff's paths; do not guess from the plan.
+
+`do-ui-review` drives a real browser: it captures each changed screen and
+probes it. `Ready to ship: no`, or any blocking finding, returns
+`status: blocked` with that finding. Apply a concrete fix inside the unit's
+owned files, re-run the check, and review again. A finding that needs a
+product decision returns `status: needs-human`. If `do-ui-review` is not
+installed, name the skip and record that the screens were not seen. Do not
+invent a browser check, and do not treat `do-behavioral-testing` as one: that
+skill writes tests, it does not open a browser. A later simplify or review
+fix invalidates this result when it can change what a reviewed screen renders,
+including a hook, helper, or other file a UI file imports. Keep the result
+only when the later edits leave that reviewed behavior unchanged. Run the
+browser check again on the final diff, after those fixes and before returning
+`done`. A skip stays a skip only when no later fix can change rendered behavior.
+
 ## After the last unit
 
 Skip both passes when the diff is docs-only, or about ten lines of mechanical
 change (format, rename, lockfile, generated file). Name the skip and why.
+
+Count changed lines across the same files the adversarial review will read
+(added plus deleted). Start with `git diff --numstat` against the review
+base. That omits untracked files, so add the line count of every untracked
+text file in that same scope with `git diff --numstat --no-index -- /dev/null <path>`.
+That counts an unterminated last line the same way tracked lines are counted.
+Do not stage them: `git add -N` writes intent-to-add into the index, so it is
+not a way to leave the index untouched. Under about 30 changed lines, skip
+`do-simplify` and run one adversarial round: load
+`do-adversarial-review` once with `mode:return-to-caller`, then apply and
+re-verify as in steps 3 and 4. Do not repeat review unless that round leaves
+a material finding unresolved. Name the lane.
 
 Otherwise, as caller:
 
@@ -92,13 +129,16 @@ Otherwise, as caller:
    does not need a product decision. A finding that needs a decision returns
    `status: needs-human` with that finding. Do not guess.
 4. Re-run verification from the units touched and repeat review when the loop
-   requires it. Report an incomplete review as `blocked`, not approved.
+   requires it. Report an incomplete review as `blocked`, not approved. On the
+   small-diff lane this step runs once, and again only for a material finding
+   still unresolved.
 
 `mode:return-to-caller` then returns `status: done | blocked | needs-human`
 plus the plan or feedback path, and stops. Do not rename those status words.
-`done` means the units are verified and the review loop is complete or explicitly
-skipped under the rule above. An incomplete review returns `blocked`; a decision
-returns `needs-human`. Do not offer a commit as though review passed.
+`done` means the units are verified, the UI check passed or was explicitly
+skipped, and the review loop is complete or explicitly skipped under the rules
+above. An incomplete review returns `blocked`; a decision returns
+`needs-human`. Do not offer a commit as though review passed.
 
 ## Next
 

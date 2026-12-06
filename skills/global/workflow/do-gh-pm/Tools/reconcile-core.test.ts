@@ -22,6 +22,7 @@ import {
   type Snapshot,
   type Plan,
 } from "./reconcile-core.ts";
+import { resolve } from "../templates/resolve.ts";
 import type { Archetype, SelectOption, Label } from "../templates/types.ts";
 
 const opt = (name: string, id = `id-${name}`, color = "GRAY", description = ""): LiveOption => ({ id, name, color, description });
@@ -162,6 +163,19 @@ describe("diffFields", () => {
     const { ops, warnings } = diffFields(live, spec, { prune: true });
     expect(ops.some((o) => o.target === "Status" || o.target === "Title")).toBe(false);
     expect(warnings.some((w) => w.includes("Status") || w.includes("Title"))).toBe(false);
+  });
+
+  test("open-source setup never creates Type and prune never deletes the native column", () => {
+    const openSource = resolve("open-source-repo", [], "p0-p3");
+    const absent = diffFields([], openSource, { prune: false });
+    expect(absent.ops.some((op) => op.target === "Type")).toBe(false);
+    expect(absent.ops.find((op) => op.target === "Difficulty")?.kind).toBe("create");
+
+    const live: LiveField[] = [{ id: "type", name: "Type", dataType: "ISSUE_TYPE" }];
+    const present = diffFields(live, openSource, { prune: true });
+    expect(present.ops.some((op) => op.target === "Type")).toBe(false);
+    expect(present.warnings.some((warning) => warning.includes("Type"))).toBe(false);
+    expect(present.ops.find((op) => op.target === "Difficulty")?.kind).toBe("create");
   });
 
   test("extra field flagged without prune, deleted (destructive) under prune", () => {

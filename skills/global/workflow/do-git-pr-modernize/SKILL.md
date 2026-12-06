@@ -25,7 +25,7 @@ Modernize the idea, not just the branch. A clean rebase does not prove the PR st
 
 For MODERNIZE, rebase the PR branch onto the fetched actual base with `git rebase` and resolve conflicts with `git rebase --continue`. If a conflict exposes a product or architecture decision, stop for the user. Compare old and new series with `git range-diff`, inspect the final diff and run focused checks. Confirm intended behavior survived and landed behavior was not reintroduced.
 
-Push only after the disposition and checks, through repository publication gates. When the repo uses roborev, review the rebased commits first. When it also uses No Mistakes, stop and return blocked: the pipeline pushes commits roborev has not reviewed. Otherwise publish with the pinned push: once roborev passed when it is the only gate, or straight away when neither gate is in use. No Mistakes publishes when it is the only gate. Push with only `--force-with-lease=<branch>:<head sha seen before rebase>` against the correct head remote and branch. Never use an unpinned force push. On lease failure fetch and reassess; never overwrite new work. If the gate owns publication, follow it rather than bypassing it. Never merge, close, retarget or expand scope. Post comments only when the user asked for them, through `do-git-pr-comment`; a caller cannot grant posting permission.
+Push only after the disposition and checks, through repository publication gates. When this checkout opted in to roborev (the same test `do-commit` uses), review the rebased commits first. When it also uses No Mistakes, stop and return blocked: the pipeline pushes commits roborev has not reviewed. Otherwise publish with the pinned push: once roborev passed when it is the only gate, or straight away when neither gate is in use. No Mistakes publishes when it is the only gate. Push with only `--force-with-lease=<branch>:<head sha seen before rebase>` against the correct head remote and branch. Never use an unpinned force push. On lease failure fetch and reassess; never overwrite new work. If the gate owns publication, follow it rather than bypassing it. Never merge, close, retarget or expand scope. Post comments only when the user asked for them, through `do-git-pr-comment`; a caller cannot grant posting permission.
 
 Write a report artifact under `docs/plans/` naming the disposition and evidence, PR link, base changes, conflicts, checks, push result and unknowns. Separate facts from judgment.
 
@@ -34,8 +34,8 @@ Write a report artifact under `docs/plans/` naming the disposition and evidence,
 - Take over another contributor's work: `do-git-pr-takeover`.
 - Publish an authorized comment: `do-git-pr-comment`.
 - Safe branch and publication rules: `do-git-safe-pr-workflow`.
-- Roborev before the push: `do-commit`.
-- Watch the updated PR through Pullfrog and CI: `do-git-pr-babysit`.
+- Roborev before the push, when this checkout opted in: `do-commit`.
+- Watch the updated PR through CI and review: `do-git-pr-babysit`.
 
 ## Next
 

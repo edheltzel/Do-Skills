@@ -21,7 +21,7 @@ Resolve:
 - `OWNER/REPO`: target repository.
 - `TITLE`: proposed project title; default to the repository name.
 - `REPO_PATH`: local checkout root; required only when feedback intake is enabled.
-- Optional golden project number and owner. Without one, the command creates an empty board and reports the views/workflows that must be configured manually.
+- Optional golden project number and owner. The verified golden boards live under `Gentle-Art-Technologies` and are recorded in `templates/golden.ts`: `solo-software` 2, `content-pipeline` 3, `research-tracker` 4, `life-os-tasks` 5, `open-source-repo` 6. Without one, the command creates an empty board and reports the views and workflows that must be configured manually.
 
 The authenticated account needs the `project` scope. Run `gh auth refresh -s project` only when `gh auth status` shows it is missing.
 
@@ -113,11 +113,11 @@ The scaffold command never runs `--prune` and never deletes live options, fields
 
 ## 4. Complete API-only residuals
 
-Views and workflows cannot be created through the Projects v2 API. Follow the exact `manualSteps` returned by the command:
+Since 2026-07-28 the API can create a view (`createProjectV2View`) and set its filter (`updateProjectV2View`). It still cannot set a view's group-by, vertical group-by, or sort, and the only workflow mutation is `deleteProjectV2Workflow`: `enabled` is read-only. Follow the exact `manualSteps` returned by the command, then finish by hand:
 
-- Create every declared view when no golden project supplied it.
-- Re-enable auto-add after a project copy; GitHub does not copy that workflow.
-- For an empty project, enable auto-add, closed → Done, and Done-after-14-days auto-archive.
+- Create only the views the printed steps name. A known golden copy already has `Board by Status`, `Ready`, `Roadmap` (dated on Target Date), and the default `View 1`, so those are not printed again. Overlay views the copy does not have, such as `Feedback Intake` and `Current Sprint`, are still printed. Name, layout, and filter are settable; a new board view also needs its columns grouped by Status, and a new Roadmap view needs its date field set to Target Date. The API can set neither.
+- Configure and enable Auto-add to project after every project copy: pick the linked repository and the filter that should land on the board. A copy brings views and the other configured workflows across, but never Auto-add to project, and the API cannot turn a workflow on (`enabled` is read-only).
+- Use the resolved archetype's completed status, not the copied board's and not a blanket Done: Done for `solo-software`, `life-os-tasks`, and `open-source-repo`; Published for `content-pipeline`; Concluded for `research-tracker`. A writing setup copied from the research board still closes on Published. For an empty project, enable Auto-add to project, Item added to project (set Status to the first column), closed → that status, and that-status-after-14-days auto-archive. On a golden copy, open the project menu, choose Workflows, and turn on Item added to project (set Status to the first column), Item closed (set Status to the completed status), and Auto-close issue (close when Status becomes the completed status). Item added to project only sets status; it does not add items. Those copy across disabled, which is a different step from configuring Auto-add to project. Leave Pull request linked and Pull request merged off unless the archetype tracks pull requests.
 - After a golden copy, verify that its live Priority options match Q8. Safe apply preserves extra options; removing a source board's old scheme requires a separately reviewed `--prune --confirm` reconcile run.
 - Create an Iteration field in the web UI when the interview enabled time-boxed work.
 - Configure feedback placeholders and `ATLAS_APP_ID`, `ATLAS_APP_PRIVATE_KEY`, and `ATLAS_KEY_PAT` when feedback intake is enabled. See [FeedbackAgent.md](FeedbackAgent.md).

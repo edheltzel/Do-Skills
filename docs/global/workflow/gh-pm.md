@@ -23,7 +23,7 @@ npx skills update do-gh-pm
 
 `do-gh-pm` drives GitHub Projects v2 from the `gh` CLI and layers opinionated PM workflows over the primitives: interview-driven board scaffolding, an Epic→Feature→Task hierarchy with native sub-issues and dependencies, label policy, plan execution, next-work selection, and status reporting.
 
-The defining constraint is **safe convergence**. Board fields, options, and repository labels are declared as typed archetypes and reconciled in dry-run-first passes; views and workflows remain explicit manual residuals because GitHub exposes no API for creating them.
+The defining constraint is **safe convergence**. Board fields, options, and repository labels are declared as typed archetypes and reconciled in dry-run-first passes. A view's name, layout, and filter are settable through the API; its grouping and every built-in workflow stay manual, because GitHub exposes no mutation for those.
 
 ## Example
 
@@ -60,7 +60,9 @@ The bundled TypeScript tools run with Bun.
 3. Set visibility and link the repository.
 4. Run the reconcile engine first as a plan and then as a safe apply.
 5. Install the optional feedback-agent files without overwriting differing files.
-6. Print the views, workflows, iteration field, and secret configuration that remain manual.
+6. Print the view grouping, workflows, iteration field, and secret configuration that remain manual.
+
+Copying a golden board brings its views and its configured workflows along. Auto-add to project is dropped: configure and enable it for the linked repository and the filter that should land on the board. Item added to project is separate and only sets Status on items already on the board. It copies across disabled, with Item closed, Auto-close issue, and Auto-archive, and those are turned on separately. Close and archive target the resolved archetype's completed status (Done, or Published and Concluded on the content and research boards), even when the copied board used a different one. The verified templates, owned by `Gentle-Art-Technologies`, are `solo-software` 2, `content-pipeline` 3, `research-tracker` 4, `life-os-tasks` 5, and `open-source-repo` 6. The owner match ignores case.
 
 The same answers always produce the same archetype, overlay order, and Priority scheme. `--apply` never implies prune: destructive option, field, and label removals stay behind the reconcile engine's separate confirmation gate.
 

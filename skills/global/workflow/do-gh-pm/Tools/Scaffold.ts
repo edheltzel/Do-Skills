@@ -7,6 +7,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join, resolve as resolvePath } from "node:path";
+import { goldenFor } from "../templates/golden.ts";
 import { FEEDBACK_AGENT_SCAFFOLD } from "../templates/overlays.ts";
 import { resolve, type Archetype } from "../templates/resolve.ts";
 import {
@@ -137,11 +138,15 @@ function assertGhVersion(output: string): void {
   }
 }
 
+function resolvedSourceOwner(args: ScaffoldArgs): string {
+  return args.sourceOwner ?? args.owner;
+}
+
 function projectCommand(args: ScaffoldArgs): string[] {
   if (args.sourceProject !== undefined) {
     return [
       "project", "copy", String(args.sourceProject),
-      "--source-owner", args.sourceOwner ?? args.owner,
+      "--source-owner", resolvedSourceOwner(args),
       "--target-owner", args.owner,
       "--title", args.title,
       "--format", "json",
@@ -213,14 +218,59 @@ function installFeedback(files: FeedbackFile[]): string[] {
   return installed;
 }
 
+function completedStatus(spec: Archetype): string {
+  const green = spec.status.filter((option) => option.color === "GREEN").map((option) => option.name);
+  return green.length === 1 ? green[0]! : spec.status[spec.status.length - 1]!.name;
+}
+
+function viewStep(view: { name: string; layout: string; filter?: string }): string {
+  const grouping = view.layout === "BOARD" ? "; group columns by Status" : "";
+  const dateField = view.layout === "ROADMAP" ? "; date field: Target Date" : "";
+  return `Create view "${view.name}" (${view.layout}${view.filter ? `; filter: ${view.filter}` : ""}${grouping}${dateField}).`;
+}
+
 function residualSteps(args: ScaffoldArgs, spec: Archetype): string[] {
-  const steps = spec.views.map((view) =>
-    `Create view "${view.name}" (${view.layout}${view.filter ? `; filter: ${view.filter}` : ""}).`
-  );
-  if (args.sourceProject !== undefined) {
-    steps.push("Re-enable the auto-add workflow; project copies do not preserve it.");
+  const golden = goldenFor(resolvedSourceOwner(args), args.sourceProject);
+  const supplied = new Map((golden?.views ?? []).map((view) => [view.name, view]));
+  const steps = spec.views.flatMap((view) => {
+    const copied = supplied.get(view.name);
+    if (!copied) return [viewStep(view)];
+    if (view.filter && copied.filter !== view.filter) return [`Change the filter of view "${view.name}" to: ${view.filter}.`];
+    return [];
+  });
+  if (golden && golden.archetype !== spec.key) {
+    const statuses = spec.status.map((option) => option.name).join(", ");
+    for (const copied of golden.views) {
+      if (!copied.filter || spec.views.some((view) => view.name === copied.name)) continue;
+      steps.push(`The copied view "${copied.name}" filters on ${copied.filter} from ${golden.archetype}. Change the filter of view "${copied.name}" to this board's statuses (${statuses}), or delete it.`);
+    }
+  }
+  const done = completedStatus(spec);
+  const first = spec.status[0]?.name ?? "the first column";
+  if (golden) {
+    steps.push(
+        `Configure and enable Auto-add to project for ${args.repo} with the filter that should land on this board. A copy drops only that workflow.`,
+      );
+    steps.push(
+        `Turn on Item added to project and set Status to ${first}. It sets the status of items already on the board; it does not add them.`,
+    );
+    steps.push(
+      `Turn on the copied-but-disabled workflows: Item closed (set Status to ${done}), Auto-close issue (close when Status becomes ${done}), and Auto-archive (${done} after 14 days). Leave Pull request linked and Pull request merged off unless this archetype tracks pull requests.`,
+    );
+  } else if (args.sourceProject !== undefined) {
+    steps.push(
+        `Configure and enable Auto-add to project for ${args.repo} with the filter that should land on this board. A copy drops only that workflow.`,
+      );
+    steps.push(
+        `Turn on Item added to project and set Status to ${first}. It sets the status of items already on the board; it does not add them.`,
+    );
+      steps.push(
+        `The other workflows copy across disabled. Turn on Item closed (set Status to ${done}), Auto-close issue (close when Status becomes ${done}), and Auto-archive (${done} after 14 days).`,
+      );
   } else {
-    steps.push("Enable auto-add, closed → Done, and Done-after-14-days auto-archive workflows.");
+    steps.push(
+      `Enable Auto-add to project for ${args.repo} with the filter that should land on this board, closed → ${done}, and ${done}-after-14-days auto-archive. Item added to project sets Status to ${first}; Item closed sets Status to ${done}; Auto-close issue closes the issue when Status becomes ${done}.`,
+    );
   }
   if (spec.fields.some((field) => field.type === "ITERATION")) {
     steps.push("Create the Iteration field in the web UI; the CLI cannot create it.");
@@ -239,6 +289,7 @@ export interface ScaffoldResult {
   reconcileCwd: string;
   reconcilePlan?: string;
   reconcileApply?: string;
+  installedFiles: string[];
   feedbackTargets: string[];
 }
 

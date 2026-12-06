@@ -7,7 +7,9 @@
 
 // Projects v2 field data types. ITERATION is GraphQL-only; the rest are
 // `gh project field-create`-able. No other types exist in the API.
-export type FieldType = "TEXT" | "NUMBER" | "DATE" | "SINGLE_SELECT" | "ITERATION";
+// ISSUE_TYPE is not a custom field the API can create. It names GitHub's
+// built-in issue-type column, which reserves the field name "Type".
+export type FieldType = "TEXT" | "NUMBER" | "DATE" | "SINGLE_SELECT" | "ITERATION" | "ISSUE_TYPE";
 
 // The 8-value color enum the GraphQL API accepts for single-select options
 // (ProjectV2SingleSelectFieldOptionColor). Not a hex string.

@@ -1,6 +1,6 @@
 ---
 name: do-plan
-description: "Implementation plan as ordered units, each with a verification check. Use when asked to plan, break down implementation, or plan from a requirements file. NOT FOR figuring out what to build (do-brainstorm), executing the plan (do-work), attacking the idea (do-redteam), PRD or spec prose (do-tech-writing), or UX flow trees (do-ux-flow-plan)."
+description: "Implementation plan as ordered units, each with a verification check. Use when asked to plan, break down implementation, or plan from a requirements file. Reads existing learnings first. Assumption mode (passed by do-it when no user is present) writes stated assumptions into the plan instead of stopping needs-human. NOT FOR figuring out what to build (do-brainstorm), executing the plan (do-work), attacking the idea (do-redteam), PRD or spec prose (do-tech-writing), or UX flow trees (do-ux-flow-plan)."
 ---
 
 # Plan
@@ -11,9 +11,11 @@ Answer HOW. `do-brainstorm` answered WHAT, when it ran. A prior requirements fil
 
 ## Intake
 
-Strip `mode:return-to-caller` if present and remember caller mode. Input is a requirements path, a feature description, or an existing plan path. If none, ask what to plan and wait.
+Strip `mode:return-to-caller` if present and remember caller mode. `mode:assumption` (passed by `do-it` when the user is not present) is assumption mode: remember it, then drop the flag. Input is a requirements path, a feature description, or an existing plan path. If none, ask what to plan and wait. In assumption mode, a bare request is the input; do not ask and do not return `needs-human` for missing input.
 
-Read a passed requirements file. Do not invent product behavior, scope, or success it does not contain. If those are missing, name the gap, write no units that depend on a guess, and set status `needs-human`.
+Read existing learnings before writing units. The location is the solutions path the project's AGENTS.md names, if it names one, otherwise `docs/solutions/`. Read only notes that bear on this request. A learning constrains the plan; it does not add scope. No solutions directory means there is nothing to read.
+
+Read a passed requirements file. Do not invent product behavior, scope, or success it does not contain. If those are missing, name the gap, write no units that depend on a guess, and set status `needs-human`. Assumption mode is the exception: state each assumption in the plan (who it is for, the behavior, what is out, and the success test), write units only on those stated assumptions, and continue. An assumption is a labeled guess, not a silent invention. Omit `## Assumptions` when there are none.
 
 An existing plan path is revised in place. Otherwise write a new file. Read the code the units will touch yourself. No subagent research pass.
 
@@ -30,6 +32,9 @@ The human version follows [plans.md](https://github.com/edheltzel/GAP/blob/maste
 
 ## Outcome
 <from the requirements or the request, not a new product decision>
+
+## Assumptions
+<assumption mode only: each labeled guess the units rely on. Omit when none>
 
 ## Implementation Units
 ### U1. <name>
