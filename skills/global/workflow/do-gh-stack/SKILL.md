@@ -194,5 +194,5 @@ Open the reference whose trigger matches the task; no need to preload all three.
 
 - One branch, not a stack (sync, conflicts, recovery, squash merge): `do-git-safe-pr-workflow`, if installed.
 - The roborev local review before `push`, `submit`, or `sync`: `do-commit`, if installed, owns it, and only when this checkout opted in. A commit with no job gets `roborev review <sha> --wait` first, then `roborev job wait <sha> [...]` must exit 0 for every unpushed commit on every layer.
-- Watching each opened PR through CI and review: `do-git-pr-babysit`, if installed, one watcher per PR.
+- Watching each opened PR through CI, and through Pullfrog when this checkout opted in: `do-git-pr-babysit`, if installed, one watcher per PR.
 - Review comments on a layer's PR: `do-git-pr-review-triage`, if installed.

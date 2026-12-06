@@ -2,10 +2,10 @@
 title: "do-git-safe-pr-workflow: safer pull requests"
 description: "Walk a GitHub pull request with reversible steps: branch, sync, resolve conflicts, undo, and land. It keeps main clean without fluent git."
 sidebar:
-  label: "Git safe PR workflow"
+  label: "Git Safe PR Workflow"
 ---
 
-# Git safe PR workflow
+# Git Safe PR Workflow
 
 Quickstart:
 
@@ -60,7 +60,7 @@ you're not a confident git user. It teaches the next decision, not the whole too
 - **Refuse or warn hard** on committing to `main`, force-pushing protected
   branches, or `reset --hard` / `clean -fd` without a clear destructive request.
 - **Roborev before every push, when opted in.** When this checkout opted in to roborev, each commit about to be published, merge commits included, waits for a passing review first. [commit](./commit.md) owns the fix loop and the opt-in test.
-- **Watch after the push.** Once a PR is open, [git-pr-babysit](./git-pr-babysit.md) watches it through CI and review.
+- **Watch after the push.** Once a PR is open, [git-pr-babysit](./git-pr-babysit.md) watches it through CI, and through Pullfrog when this checkout opted in.
 - **Follow the gate's safety rules in enrolled repos.** The skill's [No Mistakes playbook](https://github.com/edheltzel/Do-Skills/blob/master/skills/global/workflow/do-git-safe-pr-workflow/SKILL.md#no-mistakes) owns publication and live PR sync.
 
 Deeper playbooks live in the skill's `references/` — `conflict-resolution.md`,

@@ -12,7 +12,7 @@ Sources: Compound Engineering v3.38.3 (2026-11-23, `EveryInc/compound-engineerin
 | Browser test | `do-ui-review` before ship when the diff touches UI | `ce-test-browser mode:pipeline` | Verify on the real surface (feature playbook) |
 | Learnings | After `do-work` or a verified fix, `do-docs` learning mode only when a wrong belief was corrected; `do-plan` reads `docs/solutions/` (or the AGENTS.md path) first | `ce-compound` only when a wrong belief was corrected; `ce-plan` reads `<root>/solutions/` | `/reflect`, `/correct`, opt-in with approval |
 | Ends at | PR ready after babysit | PR open, CI decided, `<promise>DONE</promise>` | PR merge-ready; Autopilot-full merges after a clean swarm verdict |
-| Merge | `do-it` does not merge; watcher and merge grant tracked separately | Only with a user grant, on a managed stack | Only on explicit merge, or Autopilot-full |
+| Merge | `/do-it land` merges after babysit reports ready; plain `do-it` never merges | Only with a user grant, on a managed stack | Only on explicit merge, or Autopilot-full |
 | Deploy | None | None (drops land intent that waits on a deploy) | None |
 
 ## What to adopt
@@ -33,4 +33,4 @@ Sources: Compound Engineering v3.38.3 (2026-11-23, `EveryInc/compound-engineerin
 - x Add intake routing and assumption-mode planning to do-it and do-plan +doskills
 - x Wire a learnings step (do-docs) into do-it and make do-plan read learnings +doskills
 - x Add a UI browser check and a small-diff review lane to do-work +doskills
-- [ ] Add a `/do-it land` merge grant +doskills
+- x Add a `/do-it land` merge grant +doskills
