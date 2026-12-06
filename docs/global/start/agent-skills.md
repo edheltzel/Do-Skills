@@ -56,7 +56,7 @@ Pick the agents with `-a`, once per agent:
 npx skills add edheltzel/Do-Skills --skill=do-it -a claude-code -a codex -a cursor
 ```
 
-Then call the skill: `/do-it` in Claude Code, Cursor or Pi, or `$do-it` in Codex (or pick it from `/skills`). If your agent knows it, the skill is installed. The [install guide](./install.md) covers global and project installs, updates and removal.
+Check that your agent lists it: `/skills` in Codex, or type `/do` in Claude Code, Cursor or Pi and look for `do-it`. In Codex you call it with `$do-it`, elsewhere with `/do-it`. `do-it` hands work to other loop skills, so install the global set from the [install guide](./install.md) before a full run. The [install guide](./install.md) covers global and project installs, updates and removal.
 
 ## Where to start
 
