@@ -56,7 +56,7 @@ Pick the agents with `-a`, once per agent:
 npx skills add edheltzel/Do-Skills --skill=do-it -a claude-code -a codex -a cursor
 ```
 
-Then type `/do-it` in your agent. If it knows the command, the skill is installed. The [install guide](./install.md) covers global and project installs, updates and removal.
+Then call the skill: `/do-it` in Claude Code, Cursor or Pi, or `$do-it` in Codex (or pick it from `/skills`). If your agent knows it, the skill is installed. The [install guide](./install.md) covers global and project installs, updates and removal.
 
 ## Where to start
 
@@ -64,7 +64,7 @@ Then type `/do-it` in your agent. If it knows the command, the skill is installe
 - [Plan](../loop/plan.md): turns a request into a plan you approve before any code changes.
 - [Commit](../workflow/commit.md): Conventional Commits, push, and a pull request.
 - [Skill Craft](../core/skill-craft.md): write and review your own `SKILL.md`.
-- [All skills](https://doskills.edheltzel.codes/docs/): the full catalog, global and per stack.
+- [Skill docs](https://doskills.edheltzel.codes/docs/): every skill with a docs page, global and per stack. The [repository README](https://github.com/edheltzel/Do-Skills#readme) lists every skill.
 
 ## Read before you install
 
