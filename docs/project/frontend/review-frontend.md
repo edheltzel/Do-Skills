@@ -54,6 +54,12 @@ branches add React Flow, Zustand, Tailwind v4, or Vitest only when detected.
 `--parallel` fans one subagent per area when the harness supports it. Sequential
 output is the same.
 
+## The report
+
+Every issue comes in one pass, numbered in one sequence, with a `FILE:LINE`, the issue, why it matters, and the fix. Findings sort into Critical, Major, Minor, and Informational, followed by good patterns to keep and a verdict. Only Critical and Major findings block the verdict.
+
+The review stays inside the diff and the code it touches. A request for net-new code, such as a new dependency, module, or test suite, is Informational. Missing test coverage is one Minor issue. A re-review after fixes only checks the earlier findings and adds no new ones. Before approval, `npm run lint`, `npm run typecheck`, and `npm run test` must pass.
+
 ## It's working if
 
 - Remix diffs do not also run React Router review.

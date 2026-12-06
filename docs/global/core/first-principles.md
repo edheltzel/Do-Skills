@@ -43,6 +43,22 @@ Deconstruct the problem into constituent parts and actual values. Challenge ever
 
 The output should make the limiting assumption visible: state the fundamental truths, explain the resulting solution, and identify whether the current approach is optimizing the right thing.
 
+## Three kinds of constraint
+
+| Type | What it is | Example | Can it change? |
+| --- | --- | --- | --- |
+| Hard | Physics or reality | Data cannot travel faster than light | No |
+| Soft | A policy or a choice | "We always use REST APIs" | Yes |
+| Assumption | A belief nobody tested | "Users won't accept that UX" | Maybe false |
+
+The skill's own example: "Cloud hosting costs $10,000 a month, that's just what
+it costs." Deconstructed, the bill is compute, storage, bandwidth, and managed
+services. Challenged, managed Kubernetes and the region turn out to be choices,
+and $10,000 is a market price, not a fundamental cost. Reconstructed, the actual
+compute need is $2,000; the other $8,000 is convenience being paid for.
+
+The analysis ends with one sentence: the assumption that was limiting you.
+
 ## Analysis before implementation
 
 This is a reasoning skill, not an instruction to implement a fix. Use it to analyze a problem; when the task is simply to make a change, do the work directly. When assumptions prove wrong, rebuild from hard constraints rather than patching the inherited solution.

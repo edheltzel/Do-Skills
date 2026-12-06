@@ -39,6 +39,14 @@ Type `/do-brainstorm`, or the agent reaches for it when you want to brainstorm o
 
 **Requirements** are the behavior, the boundary, and a success test a later reader can apply without guessing. Technology and task order stay out of the file. The file ends with `## todo.txt`. Those lines go onto the repo `todo.txt` with `do-todo`, if that skill is installed.
 
+The file has these sections, and an empty one is left out: Goal, In scope, Out of scope, Success, Constraints, Decisions, and Open questions, with `## todo.txt` always last. Success has to be something a later run can watch fail. A technology choice goes in only as a constraint you stated yourself; everything else about how waits for the plan. If you stop early, the file keeps what is settled and lists the rest under Open questions.
+
+**Ready check:** a later reader can name the behavior, the boundary, and the success test without guessing. Until that holds, it asks another question.
+
+## No idea yet
+
+Ask for options and it asks one question about the area or constraint. Then it reads the repo's top-level docs and that area, and stops at three to five one-sentence options grounded in what is already there. You pick one, and that pick becomes the idea. "Surprise me" counts as a pick: it takes the option most grounded in the repo and says so. It writes no separate ideas file.
+
 When the Ready check passes, the skill offers `do-plan` and waits. It does not load the next skill until you pick it.
 
 ## It's working if

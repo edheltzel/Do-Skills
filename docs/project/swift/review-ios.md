@@ -53,6 +53,14 @@ CloudKit, WidgetKit, App Intents, HealthKit, WatchKit, animation.
 `--parallel` fans one subagent per detected area when the harness supports it.
 Sequential output is the same. Do not re-flag what SwiftLint already owns.
 
+## Before it flags anything
+
+SwiftLint's configuration is the authority on style, so the review only flags what a linter cannot catch: semantic and architectural problems. Before it reports an issue, it checks code comments for intentional patterns such as `// MARK:`, weighs Apple framework idioms that look wrong in generic code, and traces async code paths before it claims missing error handling or a race. It also checks for Swift 6 strict concurrency issues.
+
+## The report
+
+Every issue comes in one pass, numbered in one sequence, with a `FILE:LINE`, the issue, why it matters, and the fix. Findings sort into Critical, Major, Minor, and Informational, then good patterns to keep and a verdict. Only Critical and Major block the verdict. A request for net-new code is Informational. A re-review only checks the earlier findings. Before approval, `swift build`, `swiftlint lint`, and `swift test` (when tests exist) must pass.
+
 ## It's working if
 
 - No Swift files in scope produces one line and no Issues.

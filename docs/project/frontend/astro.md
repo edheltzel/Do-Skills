@@ -49,6 +49,21 @@ tokens, use [design-system](./design-system.md). For a frontend review pass, use
 - **CLI.** `dev`, `build`, `check`, `add`, `sync` — re-run after plugin changes.
 - **Adapters.** `astro add` for Node, Cloudflare, Netlify, or Vercel, then
   `check` and `build` before deploy.
+- **Config.** The CLI looks for `astro.config.js`, `.mjs`, `.cjs`, or `.ts` in
+  the project root; `--config` points elsewhere. Set `site` to the deployed URL,
+  since Astro uses it for sitemaps and canonical URLs.
+
+## Pages, components, deploys
+
+A new page is a file in `src/pages/`, and its filename becomes the route. A
+component reads its inputs from `Astro.props`. An adapter turns on on-demand
+rendering for a server, serverless, or edge host.
+
+The deploy workflow runs in a fixed order: add the adapter, run `npx astro check`
+to catch type and configuration errors, run `npx astro build`, and confirm the
+output folder (such as `dist/`) exists and is not empty. Only then does it deploy,
+following that adapter's documentation. `npx astro sync` regenerates the
+TypeScript types for Astro modules after a plugin change.
 
 ## It's working if
 

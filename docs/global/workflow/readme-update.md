@@ -51,6 +51,25 @@ missing, or dead. It keeps the author's headings, order, and voice, copies
 commands verbatim from the manifest, and runs any changed command that is safe
 to run locally before calling the README done.
 
+## Where the truth comes from
+
+It reads sources, never memory or the README itself:
+
+- **Install and setup:** manifests such as `package.json`, `pyproject.toml`,
+  `Cargo.toml`, or `go.mod`, the lockfile's package manager, and runtime
+  versions from `.nvmrc`, `.tool-versions`, or `engines`.
+- **Commands:** manifest scripts, Makefile, justfile, or Taskfile targets, and
+  CLI `--help` output.
+- **Config:** `.env.example`, config files and schemas, and flags.
+- **What changed:** the git log and diff since the README was last touched.
+
+Generated regions are found by marker comments, a "generated" header, or a
+generator script that `AGENTS.md` or `CONTRIBUTING.md` may name. It adds a
+section only when a user-visible feature has no home, and leaves license,
+attributions, and badges alone unless they are wrong. It never runs deploy,
+publish, or release commands to check a README, and it reports anything it
+could not verify.
+
 ## It's working if
 
 - Every command in the README exists and runs as written.

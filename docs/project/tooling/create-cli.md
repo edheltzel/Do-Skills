@@ -60,6 +60,27 @@ API clients, data transformers, and automation tools generally stay with a
 small zero-dependency parser; complex subcommands and nested options earn the
 Commander.js tier.
 
+## The three tiers
+
+- **Tier 1, manual parsing (the default).** It reads `process.argv` with no
+  framework dependency, on Bun and TypeScript. It fits two to ten commands with
+  simple flags and values, JSON output, and no subcommands.
+- **Tier 2, Commander.js.** Framework parsing with subcommands, nested options,
+  and generated help. It fits ten or more commands that need grouping, complex
+  nested options, a plugin architecture, or several output formats.
+- **Tier 3, oclif.** Documentation only, with no templates, for the rare
+  enterprise-scale plugin system.
+
+## What every CLI ships with
+
+Every generated CLI includes a `README.md` with usage and examples, a
+`QUICKSTART.md` for common patterns, `--help` text, a Bun `package.json`, a
+strict `tsconfig.json`, and a `.env.example` configuration template. Its errors
+carry context, and its output pipes cleanly into tools such as `jq` and `grep`.
+
+The skill routes each request to one of three workflows: create a CLI, add a
+command to an existing one, or upgrade it to a higher tier.
+
 ## Where it fits
 
 CreateCLI is a project-creation skill for command-line tools. It produces a

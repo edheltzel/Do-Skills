@@ -58,6 +58,21 @@ The skill keeps unrelated legacy behavior contained at the nearest existing
 edge. New abstractions must pass a deletion test: removing one should spread
 meaningful complexity into callers, not merely remove a name.
 
+## When rules conflict
+
+The skill settles a clash between its rules and the repository in a fixed order:
+correctness, safety, and debuggability first; then these standards for new code
+and the behavior being changed; then the repository's compatible conventions.
+Incompatible older patterns are contained at the nearest edge, unrelated
+behavior stays unchanged, and meaningful trade-offs go in a comment or an ADR.
+
+Before it designs anything, it reads the references that apply to the change:
+errors, parsing and schemas, domain types and state, services and adapters,
+persistence, workflows and idempotency, configuration and resources, sensitive
+data and observability, testing, TypeScript safety, file layout, and comments.
+Tests exercise behavior through real interfaces, with real or faithful
+implementations rather than module mocks.
+
 ## Where it fits
 
 This is the broad engineering baseline for TypeScript changes. Effect code also

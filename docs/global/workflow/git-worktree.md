@@ -48,9 +48,23 @@ feature.
 - **List**: `git worktree list`.
 - **Prune**: `git worktree prune` clears records of deleted worktree folders.
 
+## Naming and placement
+
+The folder name is the branch name with `/` replaced by `-`, so `feat/login` lives at `.worktrees/feat-login`. If you give only a branch name, the skill treats it as a create.
+
+Every command runs from the main checkout, the clone itself. Before it creates a worktree, the skill adds `.worktrees/` to the repo's local exclude file (`info/exclude` in the git directory). It never edits the project `.gitignore`, so the ignore rule is not committed for everyone else.
+
+Repo-level files stay in the main checkout and never move into a linked worktree: `todo.txt`, `done.txt`, and handoffs.
+
+## It's working if
+
+- `git worktree list` shows the new path under `.worktrees/`.
+- `git status` in the main checkout does not list `.worktrees/` as untracked.
+- Nothing is force-removed until you have seen its uncommitted changes and agreed.
+
 ## Where it fits
 
-A reach-for-it-anytime standalone for parallel branches.
+A reach-for-it-anytime standalone for parallel branches. For dependent pull requests that build on each other, use [gh-stack](./gh-stack.md) instead.
 It pairs with the other Git workflow skills:
 [git-safe-pr-workflow](./git-safe-pr-workflow.md) governs how a branch syncs
 and merges once you're working in it, and

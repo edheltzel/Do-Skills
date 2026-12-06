@@ -41,6 +41,14 @@ Reproduction comes first: a named check you have run, that fails on this symptom
 
 Then the chain, from trigger to symptom, with a file and line and no gap. That chain is on screen before the gate. The three choices are fix, diagnosis only, and rethink. Rethink loads [brainstorm](./brainstorm.md) and this skill ends. Diagnosis only stops after the summary. Fix writes a regression test that fails for this cause, applies the smallest change that removes it, and re-runs the check.
 
+## Tracing the cause
+
+The trace runs backward from the symptom to the first place valid state became invalid, using observed values, not assumed ones. It holds one hypothesis at a time, each with a `file:line` and one observation behind it. A failed fix rules that hypothesis out before the next try. After three failed fixes, or three hypotheses with no confirmation, it stops and says the cause was wrong rather than guessing further.
+
+If it cannot build a reproduction, it says what it tried and what is missing, and asks. Your uncommitted work stays as it is; it is never stashed or committed. Credentials, tokens, and connection strings are redacted as `<REDACTED>` in commands, files, and the summary.
+
+After a fix, it runs [simplify](../core/simplify.md) and [adversarial-review](../core/adversarial-review.md) on the fix diff, unless the fix is one line or test-only. The summary always names the cause, what changed, the check that now passes, and what it did not change.
+
 ## It's working if
 
 - A check failed on the symptom before any edit.

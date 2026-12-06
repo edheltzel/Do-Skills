@@ -44,6 +44,12 @@ Reach for it on a stale PR you still own. To finish someone else's PR, use [git-
 - **SUPERSEDED.** Something else already solved it. It cites the replacement and stops.
 - **CLOSE.** It recommends closing, with evidence, and stops.
 
+## Before it decides
+
+It reads the PR's title, body, linked issues, commits, threads, and full diff, then states its smallest coherent goal. It fetches the latest head and the actual base and records the head SHA it saw before any rebase. Then it reads the base commits since the two diverged and searches open and merged PRs that compete with this one. It asks whether the problem is already solved, whether APIs or architecture changed, whether the behavior moved or vanished, and whether the PR would bring back something obsolete. Age and a conflict-free rebase prove nothing on their own.
+
+A rebase conflict that exposes a product or architecture decision stops the run for you. The push goes through the repo's publication gates. When the repo uses roborev, the rebased commits are reviewed first. A lease that fails means it fetches and reassesses; it never overwrites new work.
+
 The work happens in its own worktree ([git-worktree](./git-worktree.md)), so dirty files in your checkout stay untouched. A report under `docs/plans/` records the disposition and evidence.
 
 ## It's working if
