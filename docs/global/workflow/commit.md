@@ -10,11 +10,13 @@ sidebar:
 Quickstart:
 
 ```bash
-npx skills add edheltzel/Do-Skills --skill=do-commit
+npx skills add edheltzel/Do-Skills --skill do-commit do-adversarial-review do-redteam
 ```
 
+Pushing with roborev off needs `do-adversarial-review`. `do-redteam` also reviews plan, policy and design changes.
+
 ```bash
-npx skills update do-commit
+npx skills update do-commit do-adversarial-review do-redteam
 ```
 
 [Source](https://github.com/edheltzel/Do-Skills/tree/master/skills/global/workflow/do-commit)
