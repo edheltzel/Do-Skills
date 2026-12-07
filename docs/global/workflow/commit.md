@@ -27,7 +27,7 @@ It never pushes unless the mode or the user asks. `/do-commit` ends after the co
 
 On the push path, roborev reviews every commit locally before anything leaves the machine, only when this checkout opted in. Opt-in is `roborev = true` under `[review]` in your GAP config (`~/.config/gap/gap.toml`, or `$XDG_CONFIG_HOME/gap/gap.toml`) or in the repo's `.gap/gap.toml`, or this checkout already runs it (`grep -E '^[[:space:]]*[^#]' <post-commit hook> | sed -E 's/(^|[[:space:]])#.*$//' | grep -qw roborev`, so a full-line comment does not count and a trailing ` #...` comment preceded by whitespace does not either; a quoted `#` after whitespace is a known limit, or `roborev repo list` shows the checkout). Installing the binary is not an opt-in. `roborev = false` in the repo's `.gap/gap.toml` turns it off for that repo, whatever your GAP config says. Real findings get fixed in new commits; false ones are commented and closed; three failing rounds stop for you. The skill's [Roborev procedure](https://github.com/edheltzel/Do-Skills/blob/master/skills/global/workflow/do-commit/references/procedure.md#roborev) owns the command details.
 
-After roborev, No Mistakes runs only when this repo was already initialized (`git remote` lists `no-mistakes`, or `no-mistakes axi` shows this repo). The binary being installed is not enough. If initialized but the binary is missing or the gate cannot run, it reports a blocker without publishing. A repo that was never initialized skips the gate and uses `git push`, without asking to initialize No Mistakes or running `no-mistakes init`. The skill's [No Mistakes procedure](https://github.com/edheltzel/Do-Skills/blob/master/skills/global/workflow/do-commit/references/procedure.md#no-mistakes) owns the command details.
+When roborev is not in use, the push path runs [adversarial-review](../core/adversarial-review.md) on the same commits, and [redteam](../core/redteam.md) when the change sets a plan, policy or design choice. Real findings get fixed in new commits, and three rounds that still find problems stop for you. If the adversarial review skill is not installed, the push is blocked.
 
 ## Example
 
@@ -47,7 +47,7 @@ Reach for it when local work should be recorded or published. For sync, conflict
 
 The first three gates always run, in order: understand the diff, draft a `type(scope): description` line, then verify the staged set before committing. The first line stays under 72 characters, imperative, with an optional body for why.
 
-The push path adds three gates. Gate 4 passes when roborev passed for every commit about to be published, or this checkout did not opt in. Gate 5 confirms a real feature branch and follows the publication routing above. Gate 6 passes only on axi `checks-passed` or `passed` when the gate ran, or on upstream sync when No Mistakes is not in use. A parked `ask-user` gate is blocked, not a ship. `passed-with-skips` is reported, not treated as publication.
+The push path adds three gates. Gate 4 passes when roborev, or adversarial review when roborev is off, left no open real finding on any commit about to be published. Gate 5 confirms a real feature branch and follows the publication routing above. Gate 6 passes on upstream sync.
 
 ## Next
 

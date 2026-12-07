@@ -82,7 +82,6 @@ Default is a dry run: make no change, print one table, then the Needs you list.
 | Area | Item | Action | Evidence |
 |---|---|---|---|
 | todo.txt | `doskills#4` Re-pin do-skills | close, archive | `report:` path on master |
-| plans | `2026-11-19-drop-gitbutler.md` | move to `docs/plans/archive/` | all todo lines done |
 | regroup | `2026-11-22-regroup-doskills.md` | trash | past the last 5 in `docs/plans/regroups/` |
 | worktrees | `.worktrees/x` (`feat/x`) | remove on yes | PR #70 merged, clean |
 

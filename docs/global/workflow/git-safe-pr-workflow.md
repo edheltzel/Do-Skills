@@ -59,9 +59,8 @@ you're not a confident git user. It teaches the next decision, not the whole too
   the PR title as the final commit message.
 - **Refuse or warn hard** on committing to `main`, force-pushing protected
   branches, or `reset --hard` / `clean -fd` without a clear destructive request.
-- **Roborev before every push, when opted in.** When this checkout opted in to roborev, each commit about to be published, merge commits included, waits for a passing review first. [commit](./commit.md) owns the fix loop and the opt-in test.
+- **Review before every push.** Each commit about to be published, merge commits included, waits for a passing roborev review when this checkout opted in, or for adversarial review otherwise. [commit](./commit.md) owns the fix loop and the opt-in test.
 - **Watch after the push.** Once a PR is open, [git-pr-babysit](./git-pr-babysit.md) watches it through CI, and through Pullfrog when this checkout opted in.
-- **Follow the gate's safety rules in enrolled repos.** The skill's [No Mistakes playbook](https://github.com/edheltzel/Do-Skills/blob/master/skills/global/workflow/do-git-safe-pr-workflow/SKILL.md#no-mistakes) owns publication and live PR sync.
 
 Deeper playbooks live in the skill's `references/` — `conflict-resolution.md`,
 `recovery.md`, and `repo-settings.md`.
@@ -73,8 +72,7 @@ Deeper playbooks live in the skill's `references/` — `conflict-resolution.md`,
 - Mistakes on shared history get reverted rather than reset away.
 - Conflict resolutions are verified against the final code, not just cleared of
   markers, and any behavior change is explained back to you.
-- No push left before roborev passed, when this checkout opted in.
-- In a gated repo, the pipeline opens the PR after local validation; `checks-passed` means it is ready for review and merge, not that the PR only then appears. Do not open one early with `gh pr create`.
+- No push left before its review passed: roborev when this checkout opted in, adversarial review otherwise.
 
 ## Where it fits
 

@@ -23,7 +23,7 @@ npx skills update do-it
 
 `do-it` is the LFG runner: one explicit end-to-end ask, no menus, from the request to a shipped artifact. It routes by request shape. A vague idea runs [brainstorm](./brainstorm.md) when you are present, and [plan](./plan.md) in assumption mode when you are not. A feature goes plan, then build, then ship, then a watch on the PR until it is ready. A bug skips the plan and starts on the fix path. A PR you were asked to review goes to [git-pr-review](../workflow/git-pr-review.md) and never edits code.
 
-It stops for missing plan input, a debug rethink, a no-mistakes ask-user gate, or a blocked child. Assumption mode writes its stated assumptions into the plan instead of stopping. Shipping follows [commit's publication routing](../workflow/commit.md#what-it-does). Plain `/do-it` never lands or merges. `/do-it land` is your go to merge, and only after babysit reports ready. `/do-it commit` stops at a local commit instead of opening a PR.
+It stops for missing plan input, a debug rethink, or a blocked child. Assumption mode writes its stated assumptions into the plan instead of stopping. Shipping follows [commit's publication routing](../workflow/commit.md#what-it-does). Plain `/do-it` never lands or merges. `/do-it land` is your go to merge, and only after babysit reports ready. `/do-it commit` stops at a local commit instead of opening a PR.
 
 ## Example
 
