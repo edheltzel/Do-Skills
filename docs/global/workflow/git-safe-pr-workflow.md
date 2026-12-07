@@ -17,6 +17,8 @@ npx skills add edheltzel/Do-Skills --skill do-git-safe-pr-workflow do-commit do-
 npx skills update do-git-safe-pr-workflow do-commit do-adversarial-review do-redteam
 ```
 
+If you installed only `do-git-safe-pr-workflow` before, run the install command above. Update only refreshes skills that are already installed.
+
 [Source](https://github.com/edheltzel/Do-Skills/tree/master/skills/global/workflow/do-git-safe-pr-workflow)
 
 ## What it does
