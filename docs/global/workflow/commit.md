@@ -19,6 +19,8 @@ Pushing with roborev off needs `do-adversarial-review`. `do-redteam` also review
 npx skills update do-commit do-adversarial-review do-redteam
 ```
 
+If you installed only `do-commit` before, run the install command above. Update only refreshes skills that are already installed.
+
 [Source](https://github.com/edheltzel/Do-Skills/tree/master/skills/global/workflow/do-commit)
 
 ## What it does
