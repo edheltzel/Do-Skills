@@ -19,26 +19,9 @@ feature branch when syncing, and land changes with `Squash and merge`.
 Bias toward safety over elegance. Choose reversible operations, avoid rewriting shared
 history, and teach the user in small steps while you work.
 
-## No Mistakes
-
-No Mistakes is in use when this repo was already initialized: `git remote` lists `no-mistakes`, or `no-mistakes axi` shows this repo when the binary is available. Check the remote independently of `command -v no-mistakes`; the binary alone is not enough. In an initialized repo, a missing binary or a gate that cannot run is a blocker: stop without pushing, opening a PR, or syncing a live PR. Only an uninitialized repo publishes and opens the PR the normal way, without asking or holding the push. Do not run `no-mistakes init` or ask to initialize it.
-
-When No Mistakes is in use, the gate owns publication:
-- **Push, open PR, or sync a live PR:** `no-mistakes axi run --yes --intent "<what the user set out to accomplish>"`. Run it from the checked-out feature branch. Reattach or `axi respond` if a run is already active. Do not `git push origin`, `gh pr create`, `axi sync`, or `--recover`.
-- While a run is active: no hand-rebase, no origin push, no self-edit of findings. `ask-user` findings stop for the user.
-- Only the outer publishing agent starts, drives, or responds. A phase agent never does.
-- Do not publish from a second clone, and do not push the branch to the `no-mistakes` remote by hand.
-- When the run reports published commits, run the command it prints.
-- If `no-mistakes axi` reports the default branch, stop.
-
-This forks three defaults:
-- Do not open a PR early. Publish after the gate is green.
-- Do not merge `origin/main` onto a live gated PR to catch up. The pipeline rebases.
-- Do not treat the pipeline's guarded force-push for CI repair as a user force-push. Still refuse `git push --force` on `main`.
-
 ## Roborev
 
-Roborev is in use only when this checkout opted in and the repo's `.gap/gap.toml` does not set `roborev = false`, by the same test `do-commit` uses: `roborev = true` under `[review]` in the user's GAP config (`$XDG_CONFIG_HOME/gap/gap.toml`, or `~/.config/gap/gap.toml`) or in `.gap/gap.toml` at the repo root, or this checkout already runs it (`grep -E '^[[:space:]]*[^#]' "$(git rev-parse --git-path hooks/post-commit)" | sed -E 's/(^|[[:space:]])#.*$//' | grep -qw roborev`, so a full-line comment does not count and a trailing ` #...` comment preceded by whitespace does not either; a quoted `#` after whitespace is a known limit, or `roborev repo list` lists the checkout). Then every push, PR, or sync push waits for roborev first: `roborev job wait <sha> [...]` for each commit about to be published must exit 0. Fix real findings in new commits, and close false ones with `roborev job comment` and `roborev job close`. `do-commit`, if installed, owns that loop: publish through `do-commit cp` rather than a bare `git push`. A merge commit from syncing `origin/main` is a commit too; wait for its review before pushing. Not opted in: skip, and the normal push stands. Do not run `roborev init`, and do not create or edit a config file.
+Roborev is in use only when this checkout opted in and the repo's `.gap/gap.toml` does not set `roborev = false`, by the same test `do-commit` uses: `roborev = true` under `[review]` in the user's GAP config (`$XDG_CONFIG_HOME/gap/gap.toml`, or `~/.config/gap/gap.toml`) or in `.gap/gap.toml` at the repo root, or this checkout already runs it (`grep -E '^[[:space:]]*[^#]' "$(git rev-parse --git-path hooks/post-commit)" | sed -E 's/(^|[[:space:]])#.*$//' | grep -qw roborev`, so a full-line comment does not count and a trailing ` #...` comment preceded by whitespace does not either; a quoted `#` after whitespace is a known limit, or `roborev repo list` lists the checkout). Then every push, PR, or sync push waits for roborev first: `roborev job wait <sha> [...]` for each commit about to be published must exit 0. Fix real findings in new commits, and close false ones with `roborev job comment` and `roborev job close`. `do-commit`, if installed, owns that loop: publish through `do-commit cp` rather than a bare `git push`. A merge commit from syncing `origin/main` is a commit too; wait for its review before pushing. Not opted in: before pushing, review those commits with `do-adversarial-review`, plus `do-redteam` for plan or design choices, through the same `do-commit` loop. Do not run `roborev init`, and do not create or edit a config file.
 
 ## Safe Defaults
 
@@ -77,14 +60,10 @@ Use this as the default GitHub workflow for low-experience users:
 8. Merge with `Squash and merge`, only on the user's go.
 9. Delete the feature branch after merge.
 
-If No Mistakes is in use, skip steps 3 and 6. The gate opens the PR and pushes after checks are green. For a live gated PR that is behind `main`, do not merge `origin/main` or rebase by hand.
-
 Do not teach users to routinely rebase pushed PR branches just to get the latest `main`.
 That workflow is where many novices re-introduce old code or lose work.
 
 ## Opening PRs
-
-If No Mistakes is in use, do not `gh pr create`. Pass the title and body as `--intent` context. The gate opens the PR.
 
 When helping a user open a PR, treat the PR title as the likely final squash-merge commit.
 
@@ -123,8 +102,6 @@ If the repo uses GitHub squash merges, prefer the PR title as the default squash
 
 If a user asks to rebase a pushed branch, explain why that is risky and propose merging
 `origin/main` instead.
-
-If No Mistakes is in use and a PR is already gated, do not merge `origin/main` and do not rebase. Drive or reattach the pipeline.
 
 ## Conflict Resolution Rules
 
@@ -202,7 +179,7 @@ Before pushing:
 - [ ] confirm no accidental changes to unrelated files
 - [ ] explain any conflict resolution that changed behavior
 - [ ] if roborev: `roborev job wait` exits 0 for every commit about to be published
-- [ ] if No Mistakes: `no-mistakes axi run --yes --intent "..."` (from the feature branch; not `git push` / `axi sync`)
+- [ ] otherwise: `do-adversarial-review` (plus `do-redteam` for plan or design choices) left no open real finding
 
 Before undoing:
 

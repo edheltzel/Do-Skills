@@ -21,12 +21,12 @@ Pick the mode from the argument (`/do-commit cpp`, or a caller passing `cpp`) or
 | Mode | Shorthand | Does |
 |------|-----------|------|
 | Commit (default) | none, `commit` | Commit. Then Next. |
-| Push | `push`, `cp` | Commit, push. Then Watch, or Next when no PR is open. Roborev runs first only when this checkout opted in. |
-| Commit, push, PR | `cpp` | Commit, push, open a PR. Then Watch. Roborev runs first only when this checkout opted in. |
-| Land | `land` | Commit, push, open a PR, land it. No Next. Roborev runs first only when this checkout opted in. |
+| Push | `push`, `cp` | Commit, push. Then Watch, or Next when no PR is open. Roborev runs first when this checkout opted in; otherwise adversarial review does. |
+| Commit, push, PR | `cpp` | Commit, push, open a PR. Then Watch. Roborev runs first when this checkout opted in; otherwise adversarial review does. |
+| Land | `land` | Commit, push, open a PR, land it. No Next. Roborev runs first when this checkout opted in; otherwise adversarial review does. |
 
-- **Commit (default).** Any request that does not ask to push and passes no push mode. Do not push, do not run roborev or No Mistakes, and skip gates 4-6 and Step 5.
-- **Every other mode** runs the push path: the roborev local review when this checkout opted in (see the procedure), then No Mistakes when this repo was already initialized, otherwise the normal push, then gates 4-6, publish, and Step 5. When roborev is opted in, nothing leaves the machine until it passes. If initialized but the binary is missing or the gate cannot run, return `blocked` without publishing. `cpp` and `land` then run Step 6. If there is nothing uncommitted, skip the commit and publish existing commits.
+- **Commit (default).** Any request that does not ask to push and passes no push mode. Do not push, do not run roborev or adversarial review, and skip gates 4-6 and Step 5.
+- **Every other mode** runs the push path: the roborev local review when this checkout opted in, otherwise `do-adversarial-review`, plus `do-redteam` for plan or design choices (see the procedure), then the push, gates 4-6, and Step 5. Nothing leaves the machine until that review passes. `cpp` and `land` then run Step 6. If there is nothing uncommitted, skip the commit and publish existing commits.
 - **`land` only on the user's explicit go.** They typed `land` or picked it. `/do-it land` is that go: when `do-it` passes `land` with `mode:return-to-caller` the grant `user-go: do-it land`, the PR URL, and the head SHA babysit cleared, merge that PR at that head only: commit and publish nothing new, and return `needs-human` if the local or remote head differs. Any other caller that passes `land` with `mode:return-to-caller` is not that go: return `status: needs-human` and do not merge.
 
 ## Caller
@@ -34,8 +34,8 @@ Pick the mode from the argument (`/do-commit cpp`, or a caller passing `cpp`) or
 `do-it`, `do-work`, and `do-debug` may call this with a mode. `mode:return-to-caller` (used by `do-it` and `do-work`) skips Next. Return `status: done | blocked | needs-human` plus the artifact: the PR URL if this run opened or reused one, otherwise the commit SHA.
 
 - `done` - the mode finished (push path: Gate 6 passed).
-- `needs-human` - roborev findings still failing after three fix rounds, No Mistakes `ask-user`, `land` without an explicit go (a `do-it` grant of `user-go: do-it land` counts as that go), or `gh pr merge` refused (protected branch, missing approval).
-- `blocked` - no feature branch, an unavailable gate in an initialized repo (roborev or No Mistakes), or push/PR failed.
+- `needs-human` - review findings still failing after three fix rounds, `land` without an explicit go (a `do-it` grant of `user-go: do-it land` counts as that go), or `gh pr merge` refused (protected branch, missing approval).
+- `blocked` - no feature branch, roborev opted in but unavailable, `do-adversarial-review` not installed when it is needed, or push/PR failed.
 
 ## Watch
 
@@ -63,7 +63,7 @@ Other moves:
 1. `do-commit cpp` - also open a PR.
 2. Stop - the commit is already saved.
 
-**cp with no PR** (after no-mistakes `checks-passed` or `passed`, or the push verified):
+**cp with no PR** (after the push is verified):
 
 Next: Stop - the push is verified.
 
