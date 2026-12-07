@@ -58,7 +58,7 @@ After a local commit, the next rung is `do-commit cp`. The other moves are `do-c
 ## It's working if
 
 - A bare commit did not push.
-- Roborev passed on every published commit before the push, when this checkout opted in.
+- Every published commit passed review before the push: roborev when this checkout opted in, adversarial review otherwise.
 - The push path waited for `checks-passed`, `passed`, or upstream sync.
 - A push with a PR went straight into the babysit watch.
 - Nothing merged unless you said go.
