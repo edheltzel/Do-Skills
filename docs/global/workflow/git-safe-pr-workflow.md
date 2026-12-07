@@ -10,11 +10,11 @@ sidebar:
 Quickstart:
 
 ```bash
-npx skills add edheltzel/Do-Skills --skill=do-git-safe-pr-workflow
+npx skills add edheltzel/Do-Skills --skill do-git-safe-pr-workflow do-commit do-adversarial-review do-redteam
 ```
 
 ```bash
-npx skills update do-git-safe-pr-workflow
+npx skills update do-git-safe-pr-workflow do-commit do-adversarial-review do-redteam
 ```
 
 [Source](https://github.com/edheltzel/Do-Skills/tree/master/skills/global/workflow/do-git-safe-pr-workflow)
