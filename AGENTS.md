@@ -6,7 +6,9 @@ Read CONTRIBUTING.md and .agents/writing-docs.md before changing skills or their
 
 The vendored `modern-web-guidance` skill owns browser-platform advice. Its SOURCE.md records the reviewed upstream commit, exact npm version and update procedure. Keep those pins and the local content hash consistent when updating it. Existing frontend skills continue to own design and framework workflows. Do not add whole-codebase legacy scans to changed-file cleanup or routine UI review.
 
-## PR descriptions
+## Git workflow
+
+Route Git and PR requests with the table in `skills/global/workflow/do-commit/SKILL.md`. Keep public workflow docs aligned when a route changes.
 
 Use `do-pr-description` to write PR bodies. Verify screenshots on the posted PR when a change affects the rendered site, including new public docs pages.
 

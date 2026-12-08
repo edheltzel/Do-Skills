@@ -2,7 +2,7 @@
 name: do-commit
 description: >-
   Commit local changes as a Conventional Commit. Use when the user says
-  commit, push, ship, or open a PR, or when a do-* hand-off names do-commit
+  commit, push, ship, or open a single-branch PR, or when a do-* hand-off names do-commit
   with a mode (commit, cp, cpp, land). Never pushes unless the mode or the
   user asks. NOT FOR sync, conflicts, or undo (do-git-safe-pr-workflow),
   stacked PRs (do-gh-stack), or review-comment triage (do-git-pr-review-triage).
@@ -13,6 +13,25 @@ description: >-
 Commit all local changes in Conventional Commits form. Never push unless the mode or the user asks.
 
 Read [references/procedure.md](references/procedure.md) and follow it. A "stop" after the commit or after `cpp` means that action is done; continue to Watch or Next. `land` ends after its verify.
+
+## Git workflow routes
+
+Route by what the user wants done, not by the presence of a PR URL. Use explicit mode names when handing work to another skill.
+
+| Ask | Route |
+| --- | --- |
+| Record changes locally | `do-commit commit` |
+| Publish a single branch | `do-commit cp` |
+| Open a single-branch PR | `do-commit cpp` → `do-pr-description` → `do-git-pr-babysit` |
+| Draft or edit only a PR body | `do-pr-description`; no posting unless asked |
+| Watch our open PR | `do-git-pr-babysit`; fixes return through `do-commit cp` |
+| Review a PR vs. handle feedback on our PR | `do-git-pr-review` for review; `do-git-pr-review-triage` for existing feedback |
+| Sync, resolve conflicts, or recover one branch | `do-git-safe-pr-workflow` |
+| Create, sync, or publish dependent PRs | `do-gh-stack`; it owns each layer's base |
+| Create or remove a separate checkout | `do-git-worktree` |
+| Land | `do-commit land` for one branch; `do-gh-stack` for a named stack or layer. Both need explicit merge approval. |
+
+Publishing does not imply merge approval. When a publishing caller starts babysit itself, use `mode:return-to-caller` so only one watcher starts.
 
 ## Modes
 

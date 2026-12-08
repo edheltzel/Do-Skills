@@ -88,14 +88,15 @@ gh stack init auth              # create the stack and check out its branch
 git add ... && git commit -m "Add auth middleware"
 gh stack add api                # next layer, branched from the current one
 git add ... && git commit -m "Add API routes"
-gh stack submit --auto          # push every branch and open draft PRs
+gh stack submit --auto          # after the preflight below, push and open draft PRs
 gh stack view --json            # confirm the layers and their PR numbers
 ```
 
-When this checkout opted in to roborev and the repo's `.gap/gap.toml` does not set `roborev = false` (the same test `do-commit` uses: `roborev = true` under `[review]` in the user's GAP config or the repo's `.gap/gap.toml`, or this checkout already runs it via `grep -E '^[[:space:]]*[^#]' "$(git rev-parse --git-path hooks/post-commit)" | sed -E 's/(^|[[:space:]])#.*$//' | grep -qw roborev` or `roborev repo list`; a full-line comment does not count, and a trailing ` #...` comment preceded by whitespace does not either; a quoted `#` after whitespace is a known limit), review before `push` or `submit`. For each unpushed commit on every layer that has no job, run `roborev review <sha> --wait` first, then `roborev job wait <sha> [...]` must exit 0 across all layers. After `submit` opens or updates the PRs, start `do-git-pr-babysit`, if installed, once per PR.
+When this checkout opted in to roborev and the repo's `.gap/gap.toml` does not set `roborev = false` (the same test `do-commit` uses: `roborev = true` under `[review]` in the user's GAP config or the repo's `.gap/gap.toml`, or this checkout already runs it via `grep -E '^[[:space:]]*[^#]' "$(git rev-parse --git-path hooks/post-commit)" | sed -E 's/(^|[[:space:]])#.*$//' | grep -qw roborev` or `roborev repo list`; a full-line comment does not count, and a trailing ` #...` comment preceded by whitespace does not either; a quoted `#` after whitespace is a known limit), review before `push` or `submit`. For each unpushed commit on every layer that has no job, run `roborev review <sha> --wait` first, then `roborev job wait <sha> [...]` must exit 0 across all layers.
 
-Add `--open` to `submit` to create PRs ready for review instead of drafts. Branch names are
-verbatim — `gh stack add refactor/foo` creates `refactor/foo`.
+Before submitting, require `do-pr-description`. Keep new PRs as drafts during `submit --auto`; do not pass `--open`. Read each PR number and its head and base. For each new draft, pass its number, title, head, base, and original generated body to `do-pr-description` for the replacement and posted check. Leave existing bodies alone unless the user asked to update them; the body skill checks ownership. Stop if a new body cannot be verified: leave it in draft and report the PR URL. After verification, mark a draft ready only if requested. Start `do-git-pr-babysit`, if installed, once per submitted PR.
+
+Branch names are verbatim: `gh stack add refactor/foo` creates `refactor/foo`.
 
 ## Staying in sync
 
@@ -172,7 +173,7 @@ an ancestor of the branch.
 - Stacks are strictly linear: one parent, at most one child. Use separate stacks for parallel work.
 - There is no non-interactive reorder or removal. Errors may suggest `gh stack modify`, but it is
   TUI-only — restructure with `unstack` then `init` instead.
-- PR titles and bodies are auto-generated. Rewrite each body afterwards with `do-pr-description`, if installed, passing the PR number.
+- Stack submission does not grant merge approval. Merge only when the user explicitly asks to merge the named stack or layer.
 - `checkout <branch-name>` resolves against local stacks only. Use a stack or PR number to pull a
   stack down from GitHub.
 

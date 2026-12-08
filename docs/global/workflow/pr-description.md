@@ -27,7 +27,7 @@ It lists every changed file, unlike most PR skills, and it overrides their body 
 
 ## When to reach for it
 
-Type `/do-pr-description`, or the agent reaches for it automatically when you open a PR or ask for a PR description. [commit](./commit.md) calls it for `cpp` and `land`, and [gh-stack](./gh-stack.md) uses it to rewrite stacked PR bodies.
+Ask for a PR description to get a draft without posting. Ask to create the PR or update its body to publish. [Commit](./commit.md) calls this skill for single-branch PRs, and [Stack](./gh-stack.md) calls it for new stacked drafts.
 
 Reach for this when a PR body needs writing or rewriting. For the commit and push, use [commit](./commit.md). For review comments on an open PR, use [git-pr-review-triage](./git-pr-review-triage.md).
 

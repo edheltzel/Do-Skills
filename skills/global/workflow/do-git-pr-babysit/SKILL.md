@@ -6,7 +6,8 @@ description: >-
   it confirms the local roborev review when this checkout opted in, then waits
   for CI, and for Pullfrog only when this checkout opted in,
   and routes fixes back through do-commit. NOT FOR reviewing someone else's
-  PR; use do-git-pr-review.
+  PR (do-git-pr-review) or processing review feedback already left on our PR
+  (do-git-pr-review-triage).
 ---
 
 # Babysit a PR

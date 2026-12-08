@@ -65,25 +65,7 @@ That workflow is where many novices re-introduce old code or lose work.
 
 ## Opening PRs
 
-When helping a user open a PR, treat the PR title as the likely final squash-merge commit.
-
-- Write the title so it reads well on `main` after `Squash and merge`.
-- Use a concise Conventional Commit style title when the repo uses that convention.
-- Describe the final outcome, not the implementation journey or review process.
-- Avoid titles like `WIP`, `fix stuff`, `address comments`, or `update branch`.
-
-Good default patterns:
-
-- `feat: add <skill-name> skill`
-- `feat(<skill-name>): add <capability>`
-- `fix(<skill-name>): correct <problem>`
-- `docs: document <policy or workflow>`
-
-Write the PR body with `do-pr-description`, if installed: a two-sentence TL;DR, before/after screenshots when the UI changed, and one row per changed file.
-
-Once the PR is open, start `do-git-pr-babysit`, if installed, with the PR URL. It watches until ready and never merges.
-
-If the repo uses GitHub squash merges, prefer the PR title as the default squash commit message.
+For a single branch, hand off to `do-commit cpp` after resolving any sync or recovery work the user asked for. For dependent branches, hand off to `do-gh-stack`. The publishing skill owns review gates, the title, the `do-pr-description` handoff, and the watcher. Do not create a PR for a sync-only request.
 
 ## Sync Decision Tree
 
