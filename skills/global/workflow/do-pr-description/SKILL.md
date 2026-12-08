@@ -3,10 +3,11 @@ name: do-pr-description
 description: >-
   Write every pull or merge request body in one fixed shape: a two-sentence
   TL;DR, before/after screenshots when the UI changed, and a one-row-per-file
-  table. Use when you open a PR, write or rewrite a PR description, fill a PR
+  table. Use to write or rewrite a PR description, fill a PR
   body, or another skill (do-commit, ce-commit-push-pr, do-gh-stack) needs a
-  PR body. Works on GitHub, GitLab and Bitbucket. NOT FOR the commit itself
-  (do-commit), PR review comments (do-git-pr-review-triage), or the PR title.
+  PR body. Works on GitHub, GitLab and Bitbucket. Opening a PR routes through
+  do-commit for one branch or do-gh-stack for dependent branches; they call this
+  skill. NOT FOR commits, review comments, or PR titles.
 ---
 
 # PR description
@@ -39,7 +40,9 @@ Report to the user, outside the PR: the URL, and any screenshot or state you cou
 
 ## Callers
 
-`do-commit`, `ce-commit-push-pr`, `do-gh-stack` and other PR skills hand the body to this skill. A caller passes the title, the base and, when it exists, the PR number. This skill writes, checks, and publishes the body, then returns the PR URL. With `body-only`, it stops after step 6 and returns the body file path and the image paths, and the caller publishes them following [references/forges.md](references/forges.md).
+An ask to write or show a body means `body-only`. Publish only when the user asked to create the PR or update its body, or when a caller passes that authorization. Never commit, push, merge, or start a watcher here.
+
+`do-commit`, `ce-commit-push-pr`, `do-gh-stack` and other PR skills hand the body to this skill. A caller passes the title, base, and head, plus the PR number when it exists. To replace a machine-generated body, the caller must identify the PR it just created and pass the original body it read. If the body has since changed, apply the normal ownership check. This skill writes, checks, and publishes the body, then returns the PR URL. With `body-only`, it stops after step 6 and returns the body file path and the image paths, and the caller publishes them following [references/forges.md](references/forges.md).
 
 ## Sources
 

@@ -47,6 +47,19 @@ Reach for it when local work should be recorded or published. For sync, conflict
 
 `/do-commit cp` is commit and push. `/do-commit cpp` also opens a PR. `/do-commit land` then runs `gh pr merge`. Land does not run because a caller asked, except when you invoked `/do-it land` and that run passes the grant. A granted land merges that cleared SHA immediately, with `--match-head-commit`, and never turns on auto-merge. If it cannot merge now, it hands the PR back to babysit instead of waiting.
 
+## Git workflow routes
+
+| Ask | Skill |
+| --- | --- |
+| Commit locally, push one branch, or open its PR | `do-commit commit`, `cp`, or `cpp` |
+| Write or edit just the PR body | [PR description](./pr-description.md) |
+| Watch our PR, review a PR, or handle feedback already posted | [Babysit](./git-pr-babysit.md), [PR review](./git-pr-review.md), or [Review triage](./git-pr-review-triage.md) |
+| Sync, resolve conflicts, or recover one branch | [Safe PR workflow](./git-safe-pr-workflow.md) |
+| Work with dependent PRs or separate checkouts | [Stack](./gh-stack.md) or [Worktree](./git-worktree.md) |
+| Merge | `do-commit land` for one branch or [Stack](./gh-stack.md) for a named layer or stack, only on explicit approval |
+
+Opening a PR runs the body skill, then starts one watcher. It does not grant merge approval.
+
 ## The gates
 
 The first three gates always run, in order: understand the diff, draft a `type(scope): description` line, then verify the staged set before committing. The first line stays under 72 characters, imperative, with an optional body for why.

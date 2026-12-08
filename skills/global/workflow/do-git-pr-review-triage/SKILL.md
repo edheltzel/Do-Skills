@@ -5,7 +5,7 @@ description: >-
   Use when the user mentions PR comments, review feedback, or triage, or asks
   to post the drafted replies. Fixes are applied by do-work. Replies post and
   threads resolve only on the user's go. NOT FOR writing a PR description
-  (do-tech-writing), reviewing a diff before comments exist
+  (do-pr-description), reviewing a diff before comments exist
   (do-adversarial-review), reviewing a PR nobody commented on yet
   (do-git-pr-review), or committing the fixes (do-commit).
 ---

@@ -47,6 +47,8 @@ The run ends with a short report: what ran, artifact paths, PR URL if one exists
 
 Leaving mid-run is `/do-handoff`, not a substitute summary.
 
+For dependent branches, publish with [gh-stack](../workflow/gh-stack.md). `do-it` does not run `cpp` against the top layer of a stack.
+
 ## It's working if
 
 - You were not asked to pick a skill in the middle of the run.

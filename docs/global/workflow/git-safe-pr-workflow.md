@@ -30,7 +30,7 @@ that it biases toward safety over elegance: it prefers reversible operations,
 merges `origin/main` into your feature branch instead of rebasing it, and reaches
 for `git revert` over rewriting history whenever commits may already be pushed.
 Publication follows
-[commit's routing rules](./commit.md#what-it-does).
+[commit's routing rules](./commit.md#git-workflow-routes).
 
 ## Example
 
@@ -58,7 +58,7 @@ you're not a confident git user. It teaches the next decision, not the whole too
 - **Revert, don't reset, pushed work.** Undo with `git revert`; destructive
   local undo is reserved for unpublished changes.
 - **Squash and merge.** Land PRs with a squash so `main` stays readable, treating
-  the PR title as the final commit message.
+  the PR title as the final commit message. Open a single-branch PR through `do-commit cpp`; use [gh-stack](./gh-stack.md) for dependent branches. A sync-only request opens nothing.
 - **Refuse or warn hard** on committing to `main`, force-pushing protected
   branches, or `reset --hard` / `clean -fd` without a clear destructive request.
 - **Review before every push.** Each commit about to be published, merge commits included, waits for a passing roborev review when this checkout opted in, or for adversarial review otherwise. [commit](./commit.md) owns the fix loop and the opt-in test.
