@@ -74,6 +74,13 @@ def is_sep(line):
     return bool(re.fullmatch(r"\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?", line.strip()))
 
 
+def table_has_delimiter(lines, header, width):
+    for i, line in enumerate(lines[:-1]):
+        if line == header:
+            return is_sep(lines[i + 1]) and len(cells(lines[i + 1])) == width
+    return False
+
+
 def matches(token, path):
     if any(ch in token for ch in "*?["):
         pattern = token.replace("**/", "\x00").replace("**", "\x00")
@@ -175,7 +182,9 @@ def main():
         rest = [l for l in shots if l.strip() and not l.strip().startswith("|")]
         if not table or [c.lower() for c in cells(table[0])] != ["screen / state", "before", "after"]:
             errors.append("Screenshots table header must be | Screen / state | Before | After |")
-        rows = [r for r in table[2:] if not is_sep(r)]
+        elif not table_has_delimiter(shots, table[0], 3):
+            errors.append("Screenshots table needs a three-column delimiter directly under its header")
+        rows = table[2:]
         if not rows:
             errors.append("Screenshots table has no rows")
         for r in rows:
@@ -207,8 +216,10 @@ def main():
     if "Files" in sections:
         if not ftable or [c.lower() for c in cells(ftable[0])] != ["file", "what changed"]:
             errors.append("Files table header must be | File | What changed |")
+        elif not table_has_delimiter(flines, ftable[0], 2):
+            errors.append("Files table needs a two-column delimiter directly under its header")
         tokens = []
-        for r in [r for r in ftable[2:] if not is_sep(r)]:
+        for r in ftable[2:]:
             c = cells(r)
             if len(c) != 2:
                 errors.append(f"Files row needs two cells: {r.strip()}")

@@ -1,21 +1,21 @@
 # Forges
 
-All examples assume the body file and images sit in one folder, the body references images as `./name.png`, Run from that folder when using GitHub attachments, and pass `-R <owner>/<repo>` if it is outside the checkout. For post checks, use the authenticated PR page.
+Keep the draft and images together, with `./name.png` image references. Run the GitHub commands from that folder after publishing the head branch. Run the GitLab and Bitbucket publishing commands from the checkout.
 
 ## GitHub
 
 Needs a `gh` whose `gh pr create --help` lists `--attach`.
 
 ```sh
-gh pr create --base <base> --title "<title>" --body-file "$body" \
+gh pr create -R <owner>/<repo> --head <published-branch> --base <base> --title "<title>" --body-file "$body" \
   --attach './before-cards.png#Before: cards' --attach './after-cards.png#After: cards'
-gh pr edit <n> --body-file "$body" --attach ./after-cards.png
-gh pr view <n> --json body --jq .body > posted.md
+gh pr edit -R <owner>/<repo> <n> --body-file "$body" --attach ./after-cards.png
+gh pr view -R <owner>/<repo> <n> --json body --jq .body > posted.md
 ```
 
 `--attach` uploads each file to GitHub's attachment storage and rewrites the matching `![alt](./file)` reference, table cells included, to the uploaded URL. Every upload gets a new URL. Reference every attached file: an unreferenced one is appended to the end of the body. `<img src="./x.png">` is not rewritten, so use Markdown images. When some uploads fail, gh still creates or edits the PR and exits non-zero: rerun `gh pr edit` with the failed files.
 
-On a fork, pass `-R <owner>/<repo>` for the base repo. With an older gh you cannot upgrade, or a token without upload rights, use the `pr-assets` fallback below.
+For a fork, use the base repo in `-R` and `<fork-owner>:<published-branch>` in `--head`. With an older gh you cannot upgrade, or a token without upload rights, use the `pr-assets` fallback below.
 
 ## GitLab
 
@@ -23,11 +23,13 @@ On a fork, pass `-R <owner>/<repo>` for the base repo. With an older gh you cann
 host=gitlab.com
 project=$(printf %s "<group>/<project>" | jq -sRr @uri)
 token=$(glab config get token --host "$host")
-curl -s --header "PRIVATE-TOKEN: $token" --form "file=@before-cards.png" \
-  "https://$host/api/v4/projects/$project/uploads" | jq -r .markdown
+path=$(curl --fail --silent --show-error --header "PRIVATE-TOKEN: $token" \
+  --form "file=@$shots/before-cards.png" "https://$host/api/v4/projects/$project/uploads" \
+  | jq -er '.full_path | select(startswith("/"))')
+printf 'https://%s%s\n' "$host" "$path"
 ```
 
-Each upload returns its own Markdown link under a fresh secret path. Swap it in for the `./` path, then:
+For each image, replace only its `./` URL with the absolute URL printed above. Keep the `Before:` or `After:` alt text. Stop if an upload fails. Then:
 
 ```sh
 glab mr create --target-branch <base> --title "<title>" --description "$(cat "$body")"
