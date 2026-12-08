@@ -32,6 +32,7 @@ npx skills add edheltzel/Do-Skills --skill=<skill-name>
 | [`do-git-pr-takeover`](./do-git-pr-takeover/) | Take over and finish an existing PR, branch, agent thread or do-handoff note while preserving contributor credit. |
 | [`do-git-safe-pr-workflow`](./do-git-safe-pr-workflow/) | Safe GitHub pull request workflow for low-experience Git users. |
 | [`do-git-worktree`](./do-git-worktree/) | Create, remove, list, and prune git worktrees under `.worktrees/<name>` in the main checkout. |
+| [`do-pr-description`](./do-pr-description/) | Write every pull or merge request body in one fixed shape: a two-sentence TL;DR, before/after screenshots when the UI changed, and a one-row-per-file table. |
 | [`do-readme-update`](./do-readme-update/) | Bring a repository's README back in line with the code. |
 | [`do-tech-writing`](./do-tech-writing/) | Write clean, terse technical docs — commits, issues, PRDs, specs, and technical communication |
 

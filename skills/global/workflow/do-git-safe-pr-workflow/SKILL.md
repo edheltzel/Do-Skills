@@ -79,11 +79,7 @@ Good default patterns:
 - `fix(<skill-name>): correct <problem>`
 - `docs: document <policy or workflow>`
 
-For the PR body:
-
-- briefly state what changed
-- briefly state why it changed
-- mention testing or validation if relevant
+Write the PR body with `do-pr-description`, if installed: a two-sentence TL;DR, before/after screenshots when the UI changed, and one row per changed file.
 
 Once the PR is open, start `do-git-pr-babysit`, if installed, with the PR URL. It watches until ready and never merges.
 

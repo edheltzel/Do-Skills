@@ -10,13 +10,13 @@ sidebar:
 Quickstart:
 
 ```bash
-npx skills add edheltzel/Do-Skills --skill do-commit do-adversarial-review do-redteam
+npx skills add edheltzel/Do-Skills --skill do-commit do-adversarial-review do-redteam do-pr-description
 ```
 
-Pushing with roborev off needs `do-adversarial-review`. `do-redteam` also reviews plan, policy and design changes.
+Pushing with roborev off needs `do-adversarial-review`. `do-redteam` also reviews plan, policy and design changes. Opening a PR needs `do-pr-description`, which writes the body.
 
 ```bash
-npx skills update do-commit do-adversarial-review do-redteam
+npx skills update do-commit do-adversarial-review do-redteam do-pr-description
 ```
 
 If you installed only `do-commit` before, run the install command above. Update only refreshes skills that are already installed.

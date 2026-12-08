@@ -35,7 +35,7 @@ Pick the mode from the argument (`/do-commit cpp`, or a caller passing `cpp`) or
 
 - `done` - the mode finished (push path: Gate 6 passed).
 - `needs-human` - review findings still failing after three fix rounds, `land` without an explicit go (a `do-it` grant of `user-go: do-it land` counts as that go), or `gh pr merge` refused (protected branch, missing approval).
-- `blocked` - no feature branch, roborev opted in but unavailable, `do-adversarial-review` not installed when it is needed, or push/PR failed.
+- `blocked` - no feature branch, roborev opted in but unavailable, `do-adversarial-review` or `do-pr-description` not installed when it is needed, or push/PR failed.
 
 ## Watch
 
@@ -43,6 +43,7 @@ After `cp` or `cpp` passes Gate 6 and a PR is open for the branch, invoke `do-gi
 
 ## Related skills
 
+- Writing the PR body: `do-pr-description`, required for `cpp` and `land`.
 - Watching the PR through CI, and through roborev and Pullfrog when this checkout opted in: `do-git-pr-babysit`, if installed.
 - Review comments on the PR: `do-git-pr-review-triage`, if installed.
 - Syncing, conflicts, undo, or merging after the commit: `do-git-safe-pr-workflow`, if installed.

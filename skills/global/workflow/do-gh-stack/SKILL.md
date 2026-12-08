@@ -172,7 +172,7 @@ an ancestor of the branch.
 - Stacks are strictly linear: one parent, at most one child. Use separate stacks for parallel work.
 - There is no non-interactive reorder or removal. Errors may suggest `gh stack modify`, but it is
   TUI-only — restructure with `unstack` then `init` instead.
-- PR titles and bodies are auto-generated. Use `gh pr edit` afterwards to change them.
+- PR titles and bodies are auto-generated. Rewrite each body afterwards with `do-pr-description`, if installed, passing the PR number.
 - `checkout <branch-name>` resolves against local stacks only. Use a stack or PR number to pull a
   stack down from GitHub.
 
