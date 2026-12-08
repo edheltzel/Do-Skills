@@ -21,12 +21,12 @@ Light and dark both changed: one row each. Motion (hover, transition): a short G
 1. **Before** comes from a worktree at the merge base, outside your branch checkout:
 
    ```sh
-   mb=$(git merge-base HEAD origin/<base>)
+   mb=$(git merge-base "$head" "$base")
    git worktree add --detach .worktrees/pr-before "$mb"
    ```
 
    Use the project's worktree folder if it names one. Install and run the app there on its own port or simulator. Remove the worktree when done (`git worktree remove .worktrees/pr-before`).
-2. **After** comes from the branch, run the same way.
+2. **After** comes from the pinned `$head`, run the same way. If the current checkout is not clean at that SHA, use a separate detached worktree at `$head`.
 3. **Match the pair.** Same viewport or device, theme, text size, scroll position, fixture data, account, locale and clock. Seed both runs from the same fixture, freeze time, wait for fonts and network to settle, and drive the same steps (hover the same element, click the same button). Crop to the component when only one component changed.
 4. Use a clean browser profile, simulator, or throwaway account. Screenshots are published: no real names, hosts, tokens or messages in the frame.
 5. **Look at every image** before posting. It must show what its row claims, at a readable size, with matching crops.
