@@ -58,6 +58,7 @@ skills = [
   "do-no-use-effect",
   "do-parse-dont-validate",
   "do-perf",
+  "do-pr-description",
   "do-plan",
   "do-readme-update",
   "do-recipe-diagrams",

@@ -185,19 +185,7 @@ count += 1
 
 ## Format: PR Descriptions
 
-```markdown
-## What
-<One sentence — what this PR does>
-
-## Why
-<Motivation — link to issue if applicable>
-
-## How
-<Brief summary of approach — not a line-by-line walkthrough>
-
-## Testing
-<How you verified this works>
-```
+Use `do-pr-description`, if installed. It owns the PR body shape: a two-sentence TL;DR, before/after screenshots when the UI changed, and one row per changed file.
 
 ## Anti-Patterns
 

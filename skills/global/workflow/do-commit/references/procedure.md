@@ -166,7 +166,7 @@ Modes `cpp` and `land` only.
 Otherwise run this step after Gate 6 passes.
 
 **Open the PR** (`cpp`, and `land` with no grant):
-`gh pr create --fill` (title and body from the commits). Pass `--title` and `--body` for a custom title and body.
+Write the title from the commits, then invoke `do-pr-description` with the title and base. It writes the body in its fixed shape, captures and attaches screenshots when the UI changed, creates the PR, and returns the URL. If it is not installed, return `blocked`: do not fall back to `gh pr create --fill`.
 
 For `cpp`, report the PR URL, then continue to Next in SKILL.md. Do not land.
 
