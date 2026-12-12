@@ -4,6 +4,13 @@
   Content-Security-Policy: frame-ancestors 'none'
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
 
+# The LFG figure is embedded in the do-it page on the same site.
+/loop/lfg/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+
 # Hashed build files never change, so browsers keep them for a year without
 # asking again. Hosts that don't read _headers ignore this file.
 /_astro/*

@@ -19,6 +19,8 @@ npx skills update do-it
 
 [Source](https://github.com/edheltzel/Do-Skills/tree/master/skills/global/loop/do-it)
 
+<iframe src="/loop/lfg/" title="LFG: one ask from /do-it to a pull request" loading="lazy" style="width:100%;aspect-ratio:16/10;border:0"></iframe>
+
 ## What it does
 
 `do-it` is the LFG runner: one explicit end-to-end ask, no menus, from the request to a shipped artifact. It routes by request shape. A vague idea runs [brainstorm](./brainstorm.md) when you are present, and [plan](./plan.md) in assumption mode when you are not. A feature goes plan, then build, then ship, then a watch on the PR until it is ready. A bug skips the plan and starts on the fix path. A PR you were asked to review goes to [git-pr-review](../workflow/git-pr-review.md) and never edits code.
