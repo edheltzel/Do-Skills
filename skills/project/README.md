@@ -19,7 +19,7 @@ npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project
 | [Design](./design/) | 4 | Brand and media design - your own fonts, logos, motion graphics videos, and editorial diagrams. | `do-diagram-design`, `do-make-font`, `do-make-logo`, `do-make-motion` |
 | [Backend](./backend/) | 1 | Backend engineering - Effect (TypeScript) services and code, and review for Effect, Go, Python, and Rust. | `do-backend` |
 | [Tooling](./tooling/) | 3 | CLIs and lightweight tools - TypeScript CLI scaffolding, zero-dependency patterns, and performance profiling. | `do-create-cli`, `do-lean-ts-patterns`, `do-perf` |
-| [Swift](./swift/) | 3 | Swift and Apple platforms - macOS desktop apps, iOS review, and cleanup. | `do-cleanup-swift`, `do-macos-swift-desktop`, `do-review-ios` |
+| [Swift](./swift/) | 4 | Swift and Apple platforms - macOS desktop apps, new Mac app scaffolds, iOS review, and cleanup. | `do-cleanup-swift`, `do-macos-swift-desktop`, `do-new-mac-app`, `do-review-ios` |
 | [Marketing](./marketing/) | 10 | Marketing - do-gtm for go-to-market strategy (positioning, launches, conversion, retention), plus uber- SEO skills on the Ubersuggest MCP: keyword research, site audits, competitors, content briefs, AI visibility, and action plans. | `do-gtm`, `uber-ai-visibility`, `uber-competitor-analysis`, `uber-content-brief`, `uber-content-demand-finder`, `uber-keyword-research`, `uber-project-setup`, `uber-seo-action-plan`, `uber-seo-foundations`, `uber-site-audit` |
 
 ## See Also

@@ -13,6 +13,7 @@ These apply everywhere — AppKit, SwiftUI, XPC, testing — so treat this as a 
 - [Stateless actors](#stateless-actors)
 - [Redundant Sendable conformances](#redundant-sendable-conformances)
 - [MainActor + Sendable closures](#mainactor--sendable-closures)
+- [Closures that inherit the main actor](#closures-that-inherit-the-main-actor)
 - [RunLoop-dependent APIs off MainActor](#runloop-dependent-apis-off-mainactor)
 - [Actors conforming to synchronous protocols](#actors-conforming-to-synchronous-protocols)
 - [Blocking for async work](#blocking-for-async-work)
@@ -164,6 +165,21 @@ let callback: @MainActor () -> Void
 ```
 
 If you're still on Swift 5 mode, the double annotation is a necessary evil. Mark it with a `// TODO: remove @Sendable when adopting Swift 6 language mode` so future cleanup is obvious.
+
+## Closures that inherit the main actor
+
+A closure written inside `@MainActor` code inherits that isolation, and the compiler does not catch what happens next. Pass it to a callback API whose parameter is not `@Sendable` — `DispatchSource.setEventHandler`, `DispatchWorkItem`, `AVPlayer.addPeriodicTimeObserver`, a CoreAudio listener block — and the API runs it on a background queue. Under Swift 6 that is a runtime crash: a dispatch assertion, not a compiler error.
+
+Write the closure as `{ @Sendable in ... }` so it does not inherit the main actor, and hop back explicitly for any UI work:
+
+```swift
+source.setEventHandler { @Sendable in
+    let value = readCounter()
+    Task { @MainActor in label.stringValue = "\(value)" }
+}
+```
+
+Run every background path once after a concurrency change. A clean build does not prove this one is gone.
 
 ## RunLoop-dependent APIs off MainActor
 

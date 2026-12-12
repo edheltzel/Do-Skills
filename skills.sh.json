@@ -139,10 +139,11 @@
     },
     {
       "title": "Project: Swift",
-      "description": "Swift and Apple platforms - macOS desktop apps, iOS review, and cleanup.",
+      "description": "Swift and Apple platforms - macOS desktop apps, new Mac app scaffolds, iOS review, and cleanup.",
       "skills": [
         "do-cleanup-swift",
         "do-macos-swift-desktop",
+        "do-new-mac-app",
         "do-review-ios"
       ]
     },

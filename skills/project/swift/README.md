@@ -1,6 +1,6 @@
 # Swift
 
-Swift and Apple platforms - macOS desktop apps, iOS review, and cleanup.
+Swift and Apple platforms - macOS desktop apps, new Mac app scaffolds, iOS review, and cleanup.
 
 ## Installation
 
@@ -22,6 +22,7 @@ npx skills add edheltzel/Do-Skills --skill=<skill-name>
 |-------|-------------|
 | [`do-cleanup-swift`](./do-cleanup-swift/) | End-of-session cleanup pass for Swift code. |
 | [`do-macos-swift-desktop`](./do-macos-swift-desktop/) | Build native macOS desktop applications in Swift using AppKit and SwiftUI. |
+| [`do-new-mac-app`](./do-new-mac-app/) | Scaffold a new macOS SwiftUI app as a Swift package with no Xcode project: build script, Icon Composer icon, snapshot and self-test tools. |
 | [`do-review-ios`](./do-review-ios/) | Comprehensive iOS/SwiftUI code review with optional parallel agents |
 
 ## See Also

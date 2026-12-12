@@ -212,7 +212,7 @@ SF Symbols are the 2026 default: they ship with the OS, scale correctly across m
 
 ## Global keyboard shortcut
 
-To open the status item from a global hotkey, drive the button action yourself. This reference only covers the status-item side of the bridge — for hotkey registration (Carbon `RegisterEventHotKey`, `KeyboardShortcuts`, or `MASShortcut`), see `user-interaction.md`.
+To open the status item from a global hotkey, drive the button action yourself. A Carbon `RegisterEventHotKey` hotkey needs no Accessibility permission; an event tap does. See the API and permission matrix in `system-integration.md` before picking one. This reference only covers the status-item side of the bridge — for hotkey registration (`RegisterEventHotKey`, `KeyboardShortcuts`, or `MASShortcut`), see `user-interaction.md`.
 
 ```swift
 @MainActor

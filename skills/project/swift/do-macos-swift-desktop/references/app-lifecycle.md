@@ -9,6 +9,7 @@ This reference covers how a macOS app boots, which `NSApplicationDelegate` hooks
 - [Activation policy](#activation-policy)
 - [Menu setup](#menu-setup)
 - [Menu validation and the responder chain](#menu-validation-and-the-responder-chain)
+- [SwiftUI Commands go stale](#swiftui-commands-go-stale)
 - [File types and document types](#file-types-and-document-types)
 - [URL schemes](#url-schemes)
 - [Window restoration](#window-restoration)
@@ -185,6 +186,34 @@ final class EditorViewController: NSViewController, NSMenuItemValidation {
 ```
 
 Dispatch order for an action with a `nil` target: key window's **first responder** and its responder chain → key window's **delegate** → main window's first responder and delegate (if different) → `NSApp.delegate` → `NSApplication` itself. This is how `Cmd+S` knows which window to save: the save action is posted to `nil`, AppKit walks the chain from the key window, and the document attached to that window's window controller picks it up.
+
+## SwiftUI Commands go stale
+
+SwiftUI `Commands` do not observe `@Observable` models. A title or a `.disabled(...)` that reads the model keeps the value it had when the menu was built, so a command stays disabled after the user selects a row, or the other way around.
+
+Two fixes. `FocusedValue` (set with `.focusedSceneValue`, read with `@FocusedValue`) is the SwiftUI-native one and is worth trying first. Where it does not update the menu, mirror the selection into a small `ObservableObject`, observe that object on the `App`, and pass the value into the commands. The `App` body rebuilds the menus when it changes.
+
+```swift
+@MainActor
+final class MenuState: ObservableObject {
+    static let shared = MenuState()
+    @Published private(set) var selection: Set<UUID> = []
+    func update(_ selection: Set<UUID>) {
+        if self.selection != selection { self.selection = selection }
+    }
+}
+
+struct MyApp: App {
+    @ObservedObject private var menu = MenuState.shared
+
+    var body: some Scene {
+        WindowGroup { ContentView() }
+            .commands { AppCommands(selectedIDs: menu.selection) }
+    }
+}
+```
+
+The model writes through on every change: `var selection: Set<UUID> = [] { didSet { MenuState.shared.update(selection) } }`. Disable with `.disabled(selectedIDs.isEmpty)`, and look the target up again when the item fires. Never ship an item that stays enabled and does nothing.
 
 ## File types and document types
 

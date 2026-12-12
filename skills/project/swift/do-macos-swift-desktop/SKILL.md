@@ -1,6 +1,6 @@
 ---
 name: do-macos-swift-desktop
-description: "Build native macOS desktop applications in Swift using AppKit and SwiftUI. Use when building or modifying macOS .app bundles, NSDocument-based apps, menu bar apps, preferences windows, NSWindow/NSToolbar/NSSplitView layouts, NSMenu/NSStatusItem, Core Data/SwiftData/GRDB persistence, drag-and-drop, undo/redo, sandboxing, notarization, Sparkle auto-updates, XPC helpers, or XCTest for macOS. Also covers GPU-accelerated rendering with Metal and CAMetalLayer, infinite canvas UIs, libghostty terminal embedding, and WKWebView embedding. Trigger on AppKit, NSApplicationDelegate, NSDocument, NSViewController, Swift+Metal, macOS code signing, or when a user asks for production-grade Swift desktop patterns from repos like CodeEdit, Rectangle, CotEditor, IINA, Ice, Stats, Xcodes.app, STTextView, or Ghostty."
+description: "Build native macOS desktop applications in Swift using AppKit and SwiftUI. Use when building or modifying macOS .app bundles, NSDocument-based apps, menu bar apps, preferences windows, NSWindow/NSToolbar/NSSplitView layouts, NSMenu/NSStatusItem, Core Data/SwiftData/GRDB persistence, drag-and-drop, undo/redo, sandboxing, notarization, Sparkle auto-updates, XPC helpers, or XCTest for macOS. Also covers GPU-accelerated rendering with Metal and CAMetalLayer, infinite canvas UIs, libghostty terminal embedding, and WKWebView embedding. Trigger on AppKit, NSApplicationDelegate, NSDocument, NSViewController, Swift+Metal, macOS code signing, or when a user asks for production-grade Swift desktop patterns from repos like CodeEdit, Rectangle, CotEditor, IINA, Ice, Stats, Xcodes.app, STTextView, or Ghostty. Also covers Mac design review, Icon Composer app icons, performance measurement, architecture check-ins, and an agent CLI for driving a running app."
 ---
 
 # macOS Swift Desktop
@@ -71,6 +71,11 @@ Tier-1 repos to clone and study                                                 
 Swift concurrency pitfalls (split isolation, Task.detached, blocking async)                 | `references/swift-concurrency.md`
 What NOT to do                                                                             | `references/anti-patterns.md`
 Swift syntax from a TypeScript/Python lens                                                 | `references/swift-for-ts-devs.md`
+HIG review, toolbars, Liquid Glass, UX audit, accent color                                  | `references/mac-design.md`
+App icon via Icon Composer and `actool`                                                    | `references/app-icons.md`
+CLI or MCP driving the running app                                                         | `references/agent-cli.md`
+Hangs, stutter, memory, energy                                                             | `references/performance.md`
+Architecture check-in on a growing codebase                                                | `references/architecture-review.md`
 
 ## Top 10 anti-patterns (short form)
 
@@ -94,7 +99,7 @@ Full list with "do this instead" pointers: `references/anti-patterns.md`
 - **Use `Observable` macro** (not `ObservableObject`) for SwiftUI view models on macOS 14+.
 - **Use typed throws** (`func load() throws(LoadError)`) for domain errors where the caller can meaningfully discriminate.
 - **Structured concurrency**: prefer `async let` and `TaskGroup` over `DispatchQueue`. Limit `DispatchQueue` to interop with C APIs that demand it.
-- **Deployment target ≥ macOS 14** unless you have a concrete reason. macOS 14 unlocks `Observable`, `SwiftData`, `NavigationStack` for documents, and modern `SwiftUI` APIs.
+- **Deployment target ≥ macOS 14** unless you have a concrete reason. macOS 14 unlocks `Observable`, `SwiftData`, `NavigationStack` for documents, and modern `SwiftUI` APIs. Liquid Glass and other macOS 26 APIs go behind `if #available(macOS 26, *)` with a macOS 14 fallback; see `references/mac-design.md`.
 
 ## Project setup checklist
 
@@ -105,6 +110,12 @@ Full list with "do this instead" pointers: `references/anti-patterns.md`
 5. Wire up `NSApplicationDelegate` (even in SwiftUI apps via `@NSApplicationDelegateAdaptor`) for lifecycle hooks not exposed by SwiftUI's `App` protocol
 6. Set up `OSLog` subsystem and categories early (`Logger(subsystem: "com.you.App", category: "...")`)
 7. Set up Sparkle (for direct distribution) or App Store submission pipeline (for Mac App Store) — both require code signing and notarization. See `references/distribution.md`
+
+**New app:** scaffold one with the `do-new-mac-app` skill instead of starting from an empty Xcode project. Its template uses `onScrollGeometryChange`, so its floor is macOS 15, not the macOS 14 default above.
+
+## Acceptance checks
+
+Each acceptance criterion names how it is proven: `[snap]` a window snapshot, `[unit]` a Swift Testing test, `[self]` an in-app self-test, `[manual]` a human check. How to run each one: `references/testing-and-observability.md`.
 
 ## Key external resources
 

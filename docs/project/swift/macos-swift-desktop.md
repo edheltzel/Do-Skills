@@ -43,6 +43,9 @@ Type `/do-macos-swift-desktop`, or the agent reaches for it automatically when a
 task touches AppKit, `NSDocument`, `NSApplicationDelegate`, Swift+Metal, macOS
 code signing, or Sparkle auto-updates.
 
+To start a brand-new app from a working template, use
+[new-mac-app](./new-mac-app.md) first.
+
 Reach for it while *building or modifying* a macOS app and you want patterns that
 match how shipping apps (CodeEdit, Rectangle, IINA, Ghostty) actually do it. For
 a final tidy-and-review pass over Swift you've already written, use
@@ -61,7 +64,8 @@ routing decisions flow from deciding which layer a piece of UI belongs to.
 
 `SKILL.md` is a table, not a tutorial. Each task shape maps to one reference
 file — `document-apps.md`, `persistence.md`, `distribution.md`,
-`advanced-rendering.md`, `swift-concurrency.md`, and more — so the agent pulls in
+`advanced-rendering.md`, `swift-concurrency.md`, `mac-design.md`,
+`app-icons.md`, `performance.md`, `agent-cli.md`, and more — so the agent pulls in
 only the material it needs instead of a monolithic prompt. It also carries a
 top-10 anti-patterns list (popovers for menu bar UI, pure SwiftUI shells,
 missing notarization, force-unwrapping optional Apple APIs) and modern Swift

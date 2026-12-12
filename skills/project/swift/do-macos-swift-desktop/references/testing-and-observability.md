@@ -17,6 +17,7 @@ This reference covers how to test and observe a macOS Swift desktop app in produ
 - [Instruments profiling](#instruments-profiling)
 - [Logging configuration for Console.app](#logging-configuration-for-consoleapp)
 - [Crash reporting options](#crash-reporting-options)
+- [Visual and self-test gate](#visual-and-self-test-gate)
 - [Common pitfalls](#common-pitfalls)
 - [References](#references)
 
@@ -236,6 +237,114 @@ For privacy, remember that anything you log with `.public` is persisted in the u
 
 For direct-distribution apps (Sparkle-based, not App Store), combine `MetricKit` for first-party signal with a third-party SDK for symbolicated stack traces. For App Store apps, Xcode Organizer plus `MetricKit` often covers the need without a third-party dependency.
 
+## Visual and self-test gate
+
+A UI change is not done because it compiles. SwiftUI that builds can still render an empty sidebar, clipped text, or unreadable dark mode. The `do-new-mac-app` scaffold ships the tools below (`tools/snap.sh`, `tools/selftest.sh`, `tools/grid-lint.sh`, `tools/check-layout.swift`) and the source they drive. For an app built before the scaffold, copy them in.
+
+### Snapshots of the real window
+
+A launch-time snapshot mode walks every sidebar page and every Settings tab in light and dark, writes one PNG per page and appearance, and quits. It captures the real window with `screencapture -l <windowNumber>`, so glass, sidebars, and materials look as they do on screen. Beside each PNG it writes a `<page>-<mode>-layout.json` of the grid probes, which the layout check reads.
+
+```swift
+enum Snapshot {
+    static func runIfRequested() {
+        guard let dir = ProcessInfo.processInfo.environment["APP_SNAPSHOT"], !dir.isEmpty else { return }
+        guard Store.isOverridden else {          // never touch the user's real database
+            fputs("SNAPSHOT refused: set APP_STORE to a file in /tmp\n", stderr)
+            NSApp.terminate(nil)
+            return
+        }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(1.5))
+            for mode in [NSAppearance.Name.aqua, .darkAqua] {
+                NSApp.appearance = NSAppearance(named: mode)
+                capture(to: "\(dir)/page-\(mode.rawValue).png")
+            }
+            NSApp.terminate(nil)
+        }
+    }
+}
+```
+
+Rules that keep a run honest:
+
+- **Isolated data.** Always set `APP_STORE` to a path under `/tmp`. A snapshot that opens `~/Library/Application Support/<App>/` writes into the user's real data. Delete the old test store and its `-wal` and `-shm` files before a seeded run, and delete `~/Library/Saved Application State/<bundle id>.savedState`. After a crash, the next launch shows a "reopen windows?" alert that blocks every later run with no output. Do not use `-ApplePersistenceIgnoreState`: SwiftUI then opens no window at all.
+- **Seed data.** Empty pages only prove the empty state. Seed the test store with long and short titles, dates in the past and future, and every status, and only with things a person can create in the app.
+- **Retry.** The first capture of a run often misses the window. Try `screencapture` three times, half a second apart, and move on only when the file exists.
+- **Fallback.** `screencapture` needs Screen Recording permission for the process that launched the app (the terminal, not the app). Without it, fall back to `cacheDisplay(in:to:)` on the content view and say so in the log line. That fallback draws sidebars and glass blank, so it does not count as a review. Ask for the permission in System Settings, then restart the terminal.
+- **The window must be key.** Activate the app and order the window front before each capture. A snapshot with gray traffic lights is an inactive window: selection and toggles look dimmer than in use, and dim text seen only there is not a bug to fix. A sleeping display gives `screencapture` nothing, so declare user activity and hold an `IOPMAssertion` that prevents display sleep for the run. If another app hides yours mid-run, unhide before capturing.
+- **Close sheets before quitting.** `NSApp.terminate` is refused while a sheet is attached, and the run waits forever. End attached sheets first, in the snapshot mode and in the self-test.
+
+### In-app self-test
+
+`--selftest` runs the same model functions the UI calls, against a test store, and quits. It proves behavior where a snapshot only proves appearance. One check per story that has logic.
+
+```swift
+@MainActor
+enum SelfTest {
+    static var exitCode: Int32 = 0
+
+    static func runIfRequested(model: AppModel) {
+        guard CommandLine.arguments.contains("--selftest") else { return }
+        setvbuf(stdout, nil, _IOLBF, 0)   // a crash keeps the lines printed before it
+        guard Store.isOverridden else { exitCode = 1; NSApp.terminate(nil); return }
+        Task {
+            let before = model.items.count
+            model.addItem()
+            check("New Item adds one item", model.items.count == before + 1)
+            exitCode = failures == 0 ? 0 : 1
+            NSApp.terminate(nil)           // read exitCode in applicationWillTerminate; never call exit()
+        }
+    }
+}
+```
+
+Print one `PASS` or `FAIL` line per check, then `SELFTEST PASS n checks` or `SELFTEST FAIL k of n checks`, and exit nonzero when any check failed. Quit through `NSApp.terminate` with the code stored for `applicationWillTerminate`. `exit()` skips teardown and hides the real failure.
+
+### Test layers, cheapest first
+
+Each story gets the cheapest layer that can prove it. A bug fix starts with a check that fails before the fix.
+
+| Layer | Proves | Cost |
+| --- | --- | --- |
+| Unit tests (Swift Testing) | Rules, parsing, pure data, in a library target with no SwiftUI | Seconds |
+| Self-test (`--selftest`) | The app's real model functions on a test store | Seconds |
+| Key events and menu audit, inside the self-test | Keyboard flows and every shortcut, with no screen | Seconds |
+| Debug bridge | Global shortcuts, floating panels, permissions, timing, on the running app | Minutes |
+
+Send key events through `NSApp.sendEvent` and check what the field received. Setting the model's text skips focus, so a field that never gets the keyboard still passes. Build events with the flags a real keyboard sends: arrow keys carry `.numericPad` and `.function`, and an event built with empty flags passes a check the real keyboard fails. Make the window key first, or the event goes nowhere.
+
+The debug bridge is a listener in the running app plus a small control script. It writes state to a file and runs actions by name. Keep it in debug builds, or behind a launch flag in release. For an app an agent drives over a socket or MCP, see `agent-cli.md`.
+
+### Acceptance tags
+
+Every acceptance line names how it is proven. A line with no tag is not checkable.
+
+| Tag | Proven by |
+| --- | --- |
+| `[snap]` | A light and dark window snapshot |
+| `[unit]` | A Swift Testing test |
+| `[self]` | A step in the in-app self-test |
+| `[manual]` | A person, for what only a person can do: a permission prompt, drag from Finder, a key press in another app |
+
+A story is done when every acceptance line maps to a passing check or a named manual step.
+
+### Grid lint and layout probes
+
+Spacing sits on a 4 pt grid (`Space`: 4, 8, 12, 16, 20, 24, 32, with a 20 pt page margin). Two checks catch drift. The full scale, probe API, and failure table are in `mac-design.md`.
+
+`tools/grid-lint.sh` scans Swift sources for padding, spacing, and size numbers that are not 0, 1, 2, or a multiple of 4, and for `.offset` and `.position`, which move a view after layout so nothing lines up with it. It skips the token files and any line marked `// grid: ok <why>`. It prints `PASS grid-lint` or `FAIL grid-lint: n lines off the grid` and exits nonzero.
+
+`tools/check-layout.swift` reads the layout JSON the snapshot wrote. Mark containers with `.gridArea` and the views inside them with `.gridProbe`. It checks that each probe starts on a whole or half point, starts a multiple of 4 pt from its area's leading edge, stays inside the area's inset, shares one leading edge with the probes on the same edge, sits a multiple of 4 pt below the probe above it, and never overlaps another probe. It prints `PASS` or `FAIL` per file and exits 1 on any failure. `APP_GRID=1` draws the grid, areas, and probes over the window when a failure's cause is not obvious.
+
+### Done means
+
+1. The build finishes with no errors.
+2. Light and dark snapshots of every page you touched exist, were captured as the key window, and match the story.
+3. `tools/grid-lint.sh` and `tools/check-layout.swift` both print PASS.
+4. `tools/selftest.sh` exits 0, with a check for each new action.
+5. Every acceptance line maps to a `[snap]`, `[unit]`, `[self]`, or `[manual]` check that passed.
+
 ## Common pitfalls
 
 - **Leaking secrets into `Logger` calls.** Default privacy is `.auto`, but complex values may fall back to `.public`. When in doubt, interpolate with `\(value, privacy: .private)` or don't log the field.
@@ -255,3 +364,8 @@ For direct-distribution apps (Sparkle-based, not App Store), combine `MetricKit`
 - `references/system-integration.md` — for patterns on testing XPC services and privileged helpers.
 - `references/advanced-rendering.md` — for Metal-specific profiling via the Metal System Trace template.
 - `references/anti-patterns.md` — cross-check against the full anti-pattern list before shipping.
+- `references/mac-design.md` — the 4 pt spacing grid, probe rules, and the fixes for a failed layout check.
+- `references/agent-cli.md` — driving the running app from a script or an agent, beyond the debug bridge.
+- `do-new-mac-app` — the scaffold that ships `tools/snap.sh`, `tools/selftest.sh`, `tools/grid-lint.sh`, and `tools/check-layout.swift`.
+
+Adapted in part from BAMA (github.com/daveebbelaar/bama, MIT, commit 22dc792).

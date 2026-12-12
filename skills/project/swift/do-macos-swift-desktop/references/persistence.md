@@ -6,6 +6,7 @@ This reference covers persistence on macOS 14+: SwiftData for typed models, Core
 
 - [Decision table](#decision-table)
 - [SwiftData essentials](#swiftdata-essentials)
+- [SwiftData identity](#swiftdata-identity)
 - [Core Data for CloudKit or iOS parity](#core-data-for-cloudkit-or-ios-parity)
 - [GRDB for when you want SQL](#grdb-for-when-you-want-sql)
 - [UserDefaults](#userdefaults)
@@ -81,6 +82,32 @@ struct NotesListView: View {
 Key APIs: `context.insert(_:)`, `context.delete(_:)`, `try context.save()` (autosave is on by default; call `save()` explicitly before a critical boundary like termination). Use `@Query` for reactive reads in SwiftUI and `FetchDescriptor<Model>` for imperative reads.
 
 **Caveat:** SwiftData on macOS 14 had rough edges — CloudKit sync gaps, migration bugs, relationship fetch issues. Check current release notes before committing a large production app. For anything non-trivial on macOS 14.x, Core Data is still the safer choice; SwiftData stabilized meaningfully in macOS 15+.
+
+## SwiftData identity
+
+Give every model a stable `id: UUID` you assign yourself, and use that for selection, lookups, URL routing, and anything stored outside the store. Do not use `persistentModelID` as a long-lived or external identifier. It is temporary until the first `save()` and changes once the row is written, so a selection or a deep link captured before that save points at nothing afterwards.
+
+```swift
+@Model
+final class Note {
+    var id: UUID
+    var title: String
+
+    init(title: String) {
+        self.id = UUID()
+        self.title = title
+    }
+}
+```
+
+`ForEach($items)` over a SwiftData-backed array crashes when an item is deleted: a row can read an index that no longer exists. Iterate the values and bind per item by `id`:
+
+```swift
+ForEach(notes) { note in
+    @Bindable var note = note
+    TextField("Title", text: $note.title)
+}
+```
 
 ## Core Data for CloudKit or iOS parity
 

@@ -10,8 +10,12 @@ This reference covers how a macOS desktop app plugs into the rest of the system:
 - [Client side (main app)](#client-side-main-app)
 - [Service side (helper target)](#service-side-helper-target)
 - [SMAppService](#smappservice)
+- [API and permission matrix](#api-and-permission-matrix)
+- [Asking for permission](#asking-for-permission)
+- [Privacy grants and signing](#privacy-grants-and-signing)
+- [One action, three entry points](#one-action-three-entry-points)
 - [App Intents](#app-intents)
-- [AppShortcut](#appshortcut)
+- [App Shortcuts](#app-shortcuts)
 - [NSUserActivity and Handoff](#nsuseractivity-and-handoff)
 - [FileProvider](#fileprovider)
 - [Local notifications](#local-notifications)
@@ -149,6 +153,52 @@ The four shapes in plain English:
 
 Agents and daemons require a bundled launchd property list at `Contents/Library/LaunchAgents/<name>.plist` or `Contents/Library/LaunchDaemons/<name>.plist` inside the main app bundle; `SMAppService` reads the plist from there at registration time. Always check `.status` before calling `.register()` — if the user declined a previous registration, the status will be `.requiresApproval` and the correct action is to surface a UI pointing the user to System Settings, not to retry.
 
+## API and permission matrix
+
+When two APIs do the same job, take the one that needs no permission. The cost is the point of the choice.
+
+| Want | API | Permission |
+| --- | --- | --- |
+| Global shortcut (a key combo) | Carbon `RegisterEventHotKey` | None |
+| Hold-to-show, or remapping keys | `CGEvent.tapCreate` event tap | Accessibility |
+| Watch keys without changing them | Listen-only event tap | Input Monitoring (`CGRequestListenEventAccess`) |
+| List other apps' windows | `CGWindowListCopyWindowInfo` | None (window titles need Screen Recording) |
+| Move or resize other apps' windows | `AXUIElement` (`kAXPositionAttribute`, `kAXSizeAttribute`) | Accessibility |
+| Paste into the front app | Write `NSPasteboard`, then post Command-V with `CGEvent` | Accessibility |
+| Screenshot or window thumbnails | ScreenCaptureKit `SCScreenshotManager` | Screen Recording |
+| Screen recording to a file | `SCStream` | Screen Recording, plus Microphone if you capture audio |
+| Toggle dark mode and other system settings | Apple Events to System Events | Automation |
+| Read or write files outside the container | Security-scoped bookmark from `NSOpenPanel`, or an entitlement | User picks the file, or a sandbox exception |
+| Launch at login | `SMAppService.mainApp.register()` | User approves once |
+| Notifications | `UNUserNotificationCenter` | User approves once |
+| Shortcuts and Spotlight actions | `AppIntent` | None |
+
+Menu bar items, URL schemes, clipboard polling, and Core Spotlight indexing need nothing. See `menu-bar-apps.md` for `RegisterEventHotKey` from a status item.
+
+## Asking for permission
+
+Ask at the moment of use, and say in one line what stops working without the grant. The exception is an app whose whole job needs the permission, such as a window manager that needs Accessibility: that app shows its permissions page on first launch.
+
+Show the state of every permission on one Settings page, with a button that opens the right pane: `x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility` (or `Privacy_ScreenCapture`, `Privacy_AllFiles`).
+
+The user grants it in System Settings, and nothing calls your app back. Accessibility in particular has no callback. Poll while a permission is missing or while a view that shows it is open, about every 1 to 2 seconds, and check once more the moment such a view opens. Otherwise check about every 20 seconds, with a timer tolerance so the polls batch.
+
+Every `NS...UsageDescription` key (camera, microphone, Apple Events) must be in `Info.plist` before the first request. Missing one crashes the app.
+
+## Privacy grants and signing
+
+macOS stores Accessibility and Screen Recording grants against the code signature, the bundle ID, and the install path. All three have to stay stable or the grant is gone on the next launch.
+
+- Sign with one stable "Apple Development" certificate. An ad-hoc signed dev build gets a new signature every build, so the grant does not survive a rebuild.
+- Install to the same path every time (`/Applications/<App>.app` or `~/Applications/<App>.app`).
+- The App Sandbox blocks Accessibility, event taps, and control of other apps' windows. Apps that need those ship unsandboxed.
+
+If a grant looks on but the API fails, the signature changed. Remove the app from the list in System Settings, add it again, and restart the app.
+
+## One action, three entry points
+
+Each feature gets a menu item with a shortcut, a URL (`myapp://action/<name>`, see [URL schemes](app-lifecycle.md#url-schemes)), and an App Intent. One action enum backs all three, so a new action shows up everywhere at once. App Intent enum titles must be string literals, so they can drift from the menu titles: add a self-test that checks they match. The URL is also how a script drives the feature. See `references/agent-cli.md` for driving the running app directly.
+
 ## App Intents
 
 `AppIntents` (macOS 14+) is how your app exposes actions to **Shortcuts**, **Spotlight**, and **Siri**. It replaces the older SiriKit and Intents framework for almost all new apps. An intent is a struct conforming to `AppIntent` with parameters and a `perform()` method.
@@ -173,24 +223,11 @@ struct CreateNoteIntent: AppIntent {
 
 Intents compiled into the app target appear automatically in Shortcuts under your app's name — no manual registration. Parameter types must be `Codable` or one of the intent-aware types (`String`, `Int`, `Date`, `URL`, `IntentFile`, `AppEntity` subclasses, etc.). Mark `perform()` `@MainActor` when it touches app state on the main actor; if the work is genuinely background, leave it `nonisolated` and dispatch explicitly.
 
-## AppShortcut
+## App Shortcuts
 
-An `AppShortcut` is a hardcoded phrase the user can speak to Siri or tap in Shortcuts without building a custom shortcut first. Declare them in an `AppShortcutsProvider`:
+`AppShortcutsProvider` compiles for macOS 13 and later, but the phrases, Siri tips, and App Shortcut surfaces are not the Mac experience. Apple's [Human Interface Guidelines for App Shortcuts](https://developer.apple.com/design/human-interface-guidelines/app-shortcuts) say it outright: "App Shortcuts aren't supported in macOS." People build their own shortcuts on the Mac from the App Intents your app exposes, in the Shortcuts app.
 
-```swift
-struct MyAppShortcuts: AppShortcutsProvider {
-    static var appShortcuts: [AppShortcut] {
-        AppShortcut(
-            intent: CreateNoteIntent(),
-            phrases: ["Create a note with \(.applicationName)"],
-            shortTitle: "Create Note",
-            systemImageName: "note.text.badge.plus"
-        )
-    }
-}
-```
-
-`\(.applicationName)` interpolates the localized app name — required in at least one phrase per shortcut.
+So on macOS, skip `AppShortcutsProvider`. Expose discoverable `AppIntent`s with complete parameter summaries, so Shortcuts and Spotlight can present them without extra explanation. On macOS 26, Spotlight runs App Intents actions directly ([WWDC25 session 260, "Get to know App Intents"](https://developer.apple.com/videos/play/wwdc2025/260/)). Gate any macOS 26-only API with `if #available(macOS 26, *)`; the deployment floor for this skill stays macOS 14.
 
 ## NSUserActivity and Handoff
 
