@@ -1,46 +1,62 @@
 ---
+import Icon from '@cloudflare/nimbus-docs/components/Icon.astro';
 import svg from '../generated/factory.svg?raw';
 import { hits } from '../generated/factory-live.mjs';
-import { globalGroups, projectGroups } from '../site.js';
+import { START, stations } from '../../figures/factory/model.mjs';
+import { globalGroups, projectGroups, steps } from '../site.js';
+import '../styles/factory.css';
 
 interface Props {
   counts: Record<string, number>;
 }
 const { counts } = Astro.props;
-const countsBy = new Map<string, number>([
-  ...globalGroups.map((name: string) => [`global:${name}`, counts[`global:${name}`] ?? 0] as [string, number]),
-  ...projectGroups.map((name: string) => [`project:${name}`, counts[`project:${name}`] ?? 0] as [string, number]),
-]);
+const pad = (value: number) => String(value).padStart(2, '0');
 ---
 
-<div class="factory" data-factory>
-  <Fragment set:html={svg} />
-  <p class="factory-read" data-readout>raw idea</p>
-  <div class="factory-hits">
-    {
-      hits.map((hit) => {
-        const count = countsBy.get(`${hit.scope}:${hit.name}`) ?? 0;
-        const label = `${hit.scope} ${hit.name}, ${count} skill${count === 1 ? '' : 's'}`;
-        return (
-          <button
-            type="button"
-            class="factory-hit"
-            style={`--x:${hit.x};--y:${hit.y};--w:${hit.w};--h:${hit.h}`}
-            data-group={hit.name}
-            data-part={hit.part}
-            tabindex="0"
-            aria-label={label}
-            data-read={`${hit.scope} · ${hit.name} · ${count} skill${count === 1 ? '' : 's'}`}
-          >
-            <span class="sr">{label}</span>
-          </button>
-        );
-      })
-    }
+<figure id="assembly-line" class="factory" data-factory aria-label="The skill assembly line">
+  <div class="factory-art">
+    <Fragment set:html={svg} />
+    <div class="factory-hits">
+      {
+        hits.map(({ scope, index, part, x, y, w, h }) => {
+          const name = (scope === 'global' ? globalGroups : projectGroups)[index];
+          const count = counts[`${scope}:${name}`];
+          const label = `${scope} · ${name} · ${count} skill${count === 1 ? '' : 's'}`;
+          return (
+            <button
+              type="button"
+              class="factory-hit"
+              style={`left:${x}%;top:${y}%;width:${w}%;height:${h}%`}
+              data-part={part}
+              aria-label={label}
+            />
+          );
+        })
+      }
+    </div>
   </div>
-</div>
+  <figcaption class="factory-caption">
+    <div data-steps aria-live="off">
+      {steps.map(({ name }, i) => (
+        <div data-step hidden={i !== START}>
+          <span class="factory-index">{pad(i + 1)} / {pad(steps.length)}</span>
+          <span class="factory-action">{stations[i].action}</span>
+          <code>/{name}</code>
+        </div>
+      ))}
+    </div>
+    <div data-readout hidden></div>
+    <div class="factory-controls" data-controls hidden>
+      <button type="button" data-by="-1" aria-label="Previous station"><Icon name="ph:caret-left" /></button>
+      <button type="button" data-toggle aria-label="Pause assembly line">
+        <Icon name="ph:pause-fill" /><Icon name="ph:play-fill" />
+      </button>
+      <button type="button" data-by="1" aria-label="Next station"><Icon name="ph:caret-right" /></button>
+    </div>
+  </figcaption>
+</figure>
 
 <script>
-  import { mountFactory } from '../generated/factory-live.mjs';
+  import { mountFactory } from '../../figures/factory/live.mjs';
   mountFactory();
-  </script>
+</script>

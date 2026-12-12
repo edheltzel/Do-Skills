@@ -16,6 +16,8 @@ Use `do-pr-description` to write PR bodies. Verify screenshots on the posted PR 
 
 Canonical public pages live in docs/. When a skill is renamed or retired, update all public cross-links and preserve its old website URL with a redirect. The site reads committed HEAD, so commit docs before building. Preserve Markdown/MDX download URLs as well as HTML URLs, then run `npm run check:links` and `npm run check:platform-migration` after the build.
 
+The homepage assembly line lives in `site/figures/factory/`. Run `node site/figures/factory/build.mjs --audit` from the root to regenerate `factory.svg` and `factory-live.mjs`. Check `/#assembly-line` at 390px and desktop widths, including manual steps with reduced motion.
+
 ## Browser Support
 
 For this repository’s documentation website, target Baseline Widely available features. Use newer features only as progressive enhancements with a usable fallback across Chrome, Edge, Firefox and Safari, including mobile Safari. Verify compatibility against current official browser documentation; a pinned guide is a snapshot, not live support data.

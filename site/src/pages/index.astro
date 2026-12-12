@@ -63,9 +63,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <a class="skip" href="#content">Skip to content</a>
     <main id="content">
       <div class="stage" id="stage">
-        <FactoryHero counts={counts.byGroup} />
-        <div class="shade"></div>
-        <p class="sr">Illustration: a small factory. Ideas drop into a hopper and ride a conveyor through six stations, leaving as crates through a gate that opens only when you say go.</p>
         <header class="top">
           <a class="word" href="/"><i></i>{siteName}</a>
           <nav class="mono" aria-label="Primary">
@@ -85,7 +82,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           </div>
           <div class="cta"><a class="btn" href={installHref}>Read the install guide</a><a class="ghost" href={repo}>GitHub</a></div>
         </div>
-        <i class="spark" id="sp1" aria-hidden="true"></i><i class="spark v" id="sp2" aria-hidden="true"></i>
+        <FactoryHero counts={counts.byGroup} />
         <div class="foot ledger">
           <dl>
             <div><dt>Skills</dt><dd>{counts.skills}</dd></div>
