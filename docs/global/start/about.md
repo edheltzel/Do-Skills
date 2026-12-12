@@ -32,7 +32,7 @@ These are copied from an upstream project, sometimes renamed with the `do-` pref
 | Skill | Upstream | License |
 | --- | --- | --- |
 | `modern-web-guidance` | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) at `9eb7c28`. Local changes are listed in its [SOURCE.md](https://github.com/edheltzel/Do-Skills/blob/master/skills/project/frontend/modern-web-guidance/SOURCE.md). | Apache-2.0 |
-| `anatomy` | Keeps its upstream name so its documented command still works. Copyright Ryan, per its [LICENSE](https://github.com/edheltzel/Do-Skills/blob/master/skills/global/personal/anatomy/LICENSE). | MIT |
+| `anatomy` | Keeps its upstream name so its documented command still works. Copyright Ryan, per its [LICENSE](https://github.com/edheltzel/Do-Skills/blob/master/skills/global/content/anatomy/LICENSE). | MIT |
 | `uber-ai-visibility`, `uber-competitor-analysis`, `uber-content-brief`, `uber-content-demand-finder`, `uber-keyword-research`, `uber-project-setup`, `uber-seo-action-plan`, `uber-seo-foundations`, `uber-site-audit` | [ubersuggest/seo-skills](https://github.com/ubersuggest/seo-skills), NP Digital | Apache-2.0 |
 | `do-build-design-system`, `do-component-docs`, `do-design-system-boss`, `do-migrate-design-system`, `do-token-mapping`, `do-ui-review`, `do-make-font`, `do-make-logo`, `do-make-motion` | [arla6ka/design.how](https://github.com/arla6ka/design.how) at `1ce5304`, Arlan Marat | MIT |
 | `do-diagram-design` | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) at `795eec4`, Cathryn Lavery | MIT |

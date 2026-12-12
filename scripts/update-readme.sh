@@ -15,10 +15,10 @@ REPO_URL="https://github.com/edheltzel/Do-Skills/tree/master"
 # Render order. Group blurbs come from skills.sh.json ("<Scope>: <Group>"),
 # their authoritative owner. Unlisted groups on disk are appended.
 SCOPE_ORDER="global project"
-GROUP_ORDER_global="core loop workflow operations content personal"
-GROUP_ORDER_project="typescript frontend design backend tooling swift marketing personal"
+GROUP_ORDER_global="core loop workflow operations content"
+GROUP_ORDER_project="typescript frontend design backend tooling swift marketing"
 # Groups without docs pages.
-UNPROMOTED="global/operations global/personal project/personal"
+UNPROMOTED="global/operations"
 
 scope_title() {
     case "$1" in
@@ -42,7 +42,6 @@ group_title() {
         workflow)   echo "Workflow" ;;
         operations) echo "Operations" ;;
         content)    echo "Content" ;;
-        personal)   echo "Personal" ;;
         typescript) echo "TypeScript" ;;
         frontend)   echo "Frontend" ;;
         design)     echo "Design" ;;

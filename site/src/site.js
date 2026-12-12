@@ -48,8 +48,8 @@ export const steps = [
   { phase: 'Build', name: 'do-adversarial-review', text: 'Hunt the diff for bugs. Reports, never edits.' },
   { phase: 'Ship', name: 'do-commit', text: 'Commit your changes, and add <code>cpp</code> to push and open a pull request.' },
 ];
-export const globalGroups = ['core', 'loop', 'workflow', 'operations', 'content', 'personal'];
-export const projectGroups = ['typescript', 'frontend', 'design', 'backend', 'tooling', 'swift', 'marketing', 'personal'];
+export const globalGroups = ['core', 'loop', 'workflow', 'operations', 'content'];
+export const projectGroups = ['typescript', 'frontend', 'design', 'backend', 'tooling', 'swift', 'marketing'];
 export const starts = [
   { title: 'Install', text: 'Prerequisites, global vs project, and checking it worked.', href: installHref },
   { title: 'Start small with /do-it', text: 'Install one skill and run it on a change.', href: '/global/loop/it/' },

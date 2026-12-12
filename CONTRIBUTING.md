@@ -20,10 +20,10 @@ The skills CLI only finds skills up to three folders below `skills/`, so do not 
 
 Pick the scope first:
 
-- `global/` - useful in any repo, or none: methodology, writing, git and GitHub, agent operations, setup you run before a project has skills, personal tools
+- `global/` - useful in any repo, or none: methodology, writing, git and GitHub, agent operations, setup you run before a project has skills
 - `project/` - assumes a specific language, framework, platform, or product the project must use
 
-Then choose the group from the [catalog in the README](./README.md#available-skills). `personal` exists in both scopes: personal tools you want everywhere go in `global/personal`, ones you only use in certain projects go in `project/personal`. Group descriptions live in [`skills.sh.json`](./skills.sh.json).
+Then choose the group from the [catalog in the README](./README.md#available-skills). Every group is named for what its skills do, not who uses them: there is no `personal` group. Group descriptions live in [`skills.sh.json`](./skills.sh.json).
 
 The `SKILL.md` file contains YAML frontmatter and markdown instructions:
 

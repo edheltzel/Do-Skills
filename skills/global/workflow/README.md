@@ -1,6 +1,6 @@
 # Workflow
 
-Shipping and collaboration - commits, PR babysitting, review and triage, GitHub projects and stacks, safe PR workflow, worktrees, docs, and technical writing.
+Shipping and collaboration - commits, PR babysitting, review and triage, GitHub projects and stacks, safe PR workflow, worktrees, todo.txt tasks, docs, and technical writing.
 
 ## Installation
 
@@ -35,6 +35,7 @@ npx skills add edheltzel/Do-Skills --skill=<skill-name>
 | [`do-pr-description`](./do-pr-description/) | Write every pull or merge request body in one fixed shape: a two-sentence TL;DR, before/after screenshots when the UI changed, and a one-row-per-file table. |
 | [`do-readme-update`](./do-readme-update/) | Bring a repository's README back in line with the code. |
 | [`do-tech-writing`](./do-tech-writing/) | Write clean, terse technical docs — commits, issues, PRDs, specs, and technical communication |
+| [`do-todo`](./do-todo/) | Manage tasks through the tuxedo CLI - a todo.txt per project repo, plus a global ~/todo.txt of personal tasks and routes to each project's list - add, list, complete, prioritize, archive, dependencies, ready tasks, and end-of-turn upkeep so do-regroup can reach every project. |
 
 ## See Also
 

@@ -21,7 +21,6 @@ npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project
 | [Tooling](./tooling/) | 3 | CLIs and lightweight tools - TypeScript CLI scaffolding, zero-dependency patterns, and performance profiling. | `do-create-cli`, `do-lean-ts-patterns`, `do-perf` |
 | [Swift](./swift/) | 3 | Swift and Apple platforms - macOS desktop apps, iOS review, and cleanup. | `do-cleanup-swift`, `do-macos-swift-desktop`, `do-review-ios` |
 | [Marketing](./marketing/) | 10 | Marketing - do-gtm for go-to-market strategy (positioning, launches, conversion, retention), plus uber- SEO skills on the Ubersuggest MCP: keyword research, site audits, competitors, content briefs, AI visibility, and action plans. | `do-gtm`, `uber-ai-visibility`, `uber-competitor-analysis`, `uber-content-brief`, `uber-content-demand-finder`, `uber-keyword-research`, `uber-project-setup`, `uber-seo-action-plan`, `uber-seo-foundations`, `uber-site-audit` |
-| [Personal](./personal/) | 1 | Personal extras for specific projects - recipe diagrams. | `do-recipe-diagrams` |
 
 ## See Also
 

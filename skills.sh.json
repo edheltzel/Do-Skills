@@ -4,7 +4,7 @@
   "groupings": [
     {
       "title": "Global: Core",
-      "description": "Stack-agnostic foundations - review lenses, reasoning, testing, simplification, agent-legible repos, comments, design patterns, skill authoring, and AI-writing cleanup.",
+      "description": "Stack-agnostic foundations - review lenses, reasoning, rubber-duck thinking, teaching, testing, simplification, agent-legible repos, comments, design patterns, skill authoring, and AI-writing cleanup.",
       "skills": [
         "do-adversarial-review",
         "do-agent-docs",
@@ -13,12 +13,14 @@
         "do-code-comments",
         "do-council",
         "do-design-patterns-gof",
+        "do-ducky",
         "do-first-principles",
         "do-humanize",
         "do-no-comments",
         "do-redteam",
         "do-simplify",
-        "do-skill-craft"
+        "do-skill-craft",
+        "do-teach-me"
       ]
     },
     {
@@ -35,7 +37,7 @@
     },
     {
       "title": "Global: Workflow",
-      "description": "Shipping and collaboration - commits, PR babysitting, review and triage, GitHub projects and stacks, safe PR workflow, worktrees, docs, and technical writing.",
+      "description": "Shipping and collaboration - commits, PR babysitting, review and triage, GitHub projects and stacks, safe PR workflow, worktrees, todo.txt tasks, docs, and technical writing.",
       "skills": [
         "do-commit",
         "do-docs",
@@ -50,7 +52,8 @@
         "do-git-safe-pr-workflow",
         "do-git-worktree",
         "do-readme-update",
-        "do-tech-writing"
+        "do-tech-writing",
+        "do-todo"
       ]
     },
     {
@@ -68,21 +71,13 @@
     },
     {
       "title": "Global: Content",
-      "description": "Audience-facing media - illustrations, diagrams, images, and visual explanations.",
-      "skills": [
-        "do-art",
-        "do-illo",
-        "do-show-me"
-      ]
-    },
-    {
-      "title": "Global: Personal",
-      "description": "Personal extras you want everywhere - teaching, todo.txt, isometric explainer figures.",
+      "description": "Audience-facing media - illustrations, diagrams, isometric explainer figures, recipe diagrams, images, and visual explanations.",
       "skills": [
         "anatomy",
-        "do-ducky",
-        "do-teach-me",
-        "do-todo"
+        "do-art",
+        "do-illo",
+        "do-recipe-diagrams",
+        "do-show-me"
       ]
     },
     {
@@ -165,13 +160,6 @@
         "uber-seo-action-plan",
         "uber-seo-foundations",
         "uber-site-audit"
-      ]
-    },
-    {
-      "title": "Project: Personal",
-      "description": "Personal extras for specific projects - recipe diagrams.",
-      "skills": [
-        "do-recipe-diagrams"
       ]
     }
   ]

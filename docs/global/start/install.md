@@ -43,7 +43,7 @@ Skills come in two scopes.
 - **Global** skills help in any repo. Install them once per machine with `-g`.
 - **Project** skills fit one stack, such as frontend or TypeScript. Install them from inside the project that needs them.
 
-Each scope is split into groups, which are folders of related skills. The global groups are core, loop, workflow, operations, content, and personal. The project groups are typescript, frontend, design, backend, tooling, swift, marketing, and personal.
+Each scope is split into groups, which are folders of related skills. The global groups are core, loop, workflow, operations, and content. The project groups are typescript, frontend, design, backend, tooling, swift, and marketing.
 
 Every global skill, once per machine:
 

@@ -76,12 +76,11 @@ Useful in any repo, or none. Install once per machine with `-g`.
 
 | Group | Skills | Coverage | Skill names |
 |-------|--------|----------|-------------|
-| [Core](./skills/global/core/) | 13 | Stack-agnostic foundations - review lenses, reasoning, testing, simplification, agent-legible repos, comments, design patterns, skill authoring, and AI-writing cleanup. | `do-adversarial-review`, `do-agent-docs`, `do-architecture-md`, `do-behavioral-testing`, `do-code-comments`, `do-council`, `do-design-patterns-gof`, `do-first-principles`, `do-humanize`, `do-no-comments`, `do-redteam`, `do-simplify`, `do-skill-craft` |
+| [Core](./skills/global/core/) | 15 | Stack-agnostic foundations - review lenses, reasoning, rubber-duck thinking, teaching, testing, simplification, agent-legible repos, comments, design patterns, skill authoring, and AI-writing cleanup. | `do-adversarial-review`, `do-agent-docs`, `do-architecture-md`, `do-behavioral-testing`, `do-code-comments`, `do-council`, `do-design-patterns-gof`, `do-ducky`, `do-first-principles`, `do-humanize`, `do-no-comments`, `do-redteam`, `do-simplify`, `do-skill-craft`, `do-teach-me` |
 | [Loop](./skills/global/loop/) | 6 | The idea-to-PR loop - brainstorm, plan, plan review, work, debug, and the do-it (LFG) runner. Ships through do-commit in Workflow. | `do-brainstorm`, `do-debug`, `do-doc-review`, `do-it`, `do-plan`, `do-work` |
-| [Workflow](./skills/global/workflow/) | 15 | Shipping and collaboration - commits, PR babysitting, review and triage, GitHub projects and stacks, safe PR workflow, worktrees, docs, and technical writing. | `do-commit`, `do-docs`, `do-gh-pm`, `do-gh-stack`, `do-git-pr-babysit`, `do-git-pr-comment`, `do-git-pr-modernize`, `do-git-pr-review`, `do-git-pr-review-triage`, `do-git-pr-takeover`, `do-git-safe-pr-workflow`, `do-git-worktree`, `do-pr-description`, `do-readme-update`, `do-tech-writing` |
+| [Workflow](./skills/global/workflow/) | 16 | Shipping and collaboration - commits, PR babysitting, review and triage, GitHub projects and stacks, safe PR workflow, worktrees, todo.txt tasks, docs, and technical writing. | `do-commit`, `do-docs`, `do-gh-pm`, `do-gh-stack`, `do-git-pr-babysit`, `do-git-pr-comment`, `do-git-pr-modernize`, `do-git-pr-review`, `do-git-pr-review-triage`, `do-git-pr-takeover`, `do-git-safe-pr-workflow`, `do-git-worktree`, `do-pr-description`, `do-readme-update`, `do-tech-writing`, `do-todo` |
 | [Operations](./skills/global/operations/) | 7 | Operating AI agents - delegation, handoffs, result reports, prompt audits, project status check-ins, and skill drift repair. | `do-bitter-pill`, `do-cleanup`, `do-delegation`, `do-handoff`, `do-regroup`, `do-skill-drift`, `do-tldr` |
-| [Content](./skills/global/content/) | 3 | Audience-facing media - illustrations, diagrams, images, and visual explanations. | `do-art`, `do-illo`, `do-show-me` |
-| [Personal](./skills/global/personal/) | 4 | Personal extras you want everywhere - teaching, todo.txt, isometric explainer figures. | `anatomy`, `do-ducky`, `do-teach-me`, `do-todo` |
+| [Content](./skills/global/content/) | 5 | Audience-facing media - illustrations, diagrams, isometric explainer figures, recipe diagrams, images, and visual explanations. | `anatomy`, `do-art`, `do-illo`, `do-recipe-diagrams`, `do-show-me` |
 
 ### [Project](./skills/project/)
 
@@ -96,7 +95,6 @@ Pay off only when a project uses that stack or product. Install into the project
 | [Tooling](./skills/project/tooling/) | 3 | CLIs and lightweight tools - TypeScript CLI scaffolding, zero-dependency patterns, and performance profiling. | `do-create-cli`, `do-lean-ts-patterns`, `do-perf` |
 | [Swift](./skills/project/swift/) | 3 | Swift and Apple platforms - macOS desktop apps, iOS review, and cleanup. | `do-cleanup-swift`, `do-macos-swift-desktop`, `do-review-ios` |
 | [Marketing](./skills/project/marketing/) | 10 | Marketing - do-gtm for go-to-market strategy (positioning, launches, conversion, retention), plus uber- SEO skills on the Ubersuggest MCP: keyword research, site audits, competitors, content briefs, AI visibility, and action plans. | `do-gtm`, `uber-ai-visibility`, `uber-competitor-analysis`, `uber-content-brief`, `uber-content-demand-finder`, `uber-keyword-research`, `uber-project-setup`, `uber-seo-action-plan`, `uber-seo-foundations`, `uber-site-audit` |
-| [Personal](./skills/project/personal/) | 1 | Personal extras for specific projects - recipe diagrams. | `do-recipe-diagrams` |
 
 <!-- skills-end -->
 
