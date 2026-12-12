@@ -29,6 +29,8 @@ const pad = (value: number) => String(value).padStart(2, '0');
               style={`left:${x}%;top:${y}%;width:${w}%;height:${h}%`}
               data-part={part}
               aria-label={label}
+              aria-expanded="false"
+              aria-controls="factory-group"
             />
           );
         })
@@ -45,7 +47,7 @@ const pad = (value: number) => String(value).padStart(2, '0');
         </div>
       ))}
     </div>
-    <div data-readout hidden></div>
+    <div id="factory-group" data-readout hidden></div>
     <div class="factory-controls" data-controls hidden>
       <button type="button" data-by="-1" aria-label="Previous station"><Icon name="ph:caret-left" /></button>
       <button type="button" data-toggle aria-label="Pause assembly line">

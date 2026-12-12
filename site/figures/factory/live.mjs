@@ -74,9 +74,6 @@ export function mountFactory() {
     const hit = hover || focus;
     svg.querySelector(".is-hot")?.classList.remove("is-hot");
     if (hit) svg.querySelector(`[data-part="${hit.dataset.part}"]`).classList.add("is-hot");
-    readout.hidden = !hit;
-    readout.textContent = hit?.getAttribute("aria-label") || "";
-    captions.hidden = !!hit;
     captions.setAttribute("aria-live", playing && !reduced.matches ? "off" : "polite");
     toggle.hidden = reduced.matches;
     toggle.setAttribute("aria-label", playing ? "Pause assembly line" : "Play assembly line");
@@ -103,12 +100,20 @@ export function mountFactory() {
     }
   });
   for (const hit of stage.querySelectorAll(".factory-hit")) {
+    function showDetails(open) {
+      hit.setAttribute("aria-expanded", String(open));
+      readout.hidden = !open;
+      readout.textContent = open ? hit.getAttribute("aria-label") : "";
+    }
     hit.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") { hover = hit; sync(); } });
     hit.addEventListener("pointerleave", () => { hover = null; sync(); });
     hit.addEventListener("focus", () => { focus = hit; sync(); });
-    hit.addEventListener("blur", () => { focus = null; sync(); });
-    hit.addEventListener("click", () => hit.focus({ preventScroll: true }));
-    hit.addEventListener("keydown", e => { if (e.key === "Escape") hit.blur(); });
+    hit.addEventListener("blur", () => { focus = null; showDetails(false); sync(); });
+    hit.addEventListener("click", () => {
+      hit.focus({ preventScroll: true });
+      showDetails(readout.hidden);
+    });
+    hit.addEventListener("keydown", e => { if (e.key === "Escape") showDetails(false); });
   }
   controls.hidden = false;
   reduced.addEventListener("change", sync);
