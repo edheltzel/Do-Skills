@@ -1,19 +1,31 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { pageHtml } from "../../../skills/global/content/anatomy/kit/iso-kit.mjs";
+import { stations } from "./model.mjs";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const svg = readFileSync(join(here, "../../src/generated/factory.svg"), "utf8");
-const source = readFileSync(join(here, "../../src/generated/factory-live.mjs"), "utf8");
-const live = source.replace("export function mountFactory() {", "").replace(/\n}\nexport const partCount[\s\S]*$/, "");
+const read = file => readFileSync(join(import.meta.dirname, file), "utf8");
 const theme = process.argv.includes("--light") ? "light" : "dark";
+const out = process.argv.indexOf("--out");
+const path = out < 0 ? join(import.meta.dirname, `preview-${theme}.html`) : process.argv[out + 1];
+const script = [
+  read("model.mjs"), read("../../src/generated/factory-live.mjs"),
+  read("live.mjs").replace(/^import .*;$/gm, ""), "mountFactory();",
+].join("\n");
 const html = pageHtml({
-  title: "factory",
-  theme,
-  width: 820,
-  body: `<div data-factory data-theme="${theme}"><div class="iso-plate">${svg}<span data-readout></span></div></div>`,
-  script: live,
+  title: "Robot assembly line", theme, width: 820, script,
+  body: `<style>${read("../../src/styles/tokens.css")}${read("../../src/styles/factory.css")}</style>
+    <div class="factory iso-plate" data-factory>
+      ${read("../../src/generated/factory.svg")}
+      <div class="factory-caption">
+        <div data-steps>${stations.map(s => `<span data-step>${s.action}</span>`).join("")}</div>
+        <div data-readout hidden></div>
+        <div class="factory-controls" data-controls hidden>
+          <button data-by="-1" aria-label="Previous station">◀</button>
+          <button data-toggle>▶Ⅱ</button>
+          <button data-by="1" aria-label="Next station">▶</button>
+        </div>
+      </div>
+    </div>`,
 });
-writeFileSync(join(here, `preview-${theme}.html`), html);
-console.log(theme);
+writeFileSync(path, html.replace('<html lang="en">', `<html lang="en" data-pref="${theme}" data-theme="${theme}">`));
+console.log(path);

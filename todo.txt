@@ -35,3 +35,4 @@ x 2026-12-11 2026-12-11 BAMA pull 10: [snap]/[unit]/[self]/[manual] acceptance t
 x 2026-12-11 2026-12-11 Verify mac-design.md toolbar table: .primaryAction placement per column on macOS (BAMA claims trailing; reviewer says leading) +doskills note:skills/project/swift/do-macos-swift-desktop/references/mac-design.md report:skills/project/swift/do-macos-swift-desktop/references/mac-design.md status:done
 x 2026-12-12 2026-12-12 Commit and ship the BAMA Mac skills work, the LFG anatomy figure and the it.md embed; site goes live on push to master +doskills pr:https://github.com/edheltzel/Do-Skills/commit/8c2ad2b status:done
 x 2026-12-12 2026-12-11 Replace the LFG roller coaster with a closed belt loop in the factory style +doskills pr:https://github.com/edheltzel/Do-Skills/commits/master status:done
+x 2026-12-12 2026-12-12 Rebuild the homepage assembly line with Anatomy for mobile and desktop +doskills report:site/figures/factory/build.mjs status:done

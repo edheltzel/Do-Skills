@@ -1,303 +1,299 @@
-/**
- * The Do Skills factory floor. Run `node site/figures/factory/build.mjs` from
- * the repo root; it writes site/src/generated/factory.svg and factory-live.mjs.
- * Geometry is built once. The page moves one pebble group and swaps the theme.
- */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import * as k from "../../../skills/global/content/anatomy/kit/iso-kit.mjs";
-import { LOOP, GLOBAL_GROUPS, PROJECT_GROUPS, BELT_Y, BELT_Z, HOPPER_X, STATION_X, DOCK_X, GATE_X, TRIP } from "./model.mjs";
+import * as G from "../../../skills/global/content/anatomy/kit/lathe.mjs";
+import * as A from "../../../skills/global/content/anatomy/kit/audit.mjs";
+import { BELT, PITCH, START, stations, cycleAt } from "./model.mjs";
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-const OUT = join(HERE, "../../src/generated");
-
-const W = 760;
-const H = 520;
-
-const FLOOR = { x: -118, y: -62, w: 262, d: 124, r: 6 };
-const P = k.fitProjection([...k.boxCorners(FLOOR, -8, 92)], W, H, { pad: 8, azimuth: 48, elevation: 32 });
-
-const at = (p) => k.iso(p, P);
-const S = (paths, style) => k.solidSvg(paths, style);
-const L = (d, style) => k.lineSvg(d, style);
-const D = (points, style) => k.dotsSvg(points, style);
-const depth = (p) => k.depthOf(p, P);
-const byDepth = (items) => [...items].sort((a, b) => a.z - b.z);
-
-const parts = [];
-const put = (name, centre, svg, extra = {}) => parts.push({ name, centre, z: depth(centre), svg, ...extra });
-
-function slab(name, plan, z, h, tone, centre, lit = false) {
-  put(name, centre ?? [plan.x + plan.w / 2, plan.y + plan.d / 2, z + h / 2], S(k.slabOf(plan, z, h, P, 6, h > 2 ? 0.6 : 0), { tone, lit }));
-}
-function cyl(name, x, y, r, z, h, tone, steps = 18) {
-  put(name, [x, y, z + h / 2], S(k.cylinder(x, y, r, z, h, P, steps), { tone }));
-}
-function box(name, x, y, z, w, d, h, tone, lit = false) {
-  slab(name, { x, y, w, d, r: Math.min(1.2, w / 5, d / 5) }, z, h, tone, [x + w / 2, y + d / 2, z + h / 2], lit);
-}
-
-/**
- * Screen box of a world slab's top face, in viewBox pixels. The top face is the
- * diamond you see; a box around the whole solid hangs far below it and would
- * cover the heading column.
- */
-function screenBox(plan, z) {
-  const flat = k.roundedPlan(plan, 1).map(([x, y]) => k.iso([x, y, z], P));
-  const xs = flat.map(([x]) => x);
-  const ys = flat.map(([, y]) => y);
-  const x = Math.min(...xs);
-  const y = Math.min(...ys);
-  const n = (value) => Math.round(value * 10) / 10;
-  return { x: n(x), y: n(y), w: n(Math.max(...xs) - x), h: n(Math.max(...ys) - y) };
-}
-
+const OUT = join(import.meta.dirname, "../../src/generated");
+const width = 760, height = 520;
+const plinth = { x: -134, y: -43, w: 298, d: 68, r: 7 };
+const P = k.fitProjection([
+  ...k.boxCorners(plinth, -13, 0), ...k.boxCorners({ x: -113, y: -37, w: 226, d: 48 }, 0, 128),
+], width, height, { pad: 18, azimuth: 61, elevation: 26 });
+const at = p => k.iso(p, P);
+const path = points => k.pathOf(points.map(at), true);
+const line = (d, tone = "lo") => k.lineSvg(d, { tone });
+const dots = (points, size = 0.65) => k.dotsSvg(points.map(at), { size });
+const range = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
+const front = (x, y, z, w, h, r = 0) => path(k.roundedPlan({ x, y: z, w, d: h, r }, 4).map(([a, b]) => [a, y, b]));
+const inlay = (d, material) => `<path class="${material}" d="${d}"/>`;
+const R = A.recorder(P);
 const hits = [];
 
-/* floor */
-put("halo", [0, 0, -6], `<path class="iso-halo" d="${k.haloOf(FLOOR, -7, 4, P)}"/>`);
-for (const [x, y] of k.corners(FLOOR, 16)) {
-  cyl(`foot.${x}.${y}`, x, y, 4.2, -7, 1.2, "lo", 16);
-  cyl(`pad.${x}.${y}`, x, y, 2.8, -5.8, 2.4, "mid", 16);
+function put(name, parts, options = {}) {
+  const shapes = parts.map(({ shape }, i) => R.solid({ ...shape, name: i ? `${name}.${i}` : name }));
+  R.put({ name, shapes, ...options, svg: parts.map(p => p.svg).join("") });
 }
-slab("floor", FLOOR, -3.4, 3.4, "lo");
-put("groove", [0, 0, 0], L(k.planOutline(k.insetPlan(FLOOR, 7), 0.1, P), { tone: "faint" }));
-const screws = k.corners(FLOOR, 9);
-put("screws", [0, 0, 0.2], L(screws.map(([x, y]) => k.ring(x, y, 1.6, 0.2, P, 12)).join(""), { tone: "lo" }) + D(screws.map(([x, y]) => at([x, y, 0.3])), { size: 0.4 }));
-const ruler = { x: -108, y: 50, w: 120, d: 4, r: 0.4 };
-box("ruler", ruler.x, ruler.y, 0, ruler.w, ruler.d, 0.8, "mid");
-put("ticks", [0, 62, 1], L(k.topTicks([ruler.x + 4, ruler.y + 0.4], [ruler.x + ruler.w - 4, ruler.y + 0.4], 6, 5, ruler.y + ruler.d - 0.3, 0.9, [1.1, 2.2], P), { tone: "lo" }));
-const plate = { x: -108, y: -56, w: 34, d: 10, r: 1 };
-box("nameplate", plate.x, plate.y, 0, plate.w, plate.d, 0.7, "mid");
-put("nameplate.rules", [-120, -65, 0.8], L([22, 14].map((w, i) => k.lineOnTop([plate.x + 3, plate.y + 3 + i * 3], [plate.x + 3 + w, plate.y + 3 + i * 3], 0.8, P)).join(""), { tone: "lo", free: true }));
 
-/* belt: rollers under the band, legs under the bed, near rail last of all */
-const BELT = { x: -92, y: -11, w: 210, d: 22, r: 2 };
-for (const x of [-80, -10, 60, 108]) {
-  box(`leg.a.${x}`, x, -13, 0, 2.4, 2.4, 2.6, "lo");
-  box(`leg.b.${x}`, x, 11, 0, 2.4, 2.4, 2.6, "lo");
+function slab(plan, z, h, { tone = "mid", material, detail = "", seam, bevel = 0 } = {}) {
+  const steps = plan.r > 2 ? 5 : 3;
+  const inner = (seam ? line(k.sideSeam(plan, seam, P, steps)) : "") + detail;
+  const paths = k.slabOf(plan, z, h, P, steps, bevel);
+  return { shape: A.slab(plan, z, h, {}, steps), svg: k.solidSvg(paths, { tone, className: material, inner }) };
 }
-box("belt.bed", BELT.x, BELT.y, 2.4, BELT.w, BELT.d, 1.6, "mid");
-for (let i = 0; i < 16; i++) cyl(`roller.${i}`, BELT.x + 10 + i * 14.6, 0, 1.7, 4, 1.5, "lo", 14);
-box("belt.band", BELT.x + 2, -8.2, 5.6, BELT.w - 4, 16.4, 1.3, "hi");
-put("belt.seam", [0, 0, 7], L(k.planOutline({ x: BELT.x + 6, y: -7, w: BELT.w - 12, d: 14, r: 1 }, 7, P), { tone: "lit" }));
-box("rail.far", BELT.x, -12.4, 5.4, BELT.w, 1.8, 3.4, "lo");
 
-/* hopper */
-const HX = HOPPER_X;
-box("hopper.stand", HX - 14, -9, 0, 3, 3, 16, "mid");
-box("hopper.stand2", HX + 16, -9, 0, 3, 3, 16, "mid");
-box("hopper.stand3", HX - 14, 6, 0, 3, 3, 16, "mid");
-box("hopper.stand4", HX + 16, 6, 0, 3, 3, 16, "mid");
-box("hopper.ring", HX - 16, -12, 16, 36, 24, 2.4, "hi");
-box("hopper.wall.far", HX - 15, -12, 18.4, 34, 2, 16, "mid");
-box("hopper.wall.left", HX - 16, -10, 18.4, 2, 20, 16, "lo");
-box("hopper.wall.right", HX + 14, -10, 18.4, 2, 20, 16, "mid");
-box("hopper.lip", HX - 15, 8, 18.4, 34, 2, 6, "hi", true);
-box("hopper.chute", HX - 4, 4, 8, 10, 8, 10.6, "mid");
-put("hopper.bolts", [HX, 0, 17], D([[HX - 12, -9, 18.6], [HX + 12, -9, 18.6], [HX - 12, 6, 18.6], [HX + 12, 6, 18.6]].map((p) => at(p)), { size: 0.45 }));
-
-/* stations */
-const STATIONS = [
-  { id: "shape", title: "shape" },
-  { id: "plan", title: "plan" },
-  { id: "work", title: "work" },
-  { id: "polish", title: "simplify" },
-  { id: "gauge", title: "review" },
-  { id: "stamp", title: "commit" },
-];
-const BELT_TOP = 6.9;
-STATION_X.forEach((x, i) => {
-  const id = STATIONS[i].id;
-  box(`${id}.foot.a`, x - 9, -15, 0, 3, 3, BELT_TOP, "lo");
-  box(`${id}.foot.b`, x + 6, -15, 0, 3, 3, BELT_TOP, "lo");
-  box(`${id}.bridge`, x - 10, -16, 14, 20, 5, 3, "mid");
-  box(`${id}.post.a`, x - 9, -15.4, 17, 2.4, 3.6, 16, "mid");
-  box(`${id}.post.b`, x + 6.6, -15.4, 17, 2.4, 3.6, 16, "lo");
-  box(`${id}.beam`, x - 10, -16, 33, 20, 5, 3.2, "hi");
-  put(`${id}.bolts`, [x, -13, 36.4], D([[x - 7, -14.6, 36.3], [x + 7, -14.6, 36.3]].map((p) => at(p)), { size: 0.45 }));
-  if (id === "shape" || id === "plan") box(`${id}.die`, x - 4, -4, BELT_TOP, 8, 8, 7, "hi");
-  if (id === "work") box(`${id}.ram`, x - 3, -3.4, 16, 6, 6.4, 17, "hi");
-  if (id === "polish") {
-    cyl(`${id}.axle`, x, 0, 1.1, 12, 12, "mid", 12);
-    cyl(`${id}.wheel`, x, 0, 6, 20, 4.4, "hi", 24);
-  }
-  if (id === "gauge") {
-    box(`${id}.arm`, x - 1.1, -8, 17, 2.2, 2.4, 12, "mid");
-    cyl(`${id}.dial`, x, -2, 5.6, 27, 2.8, "hi", 22);
-    put(`${id}.bezel`, [x, -2, 29.9], L(k.ring(x, -2, 4.4, 29.9, P, 24), { tone: "lo" }));
-    put(`${id}.ticks`, [x, -2, 30], L(k.radialTicks(x, -2, 3.5, 16, 4, 30, [0.8, 1.5], P), { tone: "mid" }));
-    put(`${id}.needle`, [x, -2, 30.1], L(k.lineOnTop([x, -2], [x + 3, 0.4], 30.1, P), { tone: "lit", free: true }));
-  }
-  if (id === "stamp") {
-    cyl(`${id}.stamp`, x, 0, 2.8, 18, 15, "hi", 16);
-    put(`${id}.knurl`, [x, 0, 28], L(k.knurl(x, 0, 2.8, 18.4, 32.6, 16, P, 0), { tone: "mid" }));
-  }
-  cyl(`${id}.lamp`, x + 7, -13.4, 1.2, 36.2, 2.6, "mid", 12);
-});
-
-/* dock and gate */
-box("dock.deck", DOCK_X - 16, -14, 0, 46, 28, 5.2, "mid");
-box("dock.cleat1", DOCK_X - 12, -11, 5.2, 3, 3, 2, "lo");
-box("dock.cleat2", DOCK_X + 22, -11, 5.2, 3, 3, 2, "lo");
-box("crate.a", DOCK_X - 8, -6, 5.2, 9, 8, 7, "hi");
-box("crate.b", DOCK_X + 4, 2, 5.2, 9, 8, 7, "mid");
-put("crate.bands", [DOCK_X, 0, 9], L([k.lineOnTop([DOCK_X - 8, -2], [DOCK_X + 1, -2], 12.3, P), k.lineOnTop([DOCK_X + 4, 6], [DOCK_X + 13, 6], 12.3, P)].join(""), { tone: "lit" }));
-box("gate.post.a", GATE_X - 2, -16, 0, 3, 3, 26, "mid");
-box("gate.post.b", GATE_X - 2, 13, 0, 3, 3, 26, "mid");
-box("gate.lintel", GATE_X - 3, -16, 26, 5, 32, 2.4, "hi", true);
-box("gate.leaf", GATE_X - 1.2, -13, 4, 1.4, 26, 22, "lo");
-put("gate.lamp", [GATE_X, 0, 30], S(k.cylinder(GATE_X, 0, 1.3, 28.6, 2.6, P, 12), { tone: "mid", lit: true }));
-
-/* gantry: five global racks */
-box("gantry.rail", -100, -52, 46, 200, 4, 3, "mid");
-for (const x of [-96, -30, 36, 90]) box(`gantry.post.${x}`, x, -53, 0, 3.4, 4, 46, "lo");
-GLOBAL_GROUPS.forEach((name, i) => {
-  const x = -90 + i * 38;
-  box(`rack.${name}`, x, -62, 34, 30, 14, 12, "hi");
-  box(`rack.${name}.shelf`, x + 1, -61, 39, 28, 12, 1.2, "mid", true);
-  put(`rack.${name}.hook`, [x + 15, -55, 46.1], L(k.lineOnTop([x + 1, -55], [x + 29, -55], 46.1, P), { tone: "lo" }));
-  hits.push({ name, scope: "global", part: `rack.${name}`, ...screenBox({ x, y: -62, w: 30, d: 14, r: 1.2 }, 46) });
-});
-
-/* cartridges: seven project stacks */
-PROJECT_GROUPS.forEach((name, i) => {
-  const y = -62 + i * 16;
-  box(`cart.${name}`, -114, y, 0, 16, 12, 9, i % 2 ? "mid" : "hi");
-  box(`cart.${name}.handle`, -112, y + 4, 9, 12, 4, 2.2, "lo", true);
-  hits.push({ name, scope: "project", part: `cart.${name}`, ...screenBox({ x: -114, y, w: 16, d: 12, r: 1.2 }, 11.2) });
-});
-box("cart.rail", -116, -66, 0, 2, 122, 3, "lo");
-
-/* cable tray */
-box("tray", -92, 20, 7, 210, 5, 1.4, "lo");
-put("tray.lip", [0, 22, 8.5], L(k.lineOnTop([-92, 24.6], [118, 24.6], 8.5, P), { tone: "faint" }));
-
-/* pebble slot, drawn after the belt and before the near rail so it rides the belt */
-const REST = [HOPPER_X + 14, 0, BELT_Z + 2.2];
-const pebble = S(k.cylinder(REST[0], REST[1], 3.4, REST[2], 3.6, P, 16), { tone: "hi", lit: true });
-const crate = S(k.slabOf({ x: REST[0] - 4.4, y: -3.6, w: 8.8, d: 7.2, r: 0.8 }, REST[2], 6.4, P, 4, 0.5), { tone: "hi", lit: true });
-
-box("rail.near", BELT.x, 10.2, 5.4, BELT.w, 1.8, 3.4, "mid");
-const drawn = byDepth(parts.filter((p) => p.svg));
-const railAt = drawn.findIndex((p) => p.name === "rail.near");
-const slot = `<g data-slot="pebble"><g data-part="pebble">${pebble}</g><g data-part="crate" style="display:none">${crate}</g></g>`;
-const body = drawn.map((p, i) => `${i === railAt ? slot : ""}<g data-part="${p.name}">${p.svg}</g>`).join("");
-
-const svg = k.figureSvg({
-  width: W,
-  height: H,
-  label: "A small factory floor. Ideas drop into a hopper, ride a conveyor through six stations, and leave as crates through a gate that opens only when you say go. Five tool racks hang over the line and seven cartridges sit beside it.",
-  body,
-});
-
-const vx = k.axisVector(P, [1, 0, 0]);
-const vz = k.axisVector(P, [0, 0, 1]);
-const live = `const TRIP = ${TRIP};
-const SHIFT = { x: [${vx[0].toFixed(4)}, ${vx[1].toFixed(4)}], z: [${vz[0].toFixed(4)}, ${vz[1].toFixed(4)}] };
-const OX = ${REST[0]}, OZ = ${REST[2]};
-const LOOP = ${JSON.stringify(LOOP.map((s) => s.name))};
-const LAMPS = ${JSON.stringify(STATIONS.map((s) => s.id + ".lamp"))};
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const root = document.documentElement;
-const stage = document.querySelector("[data-factory]");
-const svg = stage?.querySelector("svg");
-const pebble = svg?.querySelector('[data-part="pebble"]');
-const crate = svg?.querySelector('[data-part="crate"]');
-const say = stage?.querySelector("[data-readout]");
-let running = false;
-let last = 0;
-let frame = 0;
-let phase = "raw idea";
-const t0 = performance.now();
-function place(t) {
-  const u = ((t % TRIP) + TRIP) % TRIP;
-  let x = ${HOPPER_X + 6};
-  let z = ${BELT_Z + 30};
-  let kind = "ore";
-  phase = "dropping in";
-  if (u < 1.1) { z = ${BELT_Z + 30} - u * 26; }
-  else if (u < 10.5) {
-    const ride = (u - 1.1) / 9.4;
-    x = ${HOPPER_X + 14} + ride * ${(DOCK_X - 8) - (HOPPER_X + 14)};
-    z = ${BELT_Z + 2.2};
-    const passed = ${JSON.stringify(STATION_X)}.filter((sx) => sx < x).length;
-    phase = passed ? LOOP[Math.min(passed, LOOP.length) - 1] : "raw idea";
-  } else if (u < 12.7) {
-    x = ${DOCK_X + 4}; z = ${BELT_Z + 2.2} + ((u - 10.5) / 2.2) * 4; kind = "crate"; phase = "sealing the pull request";
-  } else if (u < 14.8) {
-    x = ${DOCK_X + 10} + ((u - 12.7) / 2.1) * 18; z = ${BELT_Z + 6}; kind = "crate"; phase = "waiting at the gate";
-  } else {
-    const leave = (u - 14.8) / 1.2;
-    x = ${GATE_X + 6} + leave * 22; z = ${BELT_Z + 6}; kind = "crate"; phase = leave > 0.85 ? "landed" : "through the gate";
-  }
-  const node = kind === "crate" ? crate : pebble;
-  if (pebble) pebble.style.display = kind === "ore" ? "" : "none";
-  if (crate) crate.style.display = kind === "crate" ? "" : "none";
-  if (node) node.setAttribute("transform", "translate(" + ((x - OX) * SHIFT.x[0] + (z - OZ) * SHIFT.z[0]).toFixed(2) + " " + ((x - OX) * SHIFT.x[1] + (z - OZ) * SHIFT.z[1]).toFixed(2) + ")");
-  if (say && !stage.dataset.group) say.textContent = phase;
-  const lamp = kind === "ore" && u >= 1.1 ? LAMPS[${JSON.stringify(STATION_X)}.filter((sx) => sx < x + 6).length - 1] : null;
-  const gate = phase === "waiting at the gate" || phase === "through the gate" ? "gate.lamp" : null;
-  svg?.querySelectorAll(".is-on").forEach((el) => { if (el.dataset.part !== lamp && el.dataset.part !== gate) el.classList.remove("is-on"); });
-  for (const name of [lamp, gate]) if (name) svg?.querySelector('[data-part="' + name + '"]')?.classList.add("is-on");
+function block(x, y, z, w, d, h, r, style) {
+  return slab({ x: x - w / 2, y: y - d / 2, w, d, r }, z, h, style);
 }
-function tick(now) {
-  if (!running) return;
-  const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 0;
-  last = now;
-  place((now - t0) / 1000);
-  frame = requestAnimationFrame(tick);
+
+function turned(origin, axis, profile, { tone = "mid", material, detail = "" } = {}) {
+  const frame = G.frameAlong(origin, axis);
+  const paths = G.solidOf(profile, frame, P, { steps: 32 });
+  return { shape: A.solid(frame, profile), svg: k.solidSvg(paths, { tone, className: material, inner: detail }) };
 }
-function start() { if (reduce || running) return; running = true; last = 0; frame = requestAnimationFrame(tick); }
-function stop() { running = false; cancelAnimationFrame(frame); }
-if (svg && "IntersectionObserver" in window) {
-  new IntersectionObserver((entries) => {
-    const on = entries[entries.length - 1].isIntersecting;
-    if (on) start(); else stop();
-  }, { rootMargin: "120px 0px" }).observe(svg);
-}
-const sync = () => { if (stage) stage.dataset.theme = root.dataset.theme === "light" ? "light" : "dark"; };
-new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-sync();
-if (reduce) place(4);
-const held = new Set();
-  const show = (el) => {
-  held.add(el);
-    svg?.querySelector(".is-hot")?.classList.remove("is-hot");
-    svg?.querySelector('[data-part="' + el.dataset.part + '"]')?.classList.add("is-hot");
-    stage.dataset.group = el.dataset.group;
-    if (say) say.textContent = el.dataset.read;
-  };
-  const hide = (el) => {
-  held.delete(el);
-    if (held.size) return;
-  svg?.querySelector(".is-hot")?.classList.remove("is-hot");
-  delete stage.dataset.group;
-    if (say) say.textContent = phase;
+
+const upright = (x, y, z, profile, style) => turned([x, y, z], [0, 0, 1], profile, style);
+const socket = (x, y, z, r) => line(k.sideRing([x, y, z], r, "y", P), "mid") + dots([[x, y, z]]);
+const screws = (plan, inset, z) => {
+  const points = k.corners(plan, inset);
+  return line(points.map(([x, y]) => k.ring(x, y, 1.2, z, P, 12)).join("")) + dots(points.map(([x, y]) => [x, y, z]));
 };
-stage?.querySelectorAll("[data-group]").forEach((el) => {
-  el.addEventListener("pointerenter", () => show(el));
-  el.addEventListener("pointerleave", () => hide(el));
-  el.addEventListener("focus", () => show(el));
-  el.addEventListener("blur", () => hide(el));
-});
-const copy = document.querySelector("#stage .copy");
-const trim = () => {
-  if (!stage || !copy) return;
-  const edge = copy.getBoundingClientRect().right;
-  stage.querySelectorAll(".factory-hit").forEach((hit) => {
-    const box = hit.getBoundingClientRect();
-    const cut = box.left < edge ? Math.min(box.width, edge - box.left) : 0;
-    hit.style.setProperty("--cut", cut + "px");
-    hit.style.pointerEvents = cut > 1 ? "none" : "";
+
+function bank(scope, index, part, centre, w, h) {
+  const [x, y] = at(centre);
+  const percent = (value, total) => Number((value * 100 / total).toFixed(3));
+  hits.push({ scope, index, part, x: percent(x, width), y: percent(y, height), w: percent(w, width), h: percent(h, height) });
+}
+
+for (const [i, [x, y]] of k.corners(plinth, 12).entries()) {
+  put(`stand.${i}`, [upright(x, y, -13, [[0, 7], [2, 7], [2, 5], [6, 5]], { tone: "lo", material: "rubber" })]);
+}
+put("plinth", [slab(plinth, -7, 7, {
+  bevel: 1, seam: -5, detail: line(k.planOutline(k.insetPlan(plinth, 3), 0, P)) + screws(plinth, 6, 0),
+})]);
+const vents = (x, y, z, n) => range(n, i => inlay(front(x + i * 3, y, z, 1.3, 10, 0.65), "slot")).join("");
+put("cabinet", [block(14, 0, 0, 272, 34, 27, 3, {
+  bevel: 1, seam: 2, detail: vents(-116, 17, 9, 7) + vents(124, 17, 9, 7)
+    + [-118, 146].map(x => socket(x, 17, 6, 1.3) + socket(x, 17, 22, 1.3)).join(""),
+})]);
+for (let i = 0; i < 7; i++) {
+  const x = -77 + i * 30;
+  const name = `drawer.${i}`;
+  put(name, [
+    block(x, 18, 4, 28.5, 2, 20, 0.8, { detail: line(front(x - 12, 19, 6, 24, 16, 1.3), "faint") + dots([[x - 10, 19, 14], [x + 10, 19, 14]]) }),
+    block(x, 20.5, 14, 12, 3, 2.5, 0.6, { tone: "hi" }),
+  ]);
+  bank("project", i, name, [x, 20, 14], 57, 44);
+}
+
+const drumRadius = 6.5;
+const drumZ = BELT - drumRadius;
+const belt = { x: -122, y: -16, w: 272, d: 32, r: 0 };
+const slats = range(32, i => {
+  const x = belt.x - PITCH + i * 10;
+  return k.planOutline({ x, y: -15, w: 1.2, d: 30, r: 0.4 }, BELT, P, 2);
+}).join("");
+const track = `<clipPath id="factory-band"><path d="${k.planOutline(belt, BELT, P)}"/></clipPath>
+<g clip-path="url(#factory-band)"><g data-treads>${inlay(slats, "rib")}</g></g>`;
+const axle = G.frameOf([belt.x, 0, drumZ], [0, 1, 0], [1, 0, 0], [0, 0, -1]);
+const band = G.stadium(drumRadius, drumRadius, belt.w);
+put("conveyor", [{
+  shape: A.prism(axle, band, -16, 16),
+  svg: k.solidSvg(G.prismOf(axle, band, -16, 16, P), { className: "rubber", inner: track }),
+}]);
+for (const x of [belt.x, belt.x + belt.w]) {
+  const ring = k.sideRing([x, 20, drumZ], 3.6, "y", P);
+  const notch = k.pathOf(k.roundedPlan({ x: -2.6, y: -0.55, w: 5.2, d: 1.1, r: 0.5 }, 4), true);
+  const hub = `<g transform="${k.sideMatrix([x, 20], drumZ, P, "left")}">${inlay(notch, "slot shaft")}</g>`;
+  put(`drum.${x}`, [
+    turned([x, 16, drumZ], [0, 1, 0], [[0, 7], [2, 7], [2, 5], [4, 5]], { tone: "hi", detail: line(ring) + hub }),
+  ]);
+}
+const ticks = k.sideTicks(-110, 140, 4, 5, 19, 38, [1.3, 2.4], P);
+put("guide", [block(14, 17.5, 28, 256, 3, 10, 0.8, {
+  detail: line(ticks.minor) + line(ticks.major, "mid") + range(9, i => socket(-106 + i * 30, 19, 32, 1.5)).join(""),
+})]);
+
+const hood = { x: 128, y: -20, w: 32, d: 40, r: 2 };
+put("dispatch.back", [block(143, -18.5, 0, 30, 3, 78, 0.6)]);
+put("dispatch.end", [block(158.5, 0, 0, 3, 34, 78, 0.6, {
+  seam: 38, detail: range(7, i => inlay(path([[160, -9, 48 + 3 * i], [160, 9, 48 + 3 * i], [160, 9, 49 + 3 * i], [160, -9, 49 + 3 * i]]), "slot")).join(""),
+})]);
+const port = front(131, 20, 51, 23, 19, 2);
+const branch = [[139, 20, 56], [139, 20, 65], [146, 20, 62]];
+const fork = k.pathOf([branch[0], [139, 20, 60], [143, 20, 60], branch[2]].map(at)) + k.segment(branch[0], branch[1], P);
+put("dispatch.door", [
+  block(135, 18, 38, 12, 2, 4, 0.4),
+  block(142.5, 18.5, 42, 29, 3, 36, 1, {
+    detail: line(port) + line(fork, "hi") + dots(branch, 3) + [131, 154].map(x => socket(x, 20, 46, 1) + socket(x, 20, 74, 1)).join(""),
+  }),
+]);
+put("dispatch.roof", [slab(hood, 78, 6, {
+  seam: 80, bevel: 0.8, detail: screws(hood, 4, 84) + range(5, i => inlay(k.planOutline({ x: 137 + i * 3, y: -10, w: 1.4, d: 20, r: 0.7 }, 84, P, 3), "slot")).join(""),
+})]);
+
+const beamZ = 105;
+const sealZ = beamZ - 6;
+const xAt = i => (i - (stations.length - 1) / 2) * PITCH;
+put("bridge", [block(0, -30, beamZ, 224, 15, 10, 2, { seam: beamZ + 2, bevel: 0.8 })]);
+for (let i = 0; i < stations.length - 1; i++) {
+  const x = xAt(i) + PITCH / 2;
+  const name = `rack.${i}`;
+  const top = { x: x - 14, y: -37, w: 28, d: 14, r: 1.5 };
+  put(name, [
+    slab(top, 115, 9, { seam: 121, bevel: 0.6, detail: screws(top, 2.4, 124) }),
+    block(x, -30, 124, 16, 4, 2.5, 1, { material: "graphite" }),
+  ]);
+  bank("global", i, name, [x, -30, 122], 68, 44);
+}
+
+function dial(x) {
+  const z = 111, y = 15;
+  const ray = (angle, r) => [x + r * Math.sin(angle), y, z + r * Math.cos(angle)];
+  const ticks = range(13, i => {
+    const a = (i - 6) * Math.PI / 8;
+    return k.segment(ray(a, 8), ray(a, i % 3 ? 7 : 5.6), P);
   });
-};
-trim();
-addEventListener("resize", trim);
-`;
+  const scale = line(k.sideRing([x, y, z], 8, "y", P) + ticks.join(""), "hi");
+  const pointer = k.lineSvg("M0 0L0 -5.5", { tone: "hi", free: "end", className: "needle" });
+  const needle = `<g transform="${k.sideMatrix([x, y], z, P, "left")}">${pointer}</g>`;
+  return turned([x, 10, z], [0, 1, 0], [[0, 8], [2, 8], [2, 9.5], [5, 9.5]], {
+    tone: "hi", detail: scale + needle + dots([[x, y, z]], 1.7),
+  });
+}
 
+function drive(x, id) {
+  if (id === "head") return [
+    block(x, -1, 115, 21, 19, 13, 2, { seam: 126, detail: vents(x - 6.5, 8.5, 115.5, 5) }),
+    block(x, -1, 128, 15, 13, 2.5, 1, { material: "graphite" }),
+  ];
+  if (id === "test") return [dial(x)];
+  if (id === "button") return [
+    upright(x, 0, 115, [[0, 6], [3, 6], [7, 4]]),
+    upright(x, 0, 122, [[0, 4], [8, 4], [9, 3]]),
+  ];
+  const r = id === "body" ? 5 : 8;
+  const grip = G.frameAlong([x, 0, 115], [0, 0, 1]);
+  return [upright(x, 0, 115, [[0, r], [11, r]], {
+    detail: line(G.ribsOf(grip, 2, 9, r, 24, P, { seams: true })) + line(k.ring(x, 0, r - 1.5, 126, P)),
+  })];
+}
+
+function press({ id, lift, height }, i) {
+  const x = xAt(i);
+  const base = { x: x - 10, y: -39, w: 20, d: 19, r: 2 };
+  put(id + ".column", [
+    slab(base, 0, 4, { detail: screws(base, 2.2, 4) }),
+    block(x, -30, 4, 13, 13, beamZ - 4, 1.6, {
+      seam: 95, detail: line(front(x - 3.5, -23.5, 11, 7, 77, 1.5)) + inlay(front(x - 1, -23.5, 14, 2, 71, 1), "slot"),
+    }),
+  ]);
+  const wide = id === "head" || id === "chassis";
+  const w = wide ? 24 : 20;
+  const lamp = inlay(front(x - 4.5, 10, 108, 9, 3.5, 1.2), "lamp");
+  put(id + ".arm", [
+    block(x, -6.25, beamZ, w, 32.5, 10, 1.6, {
+      bevel: 0.8, detail: (id === "test" ? "" : lamp + dots([[x - 7, 10, 110], [x + 7, 10, 110]]))
+        + line(k.planOutline({ x: x - 6, y: -20, w: 12, d: 6, r: 1 }, 115, P)),
+    }),
+    ...drive(x, id),
+  ], { station: i });
+  put(id + ".bearing", [upright(x, 0, sealZ, [[0, 5], [3, 8], [6, 8]], { material: "graphite" })]);
+  const tip = BELT + height + lift;
+  const axis = G.frameAlong([x, 0, sealZ], [0, 0, -1]);
+  const length = sealZ - tip - 6;
+  const rod = G.rodOut(axis, 0, length, 2.6, P, { stroke: lift, steps: 24 });
+  const clip = `factory-rod-${i}`;
+  const slide = {
+    shape: A.slide(axis, 0, length, 2.6),
+    svg: `<clipPath id="${clip}"><path data-hold d="${rod.clip}"/></clipPath><g clip-path="url(#${clip})">${k.solidSvg(rod.paths, { tone: "mid" })}</g>`,
+  };
+  const shoe = wide || id === "cover" ? [
+    block(x, 0, tip, wide ? 18 : 15, 12, 3, 1, { tone: "hi", material: "graphite" }),
+    block(x, 0, tip + 3, 11, 8, 3, 1, { tone: "hi" }),
+  ] : [upright(x, 0, tip, id === "test" ? [[0, 5], [2, 7], [6, 7]] : [[0, 4], [4, 5], [6, 5]], {
+    tone: "hi", material: "graphite",
+  })];
+  put(id + ".tool", [...shoe, slide], { tool: i, move: [0, 0, -lift], ride: id });
+}
+stations.forEach(press);
+
+function component(id, x) {
+  const z = BELT;
+  switch (id) {
+    case "chassis":
+      return [block(x, 0, z, 23, 16, 5, 3, {
+        tone: "hi", bevel: 0.7, detail: inlay(front(x - 8, 8, z + 1, 16, 3, 1.5), "visor")
+          + range(5, i => line(k.sideRing([x - 6 + i * 3, 8, z + 2.5], 0.85, "y", P, 10), "mid")).join(""),
+      })];
+    case "body":
+      return [block(x, 0, z + 5, 16, 13, 8, 2, {
+        tone: "hi", seam: z + 11, detail: inlay(front(x - 4, 6.5, z + 7, 8, 2, 1), "slot") + dots([[x - 5.5, 6.5, z + 8], [x + 5.5, 6.5, z + 8]]),
+      })];
+    case "head": {
+      const eyes = [-5, 5].map(dx => inlay(front(x + dx - 1.6, 9, z + 17.5, 3.2, 6, 1.6), "eye")).join("");
+      const ear = side => turned([x + side * 13, 0, z + 20], [side, 0, 0], [[0, 4], [1, 4], [1, 3], [2, 3]], { material: "graphite" });
+      return [ear(-1), block(x, 0, z + 13, 26, 18, 15, 3, {
+        tone: "hi", bevel: 0.8, detail: inlay(front(x - 10, 9, z + 15, 20, 11, 3), "visor") + eyes,
+      }), ear(1)];
+    }
+    case "cover": {
+      const lid = { x: x - 12, y: -8, w: 24, d: 16, r: 3 };
+      return [slab(lid, z + 28, 3, { tone: "hi", bevel: 0.6, detail: screws(lid, 3, z + 31) + line(k.ring(x, 0, 4.5, z + 31, P)) })];
+    }
+    case "button":
+      return [upright(x, 0, z + 31, [[0, 4], [2, 4], [3, 3]], { tone: "hi" })];
+    case "test":
+      return [];
+  }
+}
+
+stations.forEach((station, i) => {
+  const x = xAt(i);
+  const mounted = stations.slice(0, i).flatMap(({ id }) => component(id, x));
+  if (mounted.length) put(`robot.${i}`, mounted, { unit: i });
+  const stock = component(station.id, x);
+  if (stock.length) put(`load.${i}`, stock, {
+    unit: i, ride: "stock" + i, move: [0, 0, station.lift],
+  });
+});
+
+const presses = range(13, i => {
+  const { tools } = cycleAt(i / 20);
+  const shares = {};
+  stations.forEach(({ id, lift }, n) => {
+    shares[id] = tools[n].down / lift;
+    shares["stock" + n] = tools[n].stock / lift;
+  });
+  return { label: `press ${i}`, shares };
+});
+const pressPass = A.settle(R, P, { states: [0, ...presses] });
+const transfer = R.items.map(item => item.unit !== undefined
+  ? { ...item, move: [PITCH, 0, 0], ride: "belt" } : item);
+const travel = range(11, i => ({ label: `belt ${i}`, shares: { belt: i / 10 } }));
+const beltPass = A.overlapsOf(transfer, P, { states: travel });
+const overlaps = {
+  ...pressPass.overlaps,
+  pairs: [...pressPass.overlaps.pairs, ...beltPass.pairs],
+  states: [...pressPass.states, ...travel],
+};
+const fixed = R.items.map(item => ({ ...item, move: [0, 0, 0] }));
+const { keys } = A.orderKeys(fixed, overlaps);
+fixed.forEach((item, i) => item.key = keys[i]);
+if (process.argv.includes("--audit")) {
+  const solids = transfer.flatMap(({ shapes, move, ride }) => shapes.map(shape => ({ ...shape, move, ride })));
+  const collisions = travel.flatMap(state => A.solidClearances(solids, { state }));
+  const { problems } = A.depthOrder(fixed, P, { overlaps });
+  if (collisions.length || problems.length) throw new Error(JSON.stringify({ collisions, problems }, null, 2));
+  console.log(`belt: ${travel.length} poses, no collisions; fixed paint order verified in ${overlaps.states.length} poses`);
+}
+const ordered = fixed.sort((a, b) => a.key - b.key);
+const body = ordered.map(({ name, unit, tool, station, svg }) => k.groupSvg(svg, {
+  "data-part": name, "data-unit": unit, "data-tool": tool, "data-station": station,
+  class: (unit ?? station) === START ? "is-current" : undefined,
+}));
+body.unshift(`<path class="iso-halo" d="${k.haloOf(plinth, -13, 4, P)}"/>`);
+const svg = k.figureSvg({
+  width, height, body,
+  label: "Six workstations assemble small robots on a conveyor. Follow the amber robot from the first idea to a finished change. The top tool racks hold global skills and the drawers hold project skills.",
+});
+const axes = { pitch: k.axisVector(P, [PITCH, 0, 0]), rise: k.axisVector(P, [0, 0, 1])[1] };
 mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, "factory.svg"), svg);
-writeFileSync(join(OUT, "factory-live.mjs"), `export function mountFactory() {\n${live}\n}\nexport const partCount = ${parts.length};\nexport const hits = ${JSON.stringify(hits)};\n`);
-console.log(`factory: ${parts.length} parts, ${hits.length} hits → ${join(OUT, "factory.svg")}`);
+writeFileSync(join(OUT, "factory-live.mjs"), `export const axes = ${JSON.stringify(axes)};
+export const partCount = ${ordered.length};
+export const hits = ${JSON.stringify(hits, null, 2)};
+`);
+console.log(`factory: ${ordered.length} assemblies, ${hits.length} skill groups, ${svg.length} bytes`);
+A.auditOrExit(R, P, { frames: presses });
