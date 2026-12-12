@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/LandingLayout.astro';
+import FactoryHero from '../components/FactoryHero.astro';
 import ThemeToggle from '../components/landing/ThemeToggle.astro';
 import Cmd from '../components/landing/Cmd.astro';
 import {
@@ -61,10 +62,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <div class="cb">
     <a class="skip" href="#content">Skip to content</a>
     <main id="content">
-      <div class="stage" id="stage" data-cx="0.8" data-rh="0.44" data-rw="0.27" data-ncx="0.84" data-ncy="0.16" data-nr="0.36">
-        <canvas id="field" aria-hidden="true"></canvas>
+      <div class="stage" id="stage">
+        <FactoryHero counts={counts.byGroup} />
         <div class="shade"></div>
-        <p class="sr">Illustration: a large dithered disc of text glyphs, lit on its upper left rim in amber.</p>
+        <p class="sr">Illustration: a small factory. Ideas drop into a hopper and ride a conveyor through six stations, leaving as crates through a gate that opens only when you say go.</p>
         <header class="top">
           <a class="word" href="/"><i></i>{siteName}</a>
           <nav class="mono" aria-label="Primary">
@@ -160,7 +161,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </Base>
 
 <script>
-  import '../scripts/hero.ts';
   import '../scripts/tilt.ts';
 
   for (const button of document.querySelectorAll<HTMLButtonElement>('.cmd .cp')) {

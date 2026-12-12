@@ -20,11 +20,12 @@ export const projectCommand = 'npx skills add edheltzel/Do-Skills/skills/project
 function countSkills() {
   const root = resolve(process.cwd(), '..', 'skills');
   const dirs = (path) => readdirSync(path, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => join(path, d.name));
-  const counts = { skills: 0, global: 0, project: 0, groups: 0 };
+  const counts = { skills: 0, global: 0, project: 0, groups: 0, byGroup: {} };
   for (const scope of ['global', 'project']) {
     for (const group of dirs(join(root, scope))) {
       const n = dirs(group).filter((skill) => existsSync(join(skill, 'SKILL.md'))).length;
       counts[scope] += n;
+      counts.byGroup[`${scope}:${group.split('/').pop()}`] = n;
       if (n > 0) counts.groups += 1;
     }
   }

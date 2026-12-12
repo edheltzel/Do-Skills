@@ -1,5 +1,5 @@
 /* Landing, frozen amber concept B (doskills-mockups v6/concept-b/src-amber).
-   Tokens come from tokens.css; the hero field is drawn by src/scripts/hero.ts. */
+   Tokens come from tokens.css; the hero figure is the factory in src/generated. */
 :root{
   --pad: max(24px, calc((100vw - 1136px) / 2));
   --out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -26,13 +26,80 @@
   background: var(--bg);
 }
 
-#field{
+.factory{
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
+  inset: 0 0 0 34%;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  --anatomy-paper: #13181a; --anatomy-face: #1c2326; --anatomy-top: #20282b;
+  --anatomy-shade-0: #0c1113; --anatomy-shade-1: #101618; --anatomy-shade-2: #141b1e; --anatomy-shade-3: #182024;
+  --anatomy-lit-top: #3a2c12; --anatomy-lit-shade: #2a220f;
+  --anatomy-hi: #d8d2c4; --anatomy-mid: #6e6a60; --anatomy-lo: #3e3c36; --anatomy-faint: #2a2926; --anatomy-lit: #f5a524;
+  --anatomy-halo: #050505; --anatomy-halo-opacity: .9; --anatomy-dot: #e6e0d2;
+  --anatomy-weight: .6px;
 }
+:root[data-theme='light'] .factory{
+  --anatomy-paper: #fbfaf6; --anatomy-face: #ffffff; --anatomy-top: #ffffff;
+  --anatomy-shade-0: #dddcd6; --anatomy-shade-1: #e6e5df; --anatomy-shade-2: #eeede7; --anatomy-shade-3: #f5f4ee;
+  --anatomy-lit-top: #fff6e4; --anatomy-lit-shade: #f3ead6;
+  --anatomy-hi: #2a261c; --anatomy-mid: #8d887c; --anatomy-lo: #b7b3a8; --anatomy-faint: #d6d3cb; --anatomy-lit: #8a5a0c;
+  --anatomy-halo: #8a8678; --anatomy-halo-opacity: .3; --anatomy-dot: #3a362c;
+}
+.factory svg{ width: min(920px, 100%); height: auto; pointer-events: none; }
+.factory svg path, .factory svg circle{ vector-effect: non-scaling-stroke; }
+.factory .iso-fill{ fill: var(--anatomy-paper); stroke: none; }
+.factory .iso-shade, .factory .iso-top{ stroke: none; }
+.factory .iso-shade[data-shade="0"]{ fill: var(--anatomy-shade-0); }
+.factory .iso-shade[data-shade="1"]{ fill: var(--anatomy-shade-1); }
+.factory .iso-shade[data-shade="2"]{ fill: var(--anatomy-shade-2); }
+.factory .iso-shade[data-shade="3"]{ fill: var(--anatomy-shade-3); }
+.factory .iso-top{ fill: var(--anatomy-top); }
+.factory .iso-solid[data-lit] > .iso-top{ fill: var(--anatomy-lit-top); }
+.factory .iso-solid[data-lit] > .iso-shade{ fill: var(--anatomy-lit-shade); }
+.factory .iso-solid[data-lit] > .iso-edge,
+.factory[data-group] [data-part].is-hot .iso-solid > .iso-edge{ stroke: var(--anatomy-lit); }
+.factory[data-group] [data-part].is-hot .iso-solid > .iso-top{ fill: var(--anatomy-lit-top); }
+.factory[data-group] [data-part].is-hot .iso-solid > .iso-shade{ fill: var(--anatomy-lit-shade); }
+.factory [data-part].is-on .iso-solid > .iso-top,
+.factory [data-part].is-on .iso-solid > .iso-shade{ fill: var(--anatomy-lit); }
+.factory [data-part].is-on .iso-solid > .iso-edge{ stroke: var(--anatomy-lit); }
+.factory [data-part].is-on{ filter: drop-shadow(0 0 4px var(--anatomy-lit)); }
+.factory .iso-halo{ fill: var(--anatomy-halo); stroke: none; filter: blur(9px); opacity: var(--anatomy-halo-opacity); }
+.factory .iso-line{ fill: none; stroke: var(--anatomy-lo); stroke-width: var(--anatomy-weight); stroke-linecap: round; stroke-linejoin: round; }
+.factory .iso-line[data-tone="hi"]{ stroke: var(--anatomy-hi); }
+.factory .iso-line[data-tone="mid"]{ stroke: var(--anatomy-mid); }
+.factory .iso-line[data-tone="faint"]{ stroke: var(--anatomy-faint); }
+.factory .iso-line[data-tone="lit"]{ stroke: var(--anatomy-lit); }
+.factory .iso-dots circle{ fill: var(--anatomy-dot); stroke: none; }
+.factory-read{
+  position: absolute;
+  right: 6%;
+  bottom: 92px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--t2);
+}
+.factory-hits{ position: absolute; inset: 0; pointer-events: none; }
+.factory-hit{
+  position: absolute;
+  left: calc(50% + (var(--x) - 380) * min(920px, 100cqi) / 760);
+  top: calc(50% + (var(--y) - 260) * min(920px, 100cqi) / 760);
+  width: calc(var(--w) * min(920px, 100cqi) / 760);
+  height: calc(var(--h) * min(920px, 100cqi) / 760);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  clip-path: inset(0 0 0 var(--cut, 0px));
+}
+.factory-hit:focus-visible{ outline: 2px solid var(--anatomy-lit); outline-offset: 2px; }
+.factory{ container-type: size; }
 
 .shade{
   position: absolute;
@@ -373,6 +440,10 @@ h1 .l3{
 }
 
 @media (max-width: 860px) {
+  .factory{ position: relative; inset: auto; order: 5; height: 200px; margin: 8px 0 0; opacity: 0.85; }
+  .factory-hits{ display: none; }
+  .stage{ display: flex; flex-direction: column; }
+  .factory-read{ display: none; }
   .spark{ display: none; }
   /* The narrow disc sits under the install note. Keep that copy off the glyphs. */
   .shade{

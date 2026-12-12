@@ -1,0 +1,46 @@
+---
+import svg from '../generated/factory.svg?raw';
+import { hits } from '../generated/factory-live.mjs';
+import { globalGroups, projectGroups } from '../site.js';
+
+interface Props {
+  counts: Record<string, number>;
+}
+const { counts } = Astro.props;
+const countsBy = new Map<string, number>([
+  ...globalGroups.map((name: string) => [`global:${name}`, counts[`global:${name}`] ?? 0] as [string, number]),
+  ...projectGroups.map((name: string) => [`project:${name}`, counts[`project:${name}`] ?? 0] as [string, number]),
+]);
+---
+
+<div class="factory" data-factory>
+  <Fragment set:html={svg} />
+  <p class="factory-read" data-readout>raw idea</p>
+  <div class="factory-hits">
+    {
+      hits.map((hit) => {
+        const count = countsBy.get(`${hit.scope}:${hit.name}`) ?? 0;
+        const label = `${hit.scope} ${hit.name}, ${count} skill${count === 1 ? '' : 's'}`;
+        return (
+          <button
+            type="button"
+            class="factory-hit"
+            style={`--x:${hit.x};--y:${hit.y};--w:${hit.w};--h:${hit.h}`}
+            data-group={hit.name}
+            data-part={hit.part}
+            tabindex="0"
+            aria-label={label}
+            data-read={`${hit.scope} · ${hit.name} · ${count} skill${count === 1 ? '' : 's'}`}
+          >
+            <span class="sr">{label}</span>
+          </button>
+        );
+      })
+    }
+  </div>
+</div>
+
+<script>
+  import { mountFactory } from '../generated/factory-live.mjs';
+  mountFactory();
+  </script>
