@@ -1,103 +1,167 @@
-const P = __P__;
-const MARKS = __MARKS__;
-const PIVOTS = __PIVOTS__;
+const COURSE = __COURSE__;
+const P = COURSE.P;
+const PATHS = COURSE.paths;
+const AT = COURSE.at;
+
 const stageEl = document.querySelector(".iso-stage");
 const svg = stageEl.querySelector("svg");
-const carriage = svg.querySelector('[data-part="carriage"]');
-const token = svg.querySelector('[data-part="token"]');
-const gate = svg.querySelector('[data-part="gate"]');
-const leaf = svg.querySelector('[data-part="leaf"]');
-const key = svg.querySelector('[data-part="key"]');
-const ram = svg.querySelector('[data-part="ram"]');
-const wheel = svg.querySelector('[data-part="wheel"]');
-const needle = svg.querySelector('[data-part="needle"]');
-const sitNeedle = svg.querySelector('[data-part="sit-needle"]');
-const sideToken = svg.querySelector('[data-part="side-token"]');
-const lamps = [...svg.querySelectorAll('[data-part="lamp"]')];
+const slot = svg.querySelector('[data-slot="token"]');
+const pebble = slot.querySelector('[data-part="pebble"]');
+const crate = slot.querySelector('[data-part="crate"]');
+const leaf = svg.querySelector('[data-part="gate.leaf"]');
+const lamps = Object.fromEntries([...svg.querySelectorAll("[data-lamp]")].map((el) => [el.dataset.lamp, el]));
 const readout = document.querySelector("[data-readout]");
 const status = document.querySelector("[data-status]");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
+const ORIGIN = iso([0, 0, 0], P);
 const screenOf = (p) => iso(p, P);
-const ORIGIN = screenOf([0, 0, 1.2]);
-const place = (el, p) => {
-  const [x, y] = screenOf(p);
-  el.setAttribute("transform", `translate(${(x - ORIGIN[0]).toFixed(2)} ${(y - ORIGIN[1]).toFixed(2)})`);
+
+const sample = (path, distance) => {
+  const dist = path.dist;
+  const pts = path.pts;
+  const at = Math.max(0, Math.min(path.total, distance));
+  let lo = 0;
+  let hi = dist.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (dist[mid] < at) lo = mid + 1;
+    else hi = mid;
+  }
+  const i = Math.max(1, lo);
+  const span = dist[i] - dist[i - 1] || 1;
+  const t = Math.max(0, Math.min(1, (at - dist[i - 1]) / span));
+  const a = pts[i - 1];
+  const b = pts[i];
+  return [0, 1, 2].map((axis) => a[axis] + (b[axis] - a[axis]) * t);
+};
+
+const legOf = (name, from, to) => ({ name, path: PATHS[name], from, to });
+
+const planOf = (name) => {
+  if (name === "idea") return [legOf("idea", 0, PATHS.idea.total), legOf("loop", AT.ideaJoin, AT.gate)];
+  if (name === "bug") return [legOf("bug", 0, PATHS.bug.total), legOf("loop", AT.bugJoin, AT.gate)];
+  return [legOf("loop", AT.hopper, AT.gate)];
 };
 
 let route = "feature";
 let index = 0;
-let share = 0;
+let legs = planOf(route);
+let leg = 0;
+let distance = 0;
+let waiting = false;
+let going = false;
 let returning = false;
 let landed = false;
-let go = false;
-let side = 0;
+let touring = !still.matches;
+let visible = false;
 let frame = 0;
 let last = 0;
-let visible = false;
-let touring = !still.matches;
+let hold = 0;
 let idleTimer = 0;
-let clock = 0;
 
-const say = (text) => {
-  if (readout.textContent !== text) readout.textContent = text;
-};
-const announce = (text) => {
-  if (status.textContent !== text) status.textContent = text;
-};
-
-function pose() {
-  const stageNow = stageOf(route, index);
-  const here = MARKS[returning ? "return" : stageNow.station];
-  const next = returning ? MARKS.work : MARKS[stageOf(route, Math.min(index + 1, stageCount(route) - 1)).station] || here;
-  const at = here.map((v, i) => v + (next[i] - v) * (returning ? share : stageNow.ms ? share : 0));
-  place(token, at);
-  place(carriage, [at[0], MARKS.work[1], at[2]]);
-  const angle = route === "bug" ? 26 : route === "idea" ? -26 : 0;
-  if (gate) gate.setAttribute("transform", `rotate(${angle} ${PIVOTS.gate.join(" ")})`);
-  if (leaf) leaf.style.opacity = gateOpen(route, index, { go, landed }) ? "0.15" : "1";
-  if (key) key.setAttribute("transform", `rotate(${go || landed ? 80 : 0} ${PIVOTS.gate.join(" ")})`);
-  const dip = stageNow.station === "work" ? Math.sin(Math.min(share, 1) * Math.PI) * 7 : 0;
-  if (ram) ram.setAttribute("transform", `translate(0 ${dip.toFixed(2)})`);
-  const spin = stageNow.station === "simplify" ? share * 240 : 0;
-  if (wheel) wheel.setAttribute("transform", `rotate(${spin.toFixed(1)} ${PIVOTS.wheel.join(" ")})`);
-  const lamp = lampsOf(route, index, share);
-  lamps.forEach((el, i) => el.setAttribute("opacity", i < lamp ? "1" : "0.45"));
-  sideToken.style.display = side > 0 ? "" : "none";
-  if (side > 0) place(sideToken, MARKS.tray);
+const say = () => {
   const text = readoutOf(route, index, { returning, landed });
-  say(text);
+  if (readout.textContent !== text) readout.textContent = text;
+  if (status.textContent !== text) status.textContent = text;
   stageEl.setAttribute("aria-valuetext", text);
-}
+};
 
-function tick(now) {
-  const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
-  last = now;
-  const calm = still.matches;
-  const stageNow = stageOf(route, index);
-  if (touring && !calm) clock += dt;
-  const hold = stageNow.ms || (touring ? TOUR_HOLD_MS : 0);
-  const dur = (returning ? RETURN.ms : hold) / 1000;
-  if (dur > 0 && (touring ? !calm : true)) share += dt / dur;
-  if (share >= 1) {
-    share = 0;
-    if (returning) {
-      returning = false;
-      index = resumeAt(route);
-      route = resumeRoute(route);
-    } else if (index < stageCount(route) - 1) index += 1;
-    else if (touring) {
-      index = 0;
-      route = "feature";
-      go = false;
-      landed = false;
+const stageNow = () => (returning ? RETURN : stageOf(route, index));
+
+const light = () => {
+  const stage = stageNow();
+  const station = stage.station;
+  const lit = new Set();
+  if (station && station !== "hopper" && station !== "router" && station !== "tray") lit.add(station);
+  if (station === "bug") lit.add("seal");
+  if (waiting || going) lit.add("gate");
+  for (const [name, el] of Object.entries(lamps)) el.classList.toggle("is-on", lit.has(name));
+  const share = stage.id === "watch" ? Math.min(1, (distance - AT.pr) / Math.max(1, AT.watch - AT.pr)) : index > stops(route).watch ? 1 : 0;
+  const level = lampsOf(route, returning ? stops(route).watch : index, share);
+  svg.querySelectorAll("[data-ci]").forEach((el, i) => el.toggleAttribute("data-lit", i < level));
+};
+
+const place = () => {
+  const here = legs[leg];
+  if (!here) return;
+  const world = sample(here.path, distance);
+  const [x, y] = screenOf(world);
+  const kind = here.name === "spur" || (here.name === "loop" && distance >= AT.seal - 1) ? "crate" : "pebble";
+  pebble.style.display = kind === "pebble" ? "" : "none";
+  crate.style.display = kind === "crate" ? "" : "none";
+  slot.setAttribute("transform", `translate(${(x - ORIGIN[0]).toFixed(2)} ${(y - ORIGIN[1]).toFixed(2)})`);
+  if (leaf) {
+    const [gx, gy] = screenOf(COURSE.gate);
+    leaf.setAttribute("transform", going || landed ? `rotate(-46 ${gx.toFixed(2)} ${gy.toFixed(2)})` : "");
+  }
+  light();
+  say();
+};
+
+const arrive = () => {
+  const here = legs[leg];
+  if (here.name === "idea") index = 2;
+  else if (here.name === "bug") index = 2;
+  else if (here.name === "spur") {
+    landed = true;
+    going = false;
+  } else if (returning && leg >= 1 && distance >= AT.work - 1) {
+    returning = false;
+    route = resumeRoute(route);
+    index = resumeAt(route);
+  } else {
+    const marks = [
+      ["plan", AT.plan],
+      ["work", AT.work],
+      ["simplify", AT.simplify],
+      ["review", AT.review],
+      ["commit", AT.seal],
+      ["pr", AT.pr],
+      ["watch", AT.watch],
+    ];
+    const stages = STAGES[route];
+    for (const [id, at] of marks) {
+      if (Math.abs(distance - at) < 3) {
+        const found = stages.findIndex((stage) => stage.id === id);
+        if (found >= 0) index = found;
+      }
+    }
+    if (Math.abs(distance - AT.gate) < 3) {
+      index = stages.findIndex((stage) => stage.id === "gate");
+      waiting = true;
     }
   }
-  pose();
-  const stageDone = stageOf(route, index);
-  const settled = !touring && share === 0 && (stageDone.ms === 0 || landed);
-  frame = visible && !settled ? requestAnimationFrame(tick) : 0;
-}
+};
+
+const speed = () => (still.matches ? 90 : 34);
+
+const tick = (now) => {
+  const dt = last ? Math.min((now - last) / 1000, 0.05) : 1 / 60;
+  last = now;
+  const here = legs[leg];
+  if (waiting) {
+    if (touring && !still.matches) {
+      hold += dt * 1000;
+      if (hold > TOUR_HOLD_MS) begin("feature");
+    }
+  } else if (here && !landed) {
+    const dir = here.to >= here.from ? 1 : -1;
+    distance += dir * speed() * dt;
+    const done = dir > 0 ? distance >= here.to : distance <= here.to;
+    if (done) {
+      distance = here.to;
+      arrive();
+      if (!waiting && !landed && leg < legs.length - 1) {
+        leg += 1;
+        distance = legs[leg].from;
+      }
+    } else arrive();
+  }
+  place();
+  const moving = !landed && (!waiting || (touring && !still.matches));
+  frame = visible && moving ? requestAnimationFrame(tick) : 0;
+};
 
 const run = () => {
   if (!frame && visible) {
@@ -105,12 +169,13 @@ const run = () => {
     frame = requestAnimationFrame(tick);
   }
 };
+
 new IntersectionObserver((entries) => {
   visible = entries[entries.length - 1].isIntersecting;
   if (visible) run();
 }, { rootMargin: "120px 0px" }).observe(stageEl);
 
-function takeOver() {
+const takeOver = () => {
   touring = false;
   clearTimeout(idleTimer);
   idleTimer = setTimeout(() => {
@@ -118,32 +183,52 @@ function takeOver() {
     run();
   }, 3600);
   run();
-}
-function send(next) {
-  takeOver();
+};
+
+const begin = (next) => {
   route = next;
   index = 0;
-  share = 0;
+  legs = planOf(route);
+  leg = 0;
+  distance = legs[0].from;
+  waiting = false;
+  going = false;
   returning = false;
   landed = false;
-  go = false;
-  announce(readoutOf(route, 0));
-  pose();
-}
-function act(name) {
+  hold = 0;
+};
+
+const send = (next) => {
   takeOver();
-  if (name === "go" && stageOf(route, index).id === "gate") {
-    go = true;
-    landed = true;
-    announce("do-commit land · merged");
+  begin(next);
+  place();
+};
+
+const act = (name) => {
+  takeOver();
+  if (name === "go" && waiting && !going) {
+    going = true;
+    waiting = false;
+    legs = [legOf("spur", 0, PATHS.spur.total)];
+    leg = 0;
+    distance = 0;
+    place();
+    run();
+    return;
   }
-  if (name === "review" && stageOf(route, index).id === "watch") {
+  const onBelt = legs[leg] && legs[leg].name === "loop";
+  if (name === "review" && onBelt && !returning && (distance >= AT.watch - 2 || waiting)) {
     returning = true;
-    share = 0;
-    announce(RETURN.skill);
+    waiting = false;
+    const from = waiting ? AT.gate : distance;
+    legs = [legOf("loop", from, PATHS.loop.total), legOf("loop", 0, AT.work), legOf("loop", AT.work, AT.gate)];
+    leg = 0;
+    distance = from;
+    place();
+    run();
   }
-  pose();
-}
+};
+
 stageEl.addEventListener("click", (event) => {
   const sendTo = event.target.closest("[data-send]");
   if (sendTo) send(sendTo.dataset.send);
@@ -151,7 +236,7 @@ stageEl.addEventListener("click", (event) => {
   if (action) act(action.dataset.act);
 });
 stageEl.addEventListener("keydown", (event) => {
-  const map = { 1: "idea", 2: "feature", 3: "bug", Digit1: "idea", Digit2: "feature", Digit3: "bug" };
+  const map = { 1: "idea", 2: "feature", 3: "bug" };
   if (map[event.key]) {
     event.preventDefault();
     send(map[event.key]);
@@ -159,5 +244,7 @@ stageEl.addEventListener("keydown", (event) => {
   if (event.key === "g" || event.key === "G") act("go");
   if (event.key === "r" || event.key === "R") act("review");
 });
+
 if (still.matches) touring = false;
-pose();
+begin("feature");
+place();
