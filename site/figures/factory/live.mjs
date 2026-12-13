@@ -1,5 +1,5 @@
 import { BEAT, START, cycleAt, stations } from "./model.mjs";
-import { bindSound, playSound, quiet } from "./sound.mjs";
+import { bindSound, playSound, quiet, resumeSound } from "./sound.mjs";
 import { axes } from "../../src/generated/factory-live.mjs";
 
 export function mountFactory() {
@@ -41,12 +41,12 @@ export function mountFactory() {
   }
 
   const move = (el, x, y) => el.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
-  function draw() {
+  function draw(sound = playSound) {
     const { index, travel, tools } = cycleAt(beat);
     if (index !== active) select(index);
     const station = stations[index];
     const cue = travel > 0 ? "belt" : tools[index].down === station.lift ? station.id : null;
-    if (cue && cue !== lastCue) playSound(cue);
+    if (cue && cue !== lastCue) sound(cue);
     lastCue = cue;
     const dx = travel * axes.pitch[0], dy = travel * axes.pitch[1];
     move(belt, dx, dy);
@@ -94,9 +94,13 @@ export function mountFactory() {
     playing = false;
     beat = (active + by + cells.length) % cells.length + 0.34;
     sync();
-    draw();
+    draw(resumeSound);
   }
-  toggle.addEventListener("click", () => { playing = !playing; sync(); });
+  toggle.addEventListener("click", () => {
+    playing = !playing;
+    if (playing) resumeSound();
+    sync();
+  });
   for (const button of controls.querySelectorAll("[data-by]")) {
     button.addEventListener("click", () => step(Number(button.dataset.by)));
   }
@@ -119,7 +123,7 @@ export function mountFactory() {
     hit.addEventListener("click", () => {
       hit.focus({ preventScroll: true });
       showDetails(readout.hidden);
-      playSound("drawer");
+      resumeSound("drawer");
     });
     hit.addEventListener("keydown", e => { if (e.key === "Escape") showDetails(false); });
   }
