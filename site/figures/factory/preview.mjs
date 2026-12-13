@@ -8,7 +8,7 @@ const theme = process.argv.includes("--light") ? "light" : "dark";
 const out = process.argv.indexOf("--out");
 const path = out < 0 ? join(import.meta.dirname, `preview-${theme}.html`) : process.argv[out + 1];
 const script = [
-  read("model.mjs"), read("../../src/generated/factory-live.mjs"),
+  read("model.mjs"), read("sound.mjs"), read("../../src/generated/factory-live.mjs"),
   read("live.mjs").replace(/^import .*;$/gm, ""), "mountFactory();",
 ].join("\n");
 const html = pageHtml({
@@ -23,6 +23,7 @@ const html = pageHtml({
           <button data-by="-1" aria-label="Previous station">◀</button>
           <button data-toggle>▶Ⅱ</button>
           <button data-by="1" aria-label="Next station">▶</button>
+          <button data-sound aria-label="Sound effects" hidden>Sound</button>
         </div>
       </div>
     </div>`,
