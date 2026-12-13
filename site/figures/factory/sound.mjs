@@ -85,8 +85,10 @@ export function renderCue(ctx, output, cue) {
 
 let context, output;
 let enabled = false;
+let revision = 0;
 
 export function quiet() {
+  revision++;
   if (output) output.gain.setTargetAtTime(0, context.currentTime, 0.003);
   output = null;
 }
@@ -97,6 +99,20 @@ export function playSound(cue) {
   output = context.createGain();
   output.connect(context.destination);
   renderCue(context, output, cue);
+}
+
+export async function resumeSound(cue) {
+  if (!enabled || document.hidden) return;
+  if (context.state === "interrupted") {
+    const request = ++revision;
+    try {
+      await context.resume();
+    } catch {
+      return;
+    }
+    if (request !== revision) return;
+  }
+  if (cue) playSound(cue);
 }
 
 export function bindSound(button) {

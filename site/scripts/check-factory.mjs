@@ -12,6 +12,16 @@ try {
     if (node.nodeType === 'Oscillator') tones++;
   });
   await audio.send('WebAudio.enable');
+  await page.addInitScript(() => {
+    window.AudioContext = class extends AudioContext {
+      get state() { return this.interrupted ? 'interrupted' : super.state; }
+      async resume() {
+        await super.resume();
+        this.interrupted = false;
+        window.interruptAudio = () => { this.interrupted = true; };
+      }
+    };
+  });
   await page.goto(process.argv[2] || 'http://localhost:4321/');
   const figure = page.locator('#assembly-line');
   const sound = figure.getByRole('button', { name: 'Sound effects' });
@@ -25,6 +35,11 @@ try {
   await next.click();
   assert.ok(tones > beforeStep, 'Manual step did not play its station cue');
   assert.equal(contexts, 1);
+  await page.evaluate(() => window.interruptAudio());
+  const beforeRecovery = tones;
+  await next.click();
+  assert.ok(tones > beforeRecovery, 'Next did not resume interrupted audio');
+  assert.equal(contexts, 1, 'Recovery replaced the audio context');
   const beforeMute = tones;
   await sound.focus();
   await page.keyboard.press('Space');
