@@ -159,6 +159,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <script>
   import '../scripts/tilt.ts';
+  import { playSound } from '../../figures/factory/sound.mjs';
 
   for (const button of document.querySelectorAll<HTMLButtonElement>('.cmd .cp')) {
     const command = button.dataset.command ?? '';
@@ -175,6 +176,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         state = 'failed';
       }
       button.dataset.state = state;
+      if (state === 'copied') playSound('copy');
       if (status) status.textContent = state === 'copied' ? 'Copied to clipboard' : 'Copy failed';
       timer = window.setTimeout(() => {
         delete button.dataset.state;

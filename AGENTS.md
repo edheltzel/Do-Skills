@@ -16,7 +16,7 @@ Use `do-pr-description` to write PR bodies. Verify screenshots on the posted PR 
 
 Canonical public pages live in docs/. When a skill is renamed or retired, update all public cross-links and preserve its old website URL with a redirect. The site reads committed HEAD, so commit docs before building. Preserve Markdown/MDX download URLs as well as HTML URLs, then run `npm run check:links` and `npm run check:platform-migration` after the build.
 
-The homepage assembly line lives in `site/figures/factory/`. Run `node site/figures/factory/build.mjs --audit` from the root to regenerate `factory.svg` and `factory-live.mjs`. Check `/#assembly-line` at 390px and desktop widths, including manual steps with reduced motion. With the dev server running, use `node site/scripts/check-factory.mjs` to check the skill group buttons and Escape.
+The homepage assembly line lives in `site/figures/factory/`. Run `node site/figures/factory/build.mjs --audit` from the root to regenerate `factory.svg` and `factory-live.mjs`. Check `/#assembly-line` at 390px and desktop widths, including manual steps with reduced motion. Sound effects in `site/figures/factory/sound.mjs` are opt-in. Trigger machine cues from the animation state, not a separate timer. With the dev server running, use `node site/scripts/check-factory.mjs` to check the sound toggle, skill group buttons and Escape.
 
 ## Browser Support
 

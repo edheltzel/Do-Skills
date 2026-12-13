@@ -5,8 +5,32 @@ const chrome = process.platform === 'darwin' ? '/Applications/Google Chrome.app/
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || chrome });
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const audio = await page.context().newCDPSession(page);
+  let contexts = 0, tones = 0;
+  audio.on('WebAudio.contextCreated', () => contexts++);
+  audio.on('WebAudio.audioNodeCreated', ({ node }) => {
+    if (node.nodeType === 'Oscillator') tones++;
+  });
+  await audio.send('WebAudio.enable');
   await page.goto(process.argv[2] || 'http://localhost:4321/');
   const figure = page.locator('#assembly-line');
+  const sound = figure.getByRole('button', { name: 'Sound effects' });
+  assert.equal(await sound.getAttribute('aria-pressed'), 'false');
+  const next = figure.locator('[data-by="1"]');
+  await next.click();
+  assert.equal(contexts, 0, 'Audio started before opt-in');
+  await sound.click();
+  assert.equal(await sound.getAttribute('aria-pressed'), 'true');
+  const beforeStep = tones;
+  await next.click();
+  assert.ok(tones > beforeStep, 'Manual step did not play its station cue');
+  assert.equal(contexts, 1);
+  const beforeMute = tones;
+  await sound.focus();
+  await page.keyboard.press('Space');
+  assert.equal(await sound.getAttribute('aria-pressed'), 'false');
+  await next.click();
+  assert.equal(tones, beforeMute, 'Muted step played a cue');
   const group = figure.locator('.factory-hit').first();
   const details = figure.locator('[data-readout]');
   const command = figure.locator('[data-step]:not([hidden]) code');

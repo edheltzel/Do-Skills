@@ -37,3 +37,4 @@ x 2026-12-12 2026-12-12 Commit and ship the BAMA Mac skills work, the LFG anatom
 x 2026-12-12 2026-12-11 Replace the LFG roller coaster with a closed belt loop in the factory style +doskills pr:https://github.com/edheltzel/Do-Skills/commits/master status:done
 x 2026-12-12 2026-12-12 Rebuild the homepage assembly line with Anatomy for mobile and desktop +doskills report:site/figures/factory/build.mjs status:done
 x 2026-12-12 2026-12-12 Keep the station caption available when opening skill group details on PR 95 +doskills note:docs/plans/2026-12-12-pr-95-feedback.md pr:https://github.com/edheltzel/Do-Skills/pull/95 status:done
+x 2026-12-12 2026-12-12 Add opt-in mechanical sound effects to the homepage assembly line +doskills report:site/figures/factory/sound.mjs status:done pr:https://github.com/edheltzel/Do-Skills/pull/95

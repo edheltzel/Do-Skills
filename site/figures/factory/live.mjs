@@ -1,4 +1,5 @@
 import { BEAT, START, cycleAt, stations } from "./model.mjs";
+import { bindSound, playSound, quiet } from "./sound.mjs";
 import { axes } from "../../src/generated/factory-live.mjs";
 
 export function mountFactory() {
@@ -25,6 +26,7 @@ export function mountFactory() {
   });
   let beat = START + 0.61;
   let active = -1;
+  let lastCue;
   let playing = true;
   let visible = false;
   let frame = 0, last = 0;
@@ -42,6 +44,10 @@ export function mountFactory() {
   function draw() {
     const { index, travel, tools } = cycleAt(beat);
     if (index !== active) select(index);
+    const station = stations[index];
+    const cue = travel > 0 ? "belt" : tools[index].down === station.lift ? station.id : null;
+    if (cue && cue !== lastCue) playSound(cue);
+    lastCue = cue;
     const dx = travel * axes.pitch[0], dy = travel * axes.pitch[1];
     move(belt, dx, dy);
     for (const shaft of shafts) shaft.setAttribute("transform", `rotate(${360 * travel})`);
@@ -81,6 +87,7 @@ export function mountFactory() {
     cancelAnimationFrame(frame);
     last = 0;
     if (visible && playing && !reduced.matches && !hit && !document.hidden) frame = requestAnimationFrame(tick);
+    else quiet();
   }
 
   function step(by) {
@@ -112,9 +119,11 @@ export function mountFactory() {
     hit.addEventListener("click", () => {
       hit.focus({ preventScroll: true });
       showDetails(readout.hidden);
+      playSound("drawer");
     });
     hit.addEventListener("keydown", e => { if (e.key === "Escape") showDetails(false); });
   }
+  bindSound(controls.querySelector("[data-sound]"));
   controls.hidden = false;
   reduced.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
