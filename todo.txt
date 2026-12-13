@@ -39,3 +39,4 @@ x 2026-12-12 2026-12-12 Rebuild the homepage assembly line with Anatomy for mobi
 x 2026-12-12 2026-12-12 Keep the station caption available when opening skill group details on PR 95 +doskills note:docs/plans/2026-12-12-pr-95-feedback.md pr:https://github.com/edheltzel/Do-Skills/pull/95 status:done
 x 2026-12-12 2026-12-12 Add opt-in mechanical sound effects to the homepage assembly line +doskills report:site/figures/factory/sound.mjs status:done pr:https://github.com/edheltzel/Do-Skills/pull/95
 x 2026-12-12 2026-12-12 Recover assembly sound after an audio interruption on PR 95 +doskills note:docs/plans/2026-12-12-pr-95-feedback.md pr:https://github.com/edheltzel/Do-Skills/pull/95 status:done
+x 2026-12-13 2026-12-13 Migrate DoSkills landing patterns and verify themes and motion +DoSkills status:done
