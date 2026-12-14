@@ -68,7 +68,7 @@ Not installed: say the review did not run. Do not write `Review complete` yourse
 
 Interactive mode only, after the review finished with no blocker. Caller mode skips this section and Next.
 
-**Muse.** Installed means the `do-muse` skill from https://github.com/edheltzel/Muse is available. Open the plan there without asking: load `do-muse` and run its `/generate-visual-plan <absolute plan path>` workflow, which writes `.agents/visual-plans/<slug>/` and serves its review page. End the turn and wait for the user to finish the review, then read `plan-state.json` in that folder.
+**Muse.** Installed means the `do-muse` skill from https://github.com/edheltzel/Muse is available. Open the plan there without asking: say "Use do-muse to make an interactive visual plan of <absolute plan path> and open its review" (see its `references/interactive-plans.md`). It writes `.agents/visual-plans/<slug>/` and serves its review page. End the turn and wait for the user to finish the review, then read `plan-state.json` in that folder. When `do-muse` is not installed, ask the user in chat to approve the plan or list changes, then treat the answer as `approved` or `needs_revision`.
 
 - `needs_revision`: revise the plan from `comments.json`, run Review again, then open it in Muse again.
 - `approved`: continue to Empryo.

@@ -121,6 +121,8 @@ function expandSkill(command: string): string {
 open path/to/show-me-{description}.html
 ```
 
+  When the user must approve or comment on the HTML, run the review loop: if the `do-muse` skill is installed, ask "Use do-muse to make an interactive visual plan of <path> and open its review" (see its `references/interactive-plans.md`), end the turn, then read `plan-state.json` in `.agents/visual-plans/<slug>/`. `approved`: continue. `needs_revision`: revise the HTML from `comments.json`, then offer review again. If `do-muse` is not installed, open the file and ask the user in chat to approve or list changes, then revise and ask again.
+
 ### guidance
 
 Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
