@@ -68,12 +68,11 @@ Not installed: say the review did not run. Do not write `Review complete` yourse
 
 Interactive mode only, after the review finished with no blocker. Caller mode skips this section and Next.
 
-**Plannotator.** Installed means a `plannotator` tool exists or `command -v plannotator` succeeds. Open the plan there without asking. If a Plannotator annotate tool exists (its name starts with `plannotator`), call it on the absolute plan path with the gate on, following its schema, end the turn, and wait for the feedback message. Otherwise run `plannotator annotate <absolute plan path> --gate --json` with a long or no timeout. It blocks until the user acts.
+**Muse.** Installed means the `do-muse` skill from https://github.com/edheltzel/Muse is available. Open the plan there without asking: load `do-muse` and run its `/generate-visual-plan <absolute plan path>` workflow, which writes `.agents/visual-plans/<slug>/` and serves its review page. End the turn and wait for the user to finish the review, then read `plan-state.json` in that folder.
 
-- `annotated`: revise the plan from the feedback, run Review again, then open it in Plannotator again.
+- `needs_revision`: revise the plan from `comments.json`, run Review again, then open it in Muse again.
 - `approved`: continue to Empryo.
-- `dismissed` or `denied`: go to Next.
-- Any other decision: treat it as `annotated` when it carries feedback, otherwise as `dismissed`.
+- Any other status: go to Next.
 
 Not installed: continue to Empryo.
 
@@ -84,7 +83,7 @@ Not installed: continue to Empryo.
 - `files`: every path in the units' Files, with `create`, `modify` or `delete` and what changes there.
 - `verification`: the Verify lines.
 
-Empryo shows the plan with Implement, Clear & Implement and Revise, and saves its copy as `.empryo/plans/plan-*.md`. That review is the gate, so skip Next. On Implement or Clear & Implement, load `do-work` and build from the plan file, not from Empryo's checklist alone, so each unit's Verify and do-work's own Next still run. On Revise, change the plan file, run Review, and hand it over again. Outside plan mode the `plan` tool rejects a plan with fewer than 3 files. An agent cannot switch the tab's mode, so ask the user to run `/mode plan`, then hand it over again. When the user asks to review Empryo's copy in Plannotator, run the Plannotator step with that `.empryo/plans/plan-*.md` path.
+Empryo shows the plan with Implement, Clear & Implement and Revise, and saves its copy as `.empryo/plans/plan-*.md`. That review is the gate, so skip Next. On Implement or Clear & Implement, load `do-work` and build from the plan file, not from Empryo's checklist alone, so each unit's Verify and do-work's own Next still run. On Revise, change the plan file, run Review, and hand it over again. Outside plan mode the `plan` tool rejects a plan with fewer than 3 files. An agent cannot switch the tab's mode, so ask the user to run `/mode plan`, then hand it over again. When the user asks to review Empryo's copy in Muse, run the Muse step with that `.empryo/plans/plan-*.md` path.
 
 ## Next
 
@@ -92,16 +91,16 @@ End with this block. Run the next skill only when the user picks it. When a call
 
 Fill the Next line when you show the block:
 
-- The review finished with no blocker, Plannotator approved the plan or is not installed, and the Empryo hand-off did not run: Next is `do-work` - build this plan in the current checkout, passing `<absolute artifact path>`.
-- Plannotator dismissed or denied: Next is Review in Plannotator - approve the plan before anyone builds it. Dismiss is not a blocker, so `do-work` stays an Other move.
+- The review finished with no blocker, Muse approved the plan or is not installed, and the Empryo hand-off did not run: Next is `do-work` - build this plan in the current checkout, passing `<absolute artifact path>`.
+- Muse did not approve: Next is Review in Muse - approve the plan before anyone builds it. An unfinished review is not a blocker, so `do-work` stays an Other move.
 - While status is `blocked` or `needs-human`, or `do-doc-review` did not run, do not offer `do-work`. Name the blocker above the block.
 
 Other moves:
 1. `do-brainstorm` - requirements are unclear, if installed
-2. `do-work` - build without approval, passing `<absolute artifact path>`. Only when Plannotator dismissed or denied the plan.
-3. Review in Plannotator - annotate or approve `<artifact>` again. Omit this move when it is already the Next line, or when Plannotator is not installed.
+2. `do-work` - build without approval, passing `<absolute artifact path>`. Only when Muse did not approve the plan.
+3. Review in Muse - annotate or approve `<artifact>` again. Omit this move when it is already the Next line, or when Muse is not installed.
 4. Stop - the artifact is already saved.
 
 Reply with a number, the label, or what you want instead.
 
-Ask with the harness's blocking question tool when it has one, and drop the last line. Otherwise print the block and wait. A pick loads that skill now, in this session. Review in Plannotator runs the Plannotator step in Approve.
+Ask with the harness's blocking question tool when it has one, and drop the last line. Otherwise print the block and wait. A pick loads that skill now, in this session. Review in Muse runs the Muse step in Approve.

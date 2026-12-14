@@ -37,9 +37,9 @@ The command that runs LFG end to end without menus. It stops only for decisions 
 
 The step where you review a plan before any code is written. You approve it, or annotate it and send it back for revision. `/do-it` skips this step. See [plan](../loop/plan.md).
 
-## Plannotator
+## Muse
 
-An optional tool where you review and annotate a plan or an HTML file. Skills open it when it is installed.
+An optional skill, `do-muse` ([edheltzel/Muse](https://github.com/edheltzel/Muse)), that turns a plan or requirements doc into an interactive review page. You comment, request revision, or approve it there. Skills offer it when it is installed.
 
 ## Empryo
 

@@ -63,11 +63,11 @@ Next: `do-plan` - turn these requirements into an implementation plan, passing `
 
 Other moves:
 1. `do-redteam` - pressure-test the idea, if installed
-2. Review in Plannotator - annotate or approve `<artifact>` first. (Only when the artifact is a file and Plannotator is installed.)
+2. Review in Muse - annotate or approve `<artifact>` first. (Only when the artifact is a file and Muse is installed.)
 3. Stop - the artifact is already saved.
 
 Reply with a number, the label, or what you want instead.
 
 Ask with the harness's blocking question tool when it has one, and drop the last line. Otherwise print the block and wait. A pick loads that skill now, in this session.
 
-Review in Plannotator: if a `plannotator` tool exists, call it with `{action: "annotate", target: <path>, gate: true}`, end the turn, and wait for the feedback message. Otherwise run `plannotator annotate <path> --gate --json` with a long or no timeout (it blocks until the user acts). `approved`: offer the Next rung. `annotated`: revise from the feedback, then offer review again. `dismissed`: show the block again.
+Review in Muse: load the `do-muse` skill from https://github.com/edheltzel/Muse and run its `/generate-visual-plan <path>` workflow, which writes `.agents/visual-plans/<slug>/` and serves its review page. End the turn and wait for the user to finish the review, then read `plan-state.json` in that folder. `approved`: offer the Next rung. `needs_revision`: revise `<path>` from `comments.json`, then offer review again. Any other status: show the block again.
