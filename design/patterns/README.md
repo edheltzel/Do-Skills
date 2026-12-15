@@ -35,14 +35,14 @@ Shared building blocks for every project website. Plain CSS first, so the same c
 
 ## Document pages
 
-Docs pages and Muse use the document components. Load `document.css` after `patterns.css` (the Tailwind entry already does). Render on the server: React with `renderToStaticMarkup` or as server components, Astro as usual. For tabs, load `tabs.js` as a deferred classic script, not a module. A module script is blocked when the page is opened from `file://`. The script is wrapped in a function, so it adds no globals and is safe to load twice.
+Docs pages use the document components. Load `document.css` after `patterns.css` (the Tailwind entry already does). Render on the server: React with `renderToStaticMarkup` or as server components, Astro as usual. For tabs, load `tabs.js` as a deferred classic script, not a module. A module script is blocked when the page is opened from `file://`. The script is wrapped in a function, so it adds no globals and is safe to load twice.
 
 - Next.js and Astro: neither publishes `src/design`, so copy `tabs.js` into `public/design/patterns/` (or bundle it) and use the hosted URL: `<script defer src="/design/patterns/tabs.js"></script>`.
 - Plain HTML opened from `file://`: use a path relative to the page, such as `<script defer src="design/patterns/tabs.js"></script>`. A root path like `/design/patterns/tabs.js` resolves to the filesystem root and loads nothing.
 
 With MDX, render the compiled content as `<Content components={{ Callout, Figure, Table, Code, Diff, Tabs, Tab, Steps, Step, FileTree, Stats, Stat }} />`, importing them from `react/document.tsx`.
 
-Every block root carries `id`, `data-block-id` and `data-block`. Without an `id` prop the id is a hash of the block kind and its own text props, built by `blockSeed` in `document.ts` so React and Astro give the same id. A callout hashes only its tone and title; body content is never hashed. Two untitled callouts with the same tone therefore collide: call `assertUniqueBlockIds(html)` on rendered pages in development and tests, and it throws and asks for an explicit id. Muse always passes explicit ids. A figure with `number` sets the counter, so later figures continue from it.
+Every block root carries `id`, `data-block-id` and `data-block`. Without an `id` prop the id is a hash of the block kind and its own text props, built by `blockSeed` in `document.ts` so React and Astro give the same id. A callout hashes only its tone and title; body content is never hashed. Two untitled callouts with the same tone therefore collide: call `assertUniqueBlockIds(html)` on rendered pages in development and tests, and it throws and asks for an explicit id. A figure with `number` sets the counter, so later figures continue from it.
 
 ## Re-skin a project
 
