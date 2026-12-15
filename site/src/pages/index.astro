@@ -20,6 +20,14 @@ import {
   starts,
   steps,
 } from '../site.js';
+import SiteHeader from '../../../design/patterns/astro/SiteHeader.astro';
+import Hero from '../../../design/patterns/astro/Hero.astro';
+import Section from '../../../design/patterns/astro/Section.astro';
+import Cells from '../../../design/patterns/astro/Cells.astro';
+import Closing from '../../../design/patterns/astro/Closing.astro';
+import SiteFooter from '../../../design/patterns/astro/SiteFooter.astro';
+import '../../../design/patterns/tokens.css';
+import '../../../design/patterns/patterns.css';
 import '../styles/landing.css';
 
 export const prerender = true;
@@ -59,106 +67,75 @@ const pad = (n: number) => String(n).padStart(2, '0');
     })}
   />
   <script slot="head" type="application/ld+json" set:html={jsonLd(installHowTo(siteUrl))} />
-  <div class="cb">
-    <a class="skip" href="#content">Skip to content</a>
-    <main id="content">
-      <div class="stage" id="stage">
-        <header class="top">
-          <a class="word" href="/"><i></i>{siteName}</a>
-          <nav class="mono" aria-label="Primary">
-            <a href={docsHref}>Docs</a>
-            <a href={repo}>GitHub</a>
-            <ThemeToggle />
-          </nav>
-        </header>
-        <div class="copy" id="install">
-          <h1>Agent skills<br /><span class="l2">for Claude Code,</span><br /><span class="l3">Codex and Cursor.</span></h1>
-          <p class="sub">A curated set of agent skills: a loop from idea to pull request, plus stack skills you add per project. Install the global set once with <code>npx skills</code>.</p>
-          <p class="sub what">A skill is an instruction file your coding agent follows. You need an agent harness such as Claude Code, Codex or Pi, plus Node.js 22+.</p>
-          <p class="count">Do Skills ships {counts.skills} agent skills: {counts.global} global skills installed once per machine, and {counts.project} project skills installed per stack.</p>
-          <div class="console">
-            <div class="crow"><span class="lab"><b>1</b> Once per machine <em>global</em></span><Cmd command={installCommand} /></div>
-            <div class="crow"><span class="lab"><b>2</b> Inside each project <em>per stack</em></span><Cmd command={projectCommand} /><p class="hint">Example: swap <code>&lt;group&gt;</code> for <code>frontend</code>, so the path ends in <code>…/skills/project/frontend</code>. Read a skill before you install it.</p></div>
-          </div>
-          <div class="cta"><a class="btn" href={installHref}>Read the install guide</a><a class="ghost" href={repo}>GitHub</a></div>
-        </div>
-        <FactoryHero counts={counts.byGroup} />
-        <div class="foot ledger">
-          <dl>
-            <div><dt>Skills</dt><dd>{counts.skills}</dd></div>
-            <div><dt>Global</dt><dd>{counts.global}</dd></div>
-            <div><dt>Project</dt><dd>{counts.project}</dd></div>
-            <div><dt>Groups</dt><dd>{counts.groups}</dd></div>
-          </dl>
-        </div>
+  <a class="skip" href="#content">Skip to content</a>
+  <SiteHeader nav={[
+    { href: '#how', label: 'How it works' },
+    { href: '#install', label: 'Install' },
+    { href: '#loop', label: 'Workflow' },
+    { href: '#safe', label: 'Before you run' },
+  ]}>
+    <a slot="brand" class="wordmark" href="/"><i></i>{siteName}</a>
+    <Fragment slot="actions"><ThemeToggle /><a class="btn-primary" href={docsHref}>Docs</a></Fragment>
+  </SiteHeader>
+  <main id="content">
+    <Hero eyebrow={`${counts.skills} skills / ${counts.groups} groups`}>
+      <Fragment slot="title">Agent skills<br />for your repo</Fragment>
+      <Fragment slot="lede">Give Claude Code, Codex or Cursor a set of instructions for each step from idea to pull request. Install the global skills once, then pick the ones your project needs.</Fragment>
+      <Fragment slot="cta"><a class="btn-primary btn-lg" href="#install">Get started</a><a class="btn btn-lg" href="#how">How it works</a></Fragment>
+      <FactoryHero slot="art" counts={counts.byGroup} />
+    </Hero>
+    <Section n="01" id="how" title="How it works" lede="A skill is a file of instructions your agent reads when you need it. Start with one small change.">
+      <Cells items={[
+        { title: 'Choose a skill', body: 'Read its SKILL.md to see when it runs and which tools it uses.' },
+        { title: 'Install it', body: 'Use the global command for everyday tasks or add a group to one repository.' },
+        { title: 'Describe the change', body: 'Run /do-it with a request. Review the plan before your agent edits files.' },
+        { title: 'Check the result', body: 'Read the diff and test results. Decide whether to open a pull request.' },
+      ]} />
+    </Section>
+    <Section n="02" id="install" title="Install skills" lede="Use Node.js 22 or later and an agent that supports skills. Run the second command inside your project.">
+      <div class="console panel">
+        <div class="crow"><span class="lab"><b>1</b> Once per machine <em>global</em></span><Cmd command={installCommand} /></div>
+        <div class="crow"><span class="lab"><b>2</b> Inside each project <em>per stack</em></span><Cmd command={projectCommand} /><p class="hint">Example: swap <code>&lt;group&gt;</code> for <code>frontend</code>, so the path ends in <code>…/skills/project/frontend</code>. Read a skill before you install it.</p></div>
       </div>
-      <div class="wrap">
-        <section id="how" aria-labelledby="how-title">
-          <div class="lhead">
-            <h2 id="how-title">Idea to pull request. <span>Six steps, in order.</span></h2>
-            <p class="lead">LFG takes a change from an idea to an open pull request. Run each step yourself, or let <code>/do-it</code> take a request through plan, work, and commit, then watch the pull request through CI and review. Every step ends by naming the next one.</p>
-          </div>
-          <div class="flow">
-            <div class="phases" aria-hidden="true"><span style="grid-column:span 2">Shape</span><span style="grid-column:span 3">Build</span><span style="grid-column:span 1">Ship</span></div>
-            <ol class="track">
-              {steps.map((s, i) => (
-                <li class="fs" style={`--i:${i}`}>
-                  <span class="node" aria-hidden="true">{pad(i + 1)}</span>
-                  <article class="fc">
-                    <span class="fic" aria-hidden="true">
-                      <img class="icd" src={`/loop/icon-${pad(i + 1)}-d.png`} alt="" width="26" height="26" />
-                      <img class="icl" src={`/loop/icon-${pad(i + 1)}-l.png`} alt="" width="26" height="26" />
-                    </span>
-                    <div class="fb">
-                      <span class="ph">{s.phase} · Step {i + 1} of {steps.length}</span>
-                      <h3><code>{s.name}</code></h3>
-                      <p set:html={s.text} />
-                    </div>
-                  </article>
-                </li>
-              ))}
-            </ol>
-            <div class="doit"><span class="br" aria-hidden="true"></span><p><code>/do-it</code> runs plan, work, and commit for you, then watches the pull request until it is ready to merge.</p><span class="pr">Open pull request</span></div>
-          </div>
-        </section>
-        <section id="safe" aria-labelledby="scope-title">
-          <h2 id="scope-title">Install once, <span>then add stacks.</span></h2>
-          <div class="pair">
-            <article class="sc tilt">
-              <header><span class="scl">Global</span><span class="scn">{counts.global}</span></header>
-              <h3>Useful in any repo</h3>
-              <p class="scp">Review, planning, commits, docs. Install once per machine with <code>-g</code>.</p>
-              <p class="grps">{globalGroups.map((g) => <code class="grp">{g}</code>)}</p>
-              <a class="more" href="#install">Copy the command</a>
-            </article>
-            <article class="sc tilt">
-              <header><span class="scl">Project</span><span class="scn">{counts.project}</span></header>
-              <h3>Pay off with one stack or product</h3>
-              <p class="scp">Run from inside the project. Replace <code>&lt;group&gt;</code> with a group name.</p>
-              <p class="grps">{projectGroups.map((g) => <code class="grp">{g}</code>)}</p>
-              <a class="more" href="#install">Copy the command</a>
-            </article>
-          </div>
-        </section>
-        <section aria-labelledby="start-title">
-          <h2 id="start-title">Start here</h2>
-          <div class="shs">
-            {starts.map((s, i) => (
-              <a class="sh tilt" href={s.href}><span class="shn">{pad(i + 1)}</span><b>{s.title}</b><span class="shd">{s.text}</span><i aria-hidden="true">→</i></a>
-            ))}
-          </div>
-        </section>
+      <div class="cells cells--2">
+        {[
+          { label: 'Global', count: counts.global, groups: globalGroups, detail: 'Install once per machine for planning, review and commits.' },
+          { label: 'Project', count: counts.project, groups: projectGroups, detail: 'Pick a group for the tools and languages in this repository.' },
+        ].map(({ label, count, groups, detail }) => (
+          <article class="cell">
+            <div class="cell__top">{count} skills</div>
+            <h3>{label}</h3><p>{detail}</p>
+            <ul class="tags">{groups.map(group => <li class="tag">{group}</li>)}</ul>
+          </article>
+        ))}
       </div>
-    </main>
-    <footer class="base">
-      <span>Do Skills is curated by <a href={aboutHref}>Ed Heltzel</a>. Root license WTFPL; some skills carry their own license, so check a skill&rsquo;s folder before you reuse it. Work in progress. It changes often.</span>
-      <nav aria-label="Footer"><a href={docsHref}>Docs</a><a href={repo}>GitHub</a><a href="https://github.com/edheltzel/Do-Skills/blob/master/LICENSE">License</a></nav>
-    </footer>
-  </div>
+      <a class="btn" href={installHref}>Read the install guide</a>
+    </Section>
+    <Section n="03" id="loop" title="Idea to pull request" lede="Run the six steps yourself, or use /do-it to plan, work, commit and watch the pull request through review.">
+      <ol class="rows panel workflow">
+        {steps.map((step, i) => (
+          <li><span class="eyebrow">{pad(i + 1)} / {step.phase}</span><code>{step.name}</code><span set:html={step.text} /></li>
+        ))}
+      </ol>
+    </Section>
+    <Section n="04" id="safe" title="Before you run" lede="Skills can include scripts, not just instructions. Check the files and the permissions they need.">
+      <Cells columns={2} mark="section" items={[
+        { title: 'Read the source', body: 'Check the commands and links in the skill folder before you let an agent run them.' },
+        { title: 'Check the license', body: 'The repository uses the WTFPL. Individual skills may carry their own license.' },
+      ]} />
+      <div class="cells cells--2">
+        {starts.map((s, i) => <a class="cell guide" href={s.href}><span class="cell__top">{pad(i + 1)} <span aria-hidden="true">↗</span></span><h3>{s.title}</h3><p>{s.text}</p></a>)}
+      </div>
+    </Section>
+    <div class="column"><Closing line="Start with one skill."><a class="btn-primary btn-lg" href="#install">Get started</a></Closing></div>
+  </main>
+  <SiteFooter>
+    <a slot="brand" class="wordmark" href="/"><i></i>{siteName}</a>
+    Curated by <a href={aboutHref}>Ed Heltzel</a>. <a href={docsHref}>Docs</a> · <a href={repo}>GitHub</a> · <a href={repo + '/blob/master/LICENSE'}>License</a>
+  </SiteFooter>
 </Base>
 
 <script>
-  import '../scripts/tilt.ts';
   import { playSound } from '../../figures/factory/sound.mjs';
 
   for (const button of document.querySelectorAll<HTMLButtonElement>('.cmd .cp')) {
