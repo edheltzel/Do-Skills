@@ -125,6 +125,20 @@ All in `design/patterns/patterns.css`.
 | Forms | `.input` | Ink border on hover and focus, soft offset shadow on focus. |
 | Backdrop | `.dots`, `.dots-fade` | Hero only. |
 
+Document components live in `patterns/document.css`, with React (`react/document.tsx`) and Astro (`astro/*.astro`) wrappers that render on the server. Their classes start with `doc-`.
+
+| Component | Classes | Rule |
+| --- | --- | --- |
+| Prose | `.doc` | Wraps markdown. Text measure stops at 70ch; blocks use the full column. Resets the figure counter. |
+| Callout | `.doc-callout[data-tone]` | Tones `note`, `tip`, `warn`, `stop`. The tone word is printed, so colour is never the only signal. |
+| Figure | `.doc-figure` | Caption below, "Figure N" from a counter or a set number. |
+| Table | `.doc-table` around `.table` | Scrolls sideways inside a focusable, labelled region. Numbers align right. |
+| Code and diff | `.doc-code`, `.doc-diff` | File name and language on top. Highlighted lines use `mark`; diff lines use `ins` and `del`. No syntax colours. |
+| Tabs | `poncho-tabs.doc-tabs`, `.doc-tab` | Without JS every panel shows with its label. `patterns/tabs.js` turns them into a tablist. |
+| Steps | `.doc-steps`, `.doc-step[data-status]` | Numbered boxes joined by a line. Done is filled, current has the accent shadow, status is printed. |
+| File tree | `.doc-tree` | Nested lists with guide lines. Folders end in a slash. |
+| Stats | `.doc-stats`, `.doc-stat` | Mono values in ink-lined cells. |
+
 ## 7. Motion and sound
 
 - **Interface**: 140ms for buttons and inputs, 180ms for panels and entering bars, 420ms with `--ease-snap` for items arriving, 600ms for data bars. Always `--ease-out` unless stated.
@@ -140,6 +154,8 @@ All in `design/patterns/patterns.css`.
 - Focus ring: 1.5px ink outline, 3px offset, never removed.
 - Hero art has one `aria-label` that describes what it shows; decorative layers are `aria-hidden`.
 - Sections are labelled by their heading id.
+- Every document block root has an `id` equal to its `data-block-id` and a `data-block` kind. Pass an explicit `id` when a link or review comment must survive edits to the text.
+- Document blocks work without JavaScript. Run axe on the page in light and dark, with and without `tabs.js`.
 - Before shipping a page: screenshots at 375, 768 and 1280 wide in light and dark, plus reduced motion; no overflowing text; no overlapping boxes. Mail Clerk does this with Playwright in `tests/e2e/layout.spec.ts`.
 
 ## 9. Skin: Do Skills
