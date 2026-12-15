@@ -125,7 +125,7 @@ All in `design/patterns/patterns.css`.
 | Forms | `.input` | Ink border on hover and focus, soft offset shadow on focus. |
 | Backdrop | `.dots`, `.dots-fade` | Hero only. |
 
-Document components live in `patterns/document.css`, with React (`react/document.tsx`) and Astro (`astro/*.astro`) wrappers that render on the server. Their classes start with `doc-`.
+Document components live in `design/patterns/document.css`, with React (`react/document.tsx`) and Astro (`astro/*.astro`) wrappers that render on the server. Their classes start with `doc-`.
 
 | Component | Classes | Rule |
 | --- | --- | --- |
@@ -134,7 +134,7 @@ Document components live in `patterns/document.css`, with React (`react/document
 | Figure | `.doc-figure` | Caption below, "Figure N" from a counter or a set number. |
 | Table | `.doc-table` around `.table` | Scrolls sideways inside a focusable, labelled region. Numbers align right. |
 | Code and diff | `.doc-code`, `.doc-diff` | File name and language on top. Highlighted lines use `mark`; diff lines use `ins` and `del`. No syntax colours. |
-| Tabs | `poncho-tabs.doc-tabs`, `.doc-tab` | Without JS every panel shows with its label. `patterns/tabs.js` turns them into a tablist. |
+| Tabs | `poncho-tabs.doc-tabs`, `.doc-tab` | Without JS every panel shows with its label. `design/patterns/tabs.js` turns them into a tablist. |
 | Steps | `.doc-steps`, `.doc-step[data-status]` | Numbered boxes joined by a line. Done is filled, current has the accent shadow, status is printed. |
 | File tree | `.doc-tree` | Nested lists with guide lines. Folders end in a slash. |
 | Stats | `.doc-stats`, `.doc-stat` | Mono values in ink-lined cells. |

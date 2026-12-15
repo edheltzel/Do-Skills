@@ -1,0 +1,10 @@
+---
+import type { StatProps } from '../document';
+type Props = StatProps;
+const { label, value, delta } = Astro.props;
+---
+<div class="doc-stat">
+  <dt>{label}</dt>
+  <dd class="doc-stat__value">{value}</dd>
+  {delta ? <dd class="doc-stat__delta">{delta}</dd> : null}
+</div>
