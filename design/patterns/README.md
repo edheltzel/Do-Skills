@@ -47,7 +47,3 @@ Every block root carries `id`, `data-block-id` and `data-block`. Without an `id`
 ## Re-skin a project
 
 Change values in `tokens.css` only: the paper and ink pair, `--accent`, and the two font variables. Keep the token names. Never edit `patterns.css` per project; a pattern that needs to change, changes here for everyone.
-
-## Mail Clerk itself
-
-Mail Clerk still runs on `src/app/globals.css`, which these files were extracted from. It has not been switched to import this library yet.

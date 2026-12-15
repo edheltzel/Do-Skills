@@ -2,7 +2,7 @@
 
 One system for every project website. It is written in layers so a project can take all of it and change one layer: the Skin. Rendered reference: [`design/index.html`](design/index.html). Code: [`design/patterns`](design/patterns/README.md). Prompt to apply it to another project: [`design/PROMPT.md`](design/PROMPT.md).
 
-Extracted from Mail Clerk (`src/app/globals.css`, `src/app/page.tsx`, `src/components/landing`) on 2026-12-13. The reference copy for all projects now lives in `~/Developer/Raincoat`; this file is Mail Clerk's adopted copy.
+Extracted from Mail Clerk (`src/app/globals.css`, `src/app/page.tsx`, `src/components/landing`) on 2026-12-13. The reference copy for all projects is Poncho (`~/Developer/RDMLabs/Raincoat`); this file is Do Skills' adopted copy.
 
 ## How to compose
 
@@ -156,7 +156,7 @@ Document components live in `design/patterns/document.css`, with React (`react/d
 - Sections are labelled by their heading id.
 - Every document block root has an `id` equal to its `data-block-id` and a `data-block` kind. Pass an explicit `id` when a link or review comment must survive edits to the text.
 - Document blocks work without JavaScript. Run axe on the page in light and dark, with and without `tabs.js`.
-- Before shipping a page: screenshots at 375, 768 and 1280 wide in light and dark, plus reduced motion; no overflowing text; no overlapping boxes. Mail Clerk does this with Playwright in `tests/e2e/layout.spec.ts`.
+- Before shipping a page: screenshots at 375, 768 and 1280 wide in light and dark, plus reduced motion; no overflowing text; no overlapping boxes.
 
 ## 9. Skin: Do Skills
 
