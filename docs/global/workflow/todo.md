@@ -21,7 +21,7 @@ npx skills update do-todo
 
 ## What it does
 
-`do-todo` keeps your tasks in plain todo.txt files through the `tuxedo` command line. Each repo has its own `todo.txt`, and a global `~/todo.txt` holds personal tasks plus one route line per project that points at its list. The agent names both files on every command, so a stray environment variable cannot send a write to the wrong list. At the end of a turn that changes the work, the agent adds, completes, blocks or rewrites the matching task itself.
+`do-todo` keeps your tasks in plain todo.txt files through the `tuxedo` command line. Each repo has its own `todo.txt`, and a global `~/todo.txt` holds personal tasks plus one route line per project that points at its list. The agent runs each command from the list's folder and names both `todo.txt` and `done.txt` with absolute paths. At the end of a turn that changes the work, the agent adds, completes, blocks or rewrites the matching task itself.
 
 It also tracks dependencies between tasks with `id:` and `dep:` tags, holds with `@waiting`, and which tasks are ready to start.
 

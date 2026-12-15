@@ -31,7 +31,7 @@ Read only, before any change:
 
 ## 2. todo.txt
 
-Follow `do-todo`. Every command names both files, quoted and absolute: `TODO_FILE="<root>/todo.txt" DONE_FILE="<root>/done.txt" tuxedo --json ...`. Re-list before each mutation, because task numbers shift.
+Follow `do-todo`. Every command names both files, quoted and absolute: `env -C "<dir>" TODO_FILE="<dir>/todo.txt" DONE_FILE="<dir>/done.txt" tuxedo --json ...`. Re-list before each mutation, because task numbers shift.
 
 Close an open task only when the evidence shows the outcome the task asks for, not just a mention of it:
 

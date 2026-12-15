@@ -7,13 +7,13 @@ description: Manage tasks through the tuxedo CLI - a todo.txt per project repo, 
 
 Use **tuxedo only**. Do not use `todo.sh`: its line numbering differs from tuxedo's, so mixing them hits the wrong tasks.
 
-Never rely on tuxedo's own file lookup (`$TODO_FILE` > `$TODO_DIR/todo.txt` > `./todo.txt` > temp **sample**): an exported `TODO_FILE` beats `TODO_DIR` and silently redirects writes, and an exported `DONE_FILE` redirects `archive`. Pick the list by routing (below), then name both files on every command, reads included, with absolute paths:
+Since tuxedo 2026.12.1, an existing `./todo.txt` or one found via `--search-up` or `search_parent_dirs = true` takes precedence over `TODO_FILE`, `TODO_DIR` and `DONE_FILE`. Run every command, including reads, from the chosen list's folder and name both files with absolute paths:
 
 ```
-TODO_FILE=<dir>/todo.txt DONE_FILE=<dir>/done.txt tuxedo --json ...
+env -C "<dir>" TODO_FILE="<dir>/todo.txt" DONE_FILE="<dir>/done.txt" tuxedo --json ...
 ```
 
-`<dir>` is the repo root or `$HOME` (use `$HOME`, not `~`; works in fish and bash). Commands below omit the prefix.
+`<dir>` is the repo root or `$HOME` (use `$HOME`, not `~`; works in fish and bash). Commands below show only what replaces `...`. This form is for lists named `todo.txt`. For a differently named list file the user gives you, read the exact file and its sibling `done.txt` directly; `env -C` into its folder would read that folder's `todo.txt` instead.
 
 Agents: use the CLI with `--json`, never the TUI. A running TUI reloads external changes within ~250 ms.
 
@@ -30,7 +30,8 @@ tuxedo opens one file per run, has no daemon, and never merges files. So the lis
 
   A route is a pointer, not a task: `@route`, the project tag, and `todo:<absolute path>`. Never copy a project's tasks into the global list.
 - **Which file**: inside a repo, its local list. Outside a repo, or for a personal or cross-project task, the global list.
-- **New project**: the first `add` creates `<repo root>/todo.txt`; in the same turn, add its route to the global list if `ls @route` on the global list lacks one for that `todo:` path. A repo that already has a `todo.txt` but no route gets a route; its lines stay where they are.
+- When the user names another project, follow its route in the global list and run from the project list's folder.
+- **New project**: before the first `add`, run `touch "<dir>/todo.txt" "<dir>/done.txt"` to prevent parent lookup. In the same turn, add its route to the global list if `ls @route` on the global list lacks one for that `todo:` path. A repo that already has a `todo.txt` but no route gets a route; its lines stay where they are.
 - **Project finished or parked**: `do N` on its route. Its local list stays as history.
 - **`dep:` across lists**: look up the `id:` in the global list first, then in each routed list and its `done.txt`.
 - Do not write agent tasks to `inbox.txt`: only a running TUI drains it, and plain appends do not take its lock.
@@ -77,12 +78,12 @@ tuxedo keeps these tags through `pri`, `app`, `do`, and `archive`, but does not 
 
 - tuxedo `n` = position among **non-blank** lines, not raw file line. Any tuxedo write deletes blank lines.
 - Numbers shift after `del`, `do` on a `rec:` task (inserts a line), `archive`, and any external edit.
-- Always: `tuxedo ls --json`, find the task by `raw`, mutate by its `n`, re-list before the next mutation.
+- Always: `ls`, find the task by `raw`, mutate by its `n`, re-list before the next mutation.
 - Several numbers in one `do`/`depri`/`del` are resolved against the pre-command list (safe). `pri` takes exactly one `N X`; `del N TERM` removes TERM from task N, so `del 1 2` on a task with `2` in it is ambiguous - delete one at a time.
 
 ## CLI
 
-`tuxedo [-f] [--json] CMD ...` (flags may precede CMD).
+`[-f] CMD ...` (flags may precede CMD).
 
 | Command | Args | Notes |
 | --- | --- | --- |
@@ -95,7 +96,7 @@ tuxedo keeps these tags through `pri`, `app`, `do`, and `archive`, but does not 
 | `archive` | | moves `x` lines to `done.txt` |
 | `ls`/`list`, `lsa`/`listall`, `lsp`/`listpri [X]`, `lsprj`, `lsc` | `[TERM...]` | TERM = `+proj`, `@ctx`, or text; `-TERM` is an error (exit 2) |
 
-Natural-language add: `tuxedo add "Pay rent monthly on the first, project home"` -> `2026-10-09 Pay rent +home due:2026-11-01 rec:+1m`. Text already containing `due:`/`rec:`/`t:` is kept literal. Vocab: today/tomorrow/weekdays/`april 15`/`in 3 days`; daily/weekly/`every other friday`/`every business day`; `show 3 days before due` -> `t:-3d`; `project X`/`context Y`; `high|medium|low priority` -> A/B/C.
+Natural-language add: `add "Pay rent monthly on the first, project home"` -> `2026-10-09 Pay rent +home due:2026-11-01 rec:+1m`. Text already containing `due:`/`rec:`/`t:` is kept literal. Vocab: today/tomorrow/weekdays/`april 15`/`in 3 days`; daily/weekly/`every other friday`/`every business day`; `show 3 days before due` -> `t:-3d`; `project X`/`context Y`; `high|medium|low priority` -> A/B/C.
 
 ### `--json` shapes (they differ per command)
 
