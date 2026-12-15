@@ -13,7 +13,7 @@ Since tuxedo 2026.12.1, an existing `./todo.txt` or one found via `--search-up` 
 env -C "<dir>" TODO_FILE="<dir>/todo.txt" DONE_FILE="<dir>/done.txt" tuxedo --json ...
 ```
 
-`<dir>` is the repo root or `$HOME` (use `$HOME`, not `~`; works in fish and bash). Commands below show only what replaces `...`.
+`<dir>` is the repo root or `$HOME` (use `$HOME`, not `~`; works in fish and bash). Commands below show only what replaces `...`. This form is for lists named `todo.txt`. For a differently named list file the user gives you, read the exact file and its sibling `done.txt` directly; `env -C` into its folder would read that folder's `todo.txt` instead.
 
 Agents: use the CLI with `--json`, never the TUI. A running TUI reloads external changes within ~250 ms.
 
