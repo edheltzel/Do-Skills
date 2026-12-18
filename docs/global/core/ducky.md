@@ -33,7 +33,7 @@ Use `/do-ducky` in Claude Code or Cursor, `$do-ducky` in Codex, or `/skill:do-du
 
 ## When to reach for it
 
-Use Ducky when you want to talk through a bug or clarify an idea before making a change.
+Your agent can select `do-ducky` automatically when you ask to talk through a bug or clarify an idea before making a change. To start Ducky yourself, use the command for your agent above.
 
 ## Where it fits
 
