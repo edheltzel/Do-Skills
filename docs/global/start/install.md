@@ -26,15 +26,17 @@ node -v
 
 ## Start small
 
-Install one skill to check your setup:
+[Ducky](../core/ducky.md) helps you talk through a bug before you edit code. Read its [instructions](https://github.com/edheltzel/Do-Skills/blob/master/skills/global/core/do-ducky/SKILL.md), then run this in your project:
 
 ```bash
-npx skills add edheltzel/Do-Skills --skill=do-it
+npx skills add edheltzel/Do-Skills --skill=do-ducky
 ```
 
-Then open your agent in a project and type `/do-it`. If the agent knows the command, the install worked.
+Open your agent in the same project and try:
 
-`do-it` runs the whole idea-to-PR loop, and it calls other skills such as `do-plan` along the way. It stops when one is missing. For your first real run, install the global set (see below) and use a GitHub-backed project where you can push a branch and open a pull request, with the GitHub CLI (`gh`) installed and signed in. Then give it a concrete change, for example `/do-it add a dark mode toggle`. Read [LFG](../loop/it.md) to see what it does and when it stops.
+`/do-ducky My test passes locally but fails in CI. Help me think it through.`
+
+Ducky will ask about the failure. Share the test output and what you expected to happen.
 
 ## Global or project
 
@@ -51,6 +53,8 @@ Every global skill, once per machine:
 npx skills add edheltzel/Do-Skills/skills/global -g
 ```
 
+For the full [idea-to-PR workflow](../loop/it.md), install the global set so `/do-it` can call skills such as `do-plan`. Sign in to the GitHub CLI (`gh`) and choose a repository where you can push a branch and open a pull request. Try `/do-it add a dark mode toggle`.
+
 One stack, from inside a project. For a frontend project, add the shared TypeScript group too:
 
 ```bash
@@ -64,13 +68,17 @@ To install one skill by name, use its exact listed name:
 npx skills add edheltzel/Do-Skills --skill=do-commit
 ```
 
+## Managing a set with GAP
+
+If you use the same skills on several machines, include them in your [GAP](./glossary.md#gap) distro. You can also pick individual skills by name with `gap add`. The [catalog](https://github.com/edheltzel/Do-Skills/blob/master/gap-utility.toml) lists the names GAP recognizes.
+
 ## Choose your agent
 
 Use `-a` to pick which agents get the skill. Repeat it for more than one:
 
 ```bash
-npx skills add edheltzel/Do-Skills --skill=do-it -a claude-code
-npx skills add edheltzel/Do-Skills --skill=do-it -a claude-code -a pi
+npx skills add edheltzel/Do-Skills --skill=do-ducky -a claude-code
+npx skills add edheltzel/Do-Skills --skill=do-ducky -a claude-code -a pi
 ```
 
 Without `-a`, the installer uses your last selection, or the agents it detects.
@@ -83,15 +91,15 @@ List what is installed:
 npx skills list
 ```
 
-Then type `/do-it` in your agent. If the agent knows the command, the skill is installed.
+If you tried the example above, look for `do-ducky` in the list. In your agent, `/do-ducky` should start a conversation about the bug.
 
 ## Update
 
 ```bash
-npx skills update do-it
+npx skills update do-ducky
 ```
 
-Replace `do-it` with any installed skill name.
+Replace `do-ducky` with any installed skill name.
 
 ## Remove
 

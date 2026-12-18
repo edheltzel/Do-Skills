@@ -9,6 +9,7 @@ import {
   docsHref,
   globalGroups,
   installCommand,
+  starterCommand,
   installHowTo,
   installHref,
   jsonLd,
@@ -80,22 +81,23 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <main id="content">
     <Hero eyebrow={`${counts.skills} skills / ${counts.groups} groups`}>
       <Fragment slot="title">Agent skills<br />for your repo</Fragment>
-      <Fragment slot="lede">Give Claude Code, Codex or Cursor a set of instructions for each step from idea to pull request. Install the global skills once, then pick the ones your project needs.</Fragment>
+      <Fragment slot="lede">Give Claude Code, Codex or Cursor a skill for the task at hand. Talk through a bug, plan a change or review a pull request.</Fragment>
       <Fragment slot="cta"><a class="btn-primary btn-lg" href="#install">Get started</a><a class="btn btn-lg" href="#how">How it works</a></Fragment>
       <FactoryHero slot="art" counts={counts.byGroup} />
     </Hero>
-    <Section n="01" id="how" title="How it works" lede="A skill is a file of instructions your agent reads when you need it. Start with one small change.">
+    <Section n="01" id="how" title="How it works" lede="A skill is a file of instructions your agent reads when you need it. Here’s how Ducky helps you investigate a failing test.">
       <Cells items={[
-        { title: 'Choose a skill', body: 'Read its SKILL.md to see when it runs and which tools it uses.' },
-        { title: 'Install it', body: 'Use the global command for everyday tasks or add a group to one repository.' },
-        { title: 'Describe the change', body: 'Run /do-it with a request. Review the plan before your agent edits files.' },
-        { title: 'Check the result', body: 'Read the diff and test results. Decide whether to open a pull request.' },
+        { title: 'Read the skill', body: 'Ducky asks questions to help you find the cause before you change any code.' },
+        { title: 'Install Ducky', body: 'Run the single-skill command below in your project, then open your agent there.' },
+        { title: 'Describe the bug', body: '/do-ducky My test passes locally but fails in CI. Help me think it through.' },
+        { title: 'Compare the runs', body: 'Ducky asks what you expected and what happened. Share the failing output from CI.' },
       ]} />
     </Section>
-    <Section n="02" id="install" title="Install skills" lede="Use Node.js 22 or later and an agent that supports skills. Run the second command inside your project.">
+    <Section n="02" id="install" title="Install skills" lede="Choose one command. You’ll need Node.js 22 or later and an agent that supports skills.">
       <div class="console panel">
-        <div class="crow"><span class="lab"><b>1</b> Once per machine <em>global</em></span><Cmd command={installCommand} /></div>
-        <div class="crow"><span class="lab"><b>2</b> Inside each project <em>per stack</em></span><Cmd command={projectCommand} /><p class="hint">Example: swap <code>&lt;group&gt;</code> for <code>frontend</code>, so the path ends in <code>…/skills/project/frontend</code>. Read a skill before you install it.</p></div>
+        <div class="crow"><span class="lab">Try Ducky <em>one skill</em></span><Cmd command={starterCommand} /><p class="hint">Read <a href="/global/core/ducky/">how Ducky works</a> before you install it.</p></div>
+        <div class="crow"><span class="lab">All global skills <em>once per machine</em></span><Cmd command={installCommand} /></div>
+        <div class="crow"><span class="lab">One project group <em>per stack</em></span><Cmd command={projectCommand} /><p class="hint">Example: swap <code>&lt;group&gt;</code> for <code>frontend</code>, so the path ends in <code>…/skills/project/frontend</code>. Read a skill before you install it.</p></div>
       </div>
       <div class="cells cells--2">
         {[
@@ -109,9 +111,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
           </article>
         ))}
       </div>
+      <p>Use the same skills on several machines? <a href={`${installHref}#managing-a-set-with-gap`}>Manage a set with GAP</a>.</p>
       <a class="btn" href={installHref}>Read the install guide</a>
     </Section>
-    <Section n="03" id="loop" title="Idea to pull request" lede="Run the six steps yourself, or use /do-it to plan, work, commit and watch the pull request through review.">
+    <Section n="03" id="loop" title="Idea to pull request" lede="Run the six steps yourself, or install the global set and use /do-it to plan, work, commit and watch the pull request through review.">
       <ol class="rows panel workflow">
         {steps.map((step, i) => (
           <li><span class="eyebrow">{pad(i + 1)} / {step.phase}</span><code>{step.name}</code><span set:html={step.text} /></li>
