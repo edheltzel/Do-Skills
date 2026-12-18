@@ -59,7 +59,7 @@ const widths = [
   { width: 390, maxLines: 2 },
   { width: 768, maxLines: 2 },
   { width: 1280, maxLines: 2 },
-  { width: 1440, maxLines: 2, oneLine: [0] },
+  { width: 1440, maxLines: 2, oneLine: [0, 1] },
 ];
 
 let failed = false;
@@ -120,9 +120,9 @@ for (const { width, maxLines, oneLine = [] } of widths) {
   const docWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   await context.close();
 
-  if (boxes.length !== 2) {
+  if (boxes.length !== 3) {
     failed = true;
-    lines.push(`FAIL ${width}px: expected the two hero install boxes, found ${boxes.length}`);
+    lines.push(`FAIL ${width}px: expected three install commands (starter, global, project), found ${boxes.length}`);
   }
   boxes.forEach((box, i) => {
     if (box.missing) {

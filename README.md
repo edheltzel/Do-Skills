@@ -20,8 +20,8 @@ Works with Claude Code, Codex, Cursor, Pi, and Empryo. Needs Node.js 22+. Browse
 
 ## New here?
 
-1. Install one skill to check your setup: `npx skills add edheltzel/Do-Skills --skill=do-it`
-2. Run `/do-it` in your agent. For a full first run, install the global set (see Installation) so `do-it` finds the skills it calls.
+1. Install [Ducky](./docs/global/core/ducky.md) in your project: `npx skills add edheltzel/Do-Skills --skill=do-ducky`
+2. Open your agent in the same project. Use `/do-ducky` in Claude Code or Cursor, `$do-ducky` in Codex, or `/skill:do-ducky` in Pi. Follow the command with: “My test passes locally but fails in CI. Help me think it through.”
 3. Read the [install guide](./docs/global/start/install.md).
 
 For site development, see [site/README.md](./site/README.md).
@@ -55,8 +55,8 @@ To install for specific agents, add `-a claude-code` or `-a claude-code -a pi`.
 
 Update: `npx skills update <skill>`
 
-[`gap-utility.toml`](./gap-utility.toml) declares the skill names for GAP's
-`gap add` command and distro selection.
+If you use the same skills on several machines, include them in your [GAP](./docs/global/start/glossary.md#gap) distro.
+Pick skills by name with `gap add` using the names in [`gap-utility.toml`](./gap-utility.toml).
 
 ## Available Skills
 

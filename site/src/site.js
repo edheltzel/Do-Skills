@@ -6,6 +6,10 @@ export const siteName = 'Do Skills';
 export const siteDescription =
   'Agent skills for Claude Code, Codex and Cursor: a curated loop from idea to pull request, plus stack skills you add per project. Install with npx skills.';
 
+export const starterCommand = 'npx skills add edheltzel/Do-Skills --skill=do-ducky';
+export const starterInvocation = 'Use /do-ducky in Claude Code or Cursor, $do-ducky in Codex, or /skill:do-ducky in Pi.';
+export const starterPrompt = 'My test passes locally but fails in CI. Help me think it through.';
+
 /** Global install, in the GitHub shorthand the skills CLI accepts. */
 export const installCommand = 'npx skills add edheltzel/Do-Skills/skills/global -g';
 
@@ -53,7 +57,7 @@ export const globalGroups = ['core', 'loop', 'workflow', 'operations', 'content'
 export const projectGroups = ['typescript', 'frontend', 'design', 'backend', 'tooling', 'swift', 'marketing'];
 export const starts = [
   { title: 'Install', text: 'Prerequisites, global vs project, and checking it worked.', href: installHref },
-  { title: 'Start small with /do-it', text: 'Install one skill and run it on a change.', href: '/global/loop/it/' },
+  { title: 'Talk through a bug', text: 'Use Ducky to narrow down a failing test.', href: '/global/core/ducky/' },
   { title: 'Which skills should I install?', text: 'Pick the groups your project needs.', href: docsHref },
   { title: 'Glossary', text: 'LFG, harness, plan approval, cpp and other terms.', href: '/global/start/glossary/' },
 ];
@@ -70,7 +74,7 @@ export function installHowTo(site) {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
     name: 'Install agent skills for Claude Code, Codex and Cursor',
-    description: 'Install the Do Skills agent skills with npx skills: the global set once per machine, then the stack skills each project needs.',
+    description: 'Install one skill with npx skills and try it in your coding agent.',
     url: page,
     tool: [
       { '@type': 'HowToTool', name: 'An agent harness such as Claude Code, Codex, Cursor or Pi' },
@@ -78,9 +82,9 @@ export function installHowTo(site) {
     ],
     step: [
       step(1, 'Check the prerequisites', 'Install and sign in to an agent harness, then run node -v and confirm Node.js 22 or newer.', 'prerequisites'),
-      step(2, 'Install the global skills', `Run ${installCommand} once per machine.`, 'global-or-project'),
-      step(3, 'Add the skills for your stack', `From inside a project, run ${projectCommand} and replace <group> with a group such as frontend.`, 'global-or-project'),
-      step(4, 'Check it worked', 'Run npx skills list, then type /do-it in your agent. If the agent knows the command, the install worked.', 'check-it-worked'),
+      step(2, 'Install Ducky', `From your project, run ${starterCommand}.`, 'start-small'),
+      step(3, 'Try Ducky', `${starterInvocation} Follow the command with: “${starterPrompt}”`, 'start-small'),
+      step(4, 'Check it worked', 'Look for do-ducky in npx skills list and a question about the failing test in your agent.', 'check-it-worked'),
     ],
   };
 }
