@@ -32,9 +32,11 @@ node -v
 npx skills add edheltzel/Do-Skills --skill=do-ducky
 ```
 
-Open your agent in the same project and try:
+Open your agent in the same project. Choose the example for your agent:
 
-`/do-ducky My test passes locally but fails in CI. Help me think it through.`
+- Claude Code or Cursor: `/do-ducky My test passes locally but fails in CI. Help me think it through.`
+- Codex: `$do-ducky My test passes locally but fails in CI. Help me think it through.`
+- Pi: `/skill:do-ducky My test passes locally but fails in CI. Help me think it through.`
 
 Ducky will ask about the failure. Share the test output and what you expected to happen.
 
@@ -53,7 +55,7 @@ Every global skill, once per machine:
 npx skills add edheltzel/Do-Skills/skills/global -g
 ```
 
-For the full [idea-to-PR workflow](../loop/it.md), install the global set so `/do-it` can call skills such as `do-plan`. Sign in to the GitHub CLI (`gh`) and choose a repository where you can push a branch and open a pull request. Try `/do-it add a dark mode toggle`.
+For the full [idea-to-PR workflow](../loop/it.md), install the global set so `do-it` can call skills such as `do-plan`. Sign in to the GitHub CLI (`gh`) and choose a repository where you can push a branch and open a pull request. Use the same command prefix as above with `do-it` instead of `do-ducky`.
 
 One stack, from inside a project. For a frontend project, add the shared TypeScript group too:
 
@@ -91,7 +93,7 @@ List what is installed:
 npx skills list
 ```
 
-If you tried the example above, look for `do-ducky` in the list. In your agent, `/do-ducky` should start a conversation about the bug.
+Look for `do-ducky` in the list. Run [your agent’s example](#start-small) in the same project. Ducky should ask about the failing test.
 
 ## Update
 

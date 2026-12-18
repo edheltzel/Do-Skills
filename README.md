@@ -21,7 +21,7 @@ Works with Claude Code, Codex, Cursor, Pi, and Empryo. Needs Node.js 22+. Browse
 ## New here?
 
 1. Install [Ducky](./docs/global/core/ducky.md) in your project: `npx skills add edheltzel/Do-Skills --skill=do-ducky`
-2. Open your agent there and try `/do-ducky My test passes locally but fails in CI. Help me think it through.`
+2. Open your agent in the same project. Use `/do-ducky` in Claude Code or Cursor, `$do-ducky` in Codex, or `/skill:do-ducky` in Pi. Follow the command with: “My test passes locally but fails in CI. Help me think it through.”
 3. Read the [install guide](./docs/global/start/install.md).
 
 For site development, see [site/README.md](./site/README.md).

@@ -10,6 +10,8 @@ import {
   globalGroups,
   installCommand,
   starterCommand,
+  starterInvocation,
+  starterPrompt,
   installHowTo,
   installHref,
   jsonLd,
@@ -89,8 +91,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <Cells items={[
         { title: 'Read the skill', body: 'Ducky asks questions to help you find the cause before you change any code.' },
         { title: 'Install Ducky', body: 'Run the single-skill command below in your project, then open your agent there.' },
-        { title: 'Describe the bug', body: '/do-ducky My test passes locally but fails in CI. Help me think it through.' },
-        { title: 'Compare the runs', body: 'Ducky asks what you expected and what happened. Share the failing output from CI.' },
+        { title: 'Choose your command', body: starterInvocation },
+        { title: 'Describe the bug', body: `Follow the command with: “${starterPrompt}” Ducky will ask about the failure.` },
       ]} />
     </Section>
     <Section n="02" id="install" title="Install skills" lede="Choose one command. You’ll need Node.js 22 or later and an agent that supports skills.">

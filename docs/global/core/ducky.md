@@ -25,13 +25,15 @@ npx skills update do-ducky
 
 ## Example
 
+Use `/do-ducky` in Claude Code or Cursor, `$do-ducky` in Codex, or `/skill:do-ducky` in Pi. Here’s an example in Claude Code:
+
 ```
 /do-ducky the export works locally but the CSV is empty in staging
 ```
 
 ## When to reach for it
 
-Type `/do-ducky`, or the agent reaches for it automatically when you want to talk a bug or a fuzzy requirement through before any fix.
+Use Ducky when you want to talk through a bug or clarify an idea before making a change.
 
 ## Where it fits
 
