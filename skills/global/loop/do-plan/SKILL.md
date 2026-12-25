@@ -25,7 +25,7 @@ Location: project `AGENTS.md` override for plan paths, else `docs/plans/`. Creat
 
 Two files, same stem. `YYYY-MM-DD-<topic>-plan.md` is the agent version, and `YYYY-MM-DD-<topic>-plan.human.md` is the human version. Local date, short lowercase hyphenated topic. If the path exists, append `-2`, then `-3`. Do not overwrite a requirements file.
 
-The human version follows [plans.md](https://github.com/edheltzel/GAP/blob/master/global/docs/agents/plans.md): a diagram or table first, then goal, now, next, and risks, on one screen. It carries the same steps and status as the agent version and no code, diffs, or long file lists. Update it whenever the agent version changes, including after a review revises the plan.
+The human version follows this shape: a diagram or table first, then goal, now, next, and risks, on one screen. It carries the same steps and status as the agent version and no code, diffs, or long file lists. Update it whenever the agent version changes, including after a review revises the plan.
 
 ```
 # <topic>
@@ -77,7 +77,7 @@ Interactive mode only, after the review finished with no blocker. Caller mode sk
 
 Not installed: continue to Empryo.
 
-**Empryo.** Empryo is active only when the Empryo-only tools `final_response`, `genome_query` and `code_script` are all present (https://github.com/edheltzel/GAP/blob/master/global/docs/agents/harness-detection.md). Not active or unsure: go to Next, as before. `plan` may be a deferred tool that is missing from the visible list: load it with `tool_search("plan")` first, or call it through `run_tool({name: "plan", args: {...}})`. A `describe` lookup only inspects it. Go to Next only when that load fails. Otherwise hand the plan to Empryo plan mode with the `plan` tool:
+**Empryo.** Empryo is active only when the Empryo-only tools `final_response`, `genome_query` and `code_script` are all present. Not active or unsure: go to Next, as before. `plan` may be a deferred tool that is missing from the visible list: load it with `tool_search("plan")` first, or call it through `run_tool({name: "plan", args: {...}})`. A `describe` lookup only inspects it. Go to Next only when that load fails. Otherwise hand the plan to Empryo plan mode with the `plan` tool:
 
 - `title`: the topic. `depth`: `light`. `context`: the Outcome, the absolute plan path, and the line `Build with do-work, passing <absolute plan path>, unit by unit with each Verify.`
 - `steps`: one per unit, in order. `id` is `U1`, `U2`, and so on. `label` is the unit name. `details` holds Change, Done when and Verify. The first step's `details` also start with the do-work line from `context`. `targetFiles` is the unit's Files.
