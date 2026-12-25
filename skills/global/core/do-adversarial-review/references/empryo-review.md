@@ -6,7 +6,7 @@ Inside Empryo, the hunt runs on Empryo's fresh-context reviewer. It matched this
 
 All of these must hold. Otherwise run the in-skill hunt.
 
-- Empryo is the active harness: you're in Empryo only if the Empryo-only tools `final_response`, `genome_query` and `code_script` are all present; if unsure, take the portable path. See https://github.com/edheltzel/GAP/blob/master/global/docs/agents/harness-detection.md.
+- Empryo is the active harness: you're in Empryo only if the Empryo-only tools `final_response`, `genome_query` and `code_script` are all present; if unsure, take the portable path.
 - The change under review is the uncommitted working tree, tracked and untracked. A committed branch, a PR, or a named commit range is not: the reviewer only sees uncommitted git changes.
 - At most 30 changed files: `git status --porcelain --untracked-files=all | wc -l` prints 30 or less. The reviewer stops at 30.
 
