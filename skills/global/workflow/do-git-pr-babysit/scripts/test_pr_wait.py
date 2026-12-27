@@ -75,6 +75,20 @@ class PullfrogReadiness(unittest.TestCase):
                 with self.subTest(spelling):
                     self.assertEqual(script["bot_login"]({"author": {"login": spelling, "__typename": "Bot"}}), bot)
 
+    def test_new_reply_from_a_review_bot_is_an_event(self):
+        for login in ("pullfrog", "coderabbitai"):
+            with self.subTest(login):
+                watcher, _ = self.watcher(run="pending")
+                watcher.baseline = False
+                lines = []
+                watcher.say = lines.append
+                pr = watcher.fetch_pr()
+                pr["comments"]["nodes"] = [{"id": "c1", "author": {"login": login, "__typename": "Bot"},
+                                            "body": "Answer to your question", "url": "comment-url"}]
+                watcher.fetch_pr = lambda: pr
+                watcher.poll()
+                self.assertIn(f"comment from {login}: Answer to your question comment-url", lines)
+
     def test_comment_review_without_approval_check_can_finish(self):
         watcher, _ = self.watcher(states=("COMMENTED",))
         watcher.poll()
