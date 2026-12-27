@@ -13,7 +13,7 @@ HEAD = "a" * 40
 
 
 class PullfrogReadiness(unittest.TestCase):
-    def watcher(self, *, run="pass", approval=None, states=(), required=(), ignored=False):
+    def watcher(self, *, run="pass", approval=None, states=(), required=(), ignored=False, author=("pullfrog", "Bot")):
         stack = ExitStack()
         self.addCleanup(stack.close)
         tmp = stack.enter_context(tempfile.TemporaryDirectory())
@@ -26,8 +26,8 @@ class PullfrogReadiness(unittest.TestCase):
             "state": "OPEN", "headRefOid": HEAD, "baseRefName": "master", "mergeStateStatus": "CLEAN",
             "viewer": "owner", "comments": {"nodes": []}, "reviewThreads": {"nodes": []},
             "reviews": {"nodes": [
-                {"author": {"login": "pullfrog[bot]", "__typename": "Bot"}, "commit": {"oid": HEAD},
-                 "state": state, "body": "Review verdict", "url": "review-url"}
+                {"author": {"login": author[0], "__typename": author[1]}, "commit": {"oid": HEAD},
+                 "id": "review-id", "state": state, "body": "Review verdict", "url": "review-url"}
                 for state in states
             ]},
         }
@@ -53,6 +53,41 @@ class PullfrogReadiness(unittest.TestCase):
     def test_body_only_change_request_stops_readiness(self):
         watcher, _ = self.watcher(states=("CHANGES_REQUESTED", "COMMENTED"))
         self.stopped(watcher, 1, "pullfrog requested changes")
+
+    def test_change_request_is_never_ready_whatever_the_checks_say(self):
+        for checks in ({"run": None}, {"run": "pass"}, {"approval": "pass"}):
+            with self.subTest(checks):
+                watcher, _ = self.watcher(states=("CHANGES_REQUESTED",), **checks)
+                self.stopped(watcher, 1, "pullfrog requested changes")
+
+    def test_person_named_like_the_bot_is_not_its_review(self):
+        watcher, clock = self.watcher(states=("APPROVED",), author=("pullfrog", "User"))
+        watcher.poll()
+        clock.return_value = config["REQUIRED_BOT_WAIT"] + 1
+        self.stopped(watcher, 1, "pullfrog finished without a current-head review")
+
+    def test_review_bots_are_recognized_by_graphql_and_rest_logins(self):
+        for login, bot in {
+            "pullfrog": "pullfrog", "greptile-apps": "greptile",
+            "macroscopeapp": "macroscope", "coderabbitai": "coderabbit",
+        }.items():
+            for spelling in (login, f"{login}[bot]"):
+                with self.subTest(spelling):
+                    self.assertEqual(script["bot_login"]({"author": {"login": spelling, "__typename": "Bot"}}), bot)
+
+    def test_new_reply_from_a_review_bot_is_an_event(self):
+        for login in ("pullfrog", "coderabbitai"):
+            with self.subTest(login):
+                watcher, _ = self.watcher(run="pending")
+                watcher.baseline = False
+                lines = []
+                watcher.say = lines.append
+                pr = watcher.fetch_pr()
+                pr["comments"]["nodes"] = [{"id": "c1", "author": {"login": login, "__typename": "Bot"},
+                                            "body": "Answer to your question", "url": "comment-url"}]
+                watcher.fetch_pr = lambda: pr
+                watcher.poll()
+                self.assertIn(f"comment from {login}: Answer to your question comment-url", lines)
 
     def test_comment_review_without_approval_check_can_finish(self):
         watcher, _ = self.watcher(states=("COMMENTED",))
