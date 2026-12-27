@@ -160,12 +160,19 @@ def gh_lines(args: list[str]) -> list[str]:
 BOT_CHECKS = {"pullfrog": ("pullfrog", "pullfrog-approval")}
 
 
-def bot_login(text: str | None) -> str | None:
-    """Which review bot an author login belongs to. Check names are matched separately."""
-    lowered = (text or "").lower()
-    if lowered == "pullfrog[bot]":
-        return "pullfrog"
-    return next((bot for bot in ("greptile", "macroscope", "coderabbit") if lowered == bot + "[bot]"), None)
+BOT_LOGINS = {
+    "pullfrog": "pullfrog",
+    "greptile-apps": "greptile",
+    "macroscopeapp": "macroscope",
+    "coderabbitai": "coderabbit",
+}
+
+
+def bot_login(node: Json) -> str | None:
+    """Which review bot wrote a comment or review. Check names are matched separately."""
+    login, is_bot = who(node)
+    # GraphQL returns "pullfrog" where REST returns "pullfrog[bot]".
+    return BOT_LOGINS.get(login.lower().removesuffix("[bot]")) if is_bot else None
 
 
 def bot_check(name: str | None) -> str | None:
@@ -468,7 +475,7 @@ class Watcher:
         # People and bots talking. Edits are never events.
         for comment in comments:
             login, is_bot = who(comment)
-            if login in mine or bot_login(login) or (is_bot and any(b in login for b in STATUS_BOTS)):
+            if login in mine or bot_login(comment) or (is_bot and any(b in login for b in STATUS_BOTS)):
                 continue
             self.emit(f"c:{comment['id']}", f"comment from {login}: {snippet(comment['body'])} {comment['url']}")
         for review in reviews:
@@ -511,8 +518,8 @@ class Watcher:
         observed: set[str] = set(latched)
         for bot in GATING_BOTS + ADVISORY_BOTS:
             own_checks = {name: c for name, c in checks.items() if bot_check(name) == bot}
-            summaries = [c for c in comments if bot_login(who(c)[0]) == bot]
-            own_reviews = [r for r in reviews if bot_login(who(r)[0]) == bot]
+            summaries = [c for c in comments if bot_login(c) == bot]
+            own_reviews = [r for r in reviews if bot_login(r) == bot]
             on_head = any((r.get("commit") or {}).get("oid") == head for r in own_reviews)
             live = {name: c for name, c in own_checks.items() if c["bucket"] != "skipping"}
             if bot in GATING_BOTS and bot not in ignored and (live or on_head):
