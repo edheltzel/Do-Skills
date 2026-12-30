@@ -1,7 +1,7 @@
 # Notices
 
 `do-landing-page` and `do-redesign` are original skills in this repository and
-ship under its [license](../../../../LICENSE). They are not MIT-licensed, and
+ship under its [license](../../LICENSE). They are not MIT-licensed, and
 no MIT grant is made for them.
 
 The ideas come from
