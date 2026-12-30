@@ -34,7 +34,7 @@ A gap only the user can close stays in the doc as an open question or a Blocker.
 
 Keep `## todo.txt` immediately above the last line. Add the heading if this is a requirements or plan file and the heading is missing. Do not invent tasks.
 
-Make `Review complete` the last line of the file. If it is already there, leave one copy, still last. Do not put it in a heading.
+Make `Review complete` the last line of the file. If it is already there, leave one copy, still last. Do not put it in a heading. When the file ends with a YAML block of review comments, `Review complete` goes directly above that block.
 
 ## Return
 
@@ -51,11 +51,20 @@ Fill the Next line when you show the block:
 
 Other moves:
 1. The rung you did not put on the Next line, `do-plan` or `do-work`, if installed
-2. Review in Plannotator - annotate or approve `<artifact>` first. (Only when the artifact is a file and Plannotator is installed.)
+2. Review in Muse - annotate or approve `<artifact>` first. (Only when the artifact is a `.md` or `.mdx` file and the `do-muse` skill is installed.)
 3. Stop - the artifact is already saved.
 
 Reply with a number, the label, or what you want instead.
 
 Ask with the harness's blocking question tool when it has one, and drop the last line. Otherwise print the block and wait. A pick loads that skill now, in this session.
 
-Review in Plannotator: if a `plannotator` tool exists, call it with `{action: "annotate", target: <path>, gate: true}`, end the turn, and wait for the feedback message. Otherwise run `plannotator annotate <path> --gate --json` with a long or no timeout (it blocks until the user acts). `approved`: offer the Next rung. `annotated`: revise the doc from the feedback, then offer review again. `dismissed`: show the block again.
+Review in Muse: load the `do-muse` skill and run its `muse open <absolute path> --json`. It opens the file in the browser, saves comments in the same file, and waits for the user. When the shell limits how long a command runs, add `--timeout <seconds>`. The result is `{events, timedOut, nextSequence}`. One result can hold several events, and they are not sent again, so handle all of them before you wait again. After an approval, stop waiting:
+
+- `timedOut: true`, exit code 1: the user is not finished. Continue with `muse watch <absolute path> --json`, with the same timeout.
+- An event with `type: chat.message`: answer with `muse say <absolute path> --message "<text>"`. When the result holds no `review.completed` event, wait again with `muse watch`.
+- A `review.completed` event: act on its `outcome`.
+  - `approved` or `approved_with_notes`: read the notes, leave the file unchanged, and offer the Next rung. The file changed after approval when `shasum -a 256 <absolute path>` differs from `approvalDigest` in the handoff file. Then ask for approval again.
+  - `changes_requested`: handle every item, answer each with `muse reply` or `muse resolve`, run Pass again on the revised doc, run `muse report <absolute path> <sequence> done`, then wait again with `muse watch`.
+  - No `outcome`: the user finished without approving. Show the block again.
+
+Muse keeps comments in a YAML block at the end of the file. Leave that block there. Approval also writes two handoff files, named in `handoff`. Do not commit them. When Pass leaves the doc `blocked` or `needs-human`, report `stopped` instead, name the blocker, and do not offer `do-work`.

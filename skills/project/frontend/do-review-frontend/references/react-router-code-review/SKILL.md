@@ -18,7 +18,7 @@ description: Reviews React Router code for proper data loading, mutations, error
 
 - [ ] Data loaded via `loader` not `useEffect`
 - [ ] Route params accessed type-safely with validation
-- [ ] Using `defer()` for parallel data fetching when appropriate
+- [ ] React Router v6 only: using `defer()` for non-critical data when appropriate. v7 removed `defer()`; there a loader returns the promise itself
 - [ ] Mutations use `<Form>` or `useFetcher` not manual fetch
 - [ ] Actions handle both success and error cases
 - [ ] Error boundaries with `errorElement` on routes

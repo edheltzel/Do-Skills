@@ -115,15 +115,13 @@ function expandSkill(command: string): string {
 }
 ```
 
-- For a visual UI, layout, state comparison, or concept too dense for Mermaid, write one focused HTML file: a diagram, an infographic, or a short slide deck, whichever fits the point. Match the product's colors, type, spacing, and components. Use real labels and data. Support desktop and mobile. Then review that file in Plannotator when it is installed. Otherwise open it.
-
-  If a `plannotator` tool exists, call it with `{action: "annotate", target: <path>, gate: true}`, end the turn, and wait for the feedback message. Otherwise, if `plannotator` is on PATH, run `plannotator annotate <path> --gate --json` with a long or no timeout and wait until the user acts. `approved`: stop. `annotated`: revise the file from the feedback, then review again. `dismissed`: print the path and stop.
-
-  If Plannotator is not installed, open the file:
+- For a visual UI, layout, state comparison, or concept too dense for Mermaid, write one focused HTML file: a diagram, an infographic, or a short slide deck, whichever fits the point. Match the product's colors, type, spacing, and components. Use real labels and data. Support desktop and mobile. Then open it:
 
 ```
 open path/to/show-me-{description}.html
 ```
+
+  When the user should comment on or approve the visual and the `do-muse` skill is installed, make it a Muse page instead: load `do-muse`, write the page with it, and wait with its `muse open <file> --json`. On `changes_requested`, revise and wait again. Without `do-muse`, open the file and ask in chat.
 
 ### guidance
 

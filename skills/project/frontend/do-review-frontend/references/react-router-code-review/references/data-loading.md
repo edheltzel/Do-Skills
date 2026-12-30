@@ -108,7 +108,7 @@ const loader = async ({ params }) => {
   return { user, posts, comments };
 };
 
-// BETTER - Using defer for progressive loading
+// BETTER - Using defer for progressive loading (v6 only; in v7 return the promise itself, without defer)
 import { defer } from "react-router-dom";
 
 const loader = async ({ params }) => {
@@ -294,6 +294,6 @@ const loader = async ({ request }) => {
 1. Is all route data loaded via loaders, not useEffect?
 2. Are route params validated before use?
 3. Are independent data fetches executed in parallel?
-4. Is defer() used for non-critical data?
+4. Is non-critical data deferred: `defer()` in v6, a returned promise in v7?
 5. Do loaders throw proper Response objects on errors?
 6. Are search params parsed with URLSearchParams?
