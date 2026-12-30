@@ -37,7 +37,7 @@ Done when the verdict is delivered, or when you returned blocked. The caller dec
 
 The deliverable is a steelman a proponent would accept, and the strongest counter-argument that beats that steelman, not a strawman. Each is 8 points, 12-16 words a point, ranked by severity, with a remediation for each real weakness. Volume is not a finding. One core flaw beats a pile of nits.
 
-Before the attack, use `do-first-principles`, if installed, to split the argument and class constraints as hard, soft, or assumption. See [Integration](Integration.md) and [Philosophy](Philosophy.md).
+Before the attack, use `do-first-principles`, if installed, to split the argument and class constraints as hard, soft, or assumption. See [Integration](references/Integration.md) and [Philosophy](references/Philosophy.md).
 
 ## Adversarial validation
 

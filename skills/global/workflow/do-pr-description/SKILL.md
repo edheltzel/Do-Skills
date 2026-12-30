@@ -12,7 +12,7 @@ description: >-
 
 # PR description
 
-Every PR body has the same shape, so a reviewer always knows where to look. [template.md](template.md) is the contract. Copy it, fill it, delete its comments.
+Every PR body has the same shape, so a reviewer always knows where to look. [template.md](references/template.md) is the contract. Copy it, fill it, delete its comments.
 
 This skill overrides the body rules of any other skill that writes PR bodies, including "never list changed files". The Files table is required.
 

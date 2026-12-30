@@ -173,9 +173,9 @@ Every generated CLI follows:
 - `workflows/UpgradeTier.md` - Migrate simple → complex
 
 ### Reference Documentation
-- `FrameworkComparison.md` - Manual vs Commander vs oclif (with research)
-- `Patterns.md` - Common CLI patterns
-- `TypescriptPatterns.md` - Type safety patterns (from tsx, vite, bun research)
+- `references/FrameworkComparison.md` - Manual vs Commander vs oclif (with research)
+- `references/Patterns.md` - Common CLI patterns
+- `references/TypescriptPatterns.md` - Type safety patterns (from tsx, vite, bun research)
 
 ---
 
