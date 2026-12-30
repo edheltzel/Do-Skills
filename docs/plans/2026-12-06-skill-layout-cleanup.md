@@ -1,7 +1,7 @@
 # Skill layout and install cleanup
 
 Date: 2026-12-06
-Status: draft, awaiting review
+Status: built on `chore/skill-layout`, approved by Ed 2026-12-29 with the default decisions
 Overview for humans: [2026-12-06-skill-layout-cleanup-overview.md](./2026-12-06-skill-layout-cleanup-overview.md)
 Sources: the layout audit in this tab, and the install UX feedback from the "bobby" tab (7 points, CLI flags checked against `npx skills --help` on 2026-12-06).
 
@@ -152,3 +152,14 @@ Verify: every command in the section runs as written against this repo (init in 
 ## todo.txt
 
 - Phase 0-9 above are tracked as one task each in `todo.txt` with `+doskills id:layout-<n>` and `dep:` on the previous phase where order matters.
+
+## Result (2026-12-29)
+
+Phase 6 had already landed in `df371e4`. The rest follows the defaults, with these differences:
+
+- D6 and Phase 7: "Start small" stays. PR #98 added it on purpose after this plan was written. The other install changes were made.
+- Phase 1: `kit/` in `anatomy` and `template/` in `do-new-mac-app` keep their upstream names, because their scripts and update steps depend on them. CONTRIBUTING.md records the exception.
+- Phase 2: `do-pr-description/template.md`, added after the plan, moved into `references/` too.
+- Phase 4: `do-gtm` and `do-perf` also got the upstream MIT license they lacked. `do-astro` has a SOURCE.md but no license text, because its upstream repository has none.
+- Phase 5: 13 guides linked, 4 deleted (`review-tui`, `react-flow-implementation`, `react-router-v7`, `shadcn-ui`).
+- Phase 8: `npx skills use <local folder>@<name>` does not work, so CONTRIBUTING.md uses `--skill <name>`.
