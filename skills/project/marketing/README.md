@@ -7,7 +7,13 @@ Marketing - do-gtm for go-to-market strategy (positioning, launches, conversion,
 Every skill in this group:
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/marketing
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/marketing -y
+```
+
+See what is in it first, without installing:
+
+```bash
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/marketing --list
 ```
 
 One skill by exact name:

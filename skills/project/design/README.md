@@ -7,7 +7,13 @@ Brand and media design - your own fonts, logos, motion graphics videos, and edit
 Every skill in this group:
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/design
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/design -y
+```
+
+See what is in it first, without installing:
+
+```bash
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/design --list
 ```
 
 One skill by exact name:

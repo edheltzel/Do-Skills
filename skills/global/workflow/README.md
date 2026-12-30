@@ -7,7 +7,13 @@ Shipping and collaboration - commits, PR babysitting, review and triage, GitHub 
 Every skill in this group:
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global/workflow -g
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global/workflow -g -y
+```
+
+See what is in it first, without installing:
+
+```bash
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global/workflow --list
 ```
 
 One skill by exact name:

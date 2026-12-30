@@ -1,6 +1,6 @@
 # Do Skills
 
-Agent skills for Claude Code, Codex, Cursor, and Pi. 87 curated `SKILL.md` workflows for planning, coding, review, GitHub, design, and project stacks. Install the set, or one skill.
+Agent skills for Claude Code, Codex, Cursor, and Pi. 90 curated `SKILL.md` workflows for planning, coding, review, GitHub, design, and project stacks. Install the set, or one skill.
 
 [![skills.sh](https://skills.sh/b/edheltzel/Do-Skills)](https://skills.sh/edheltzel/Do-Skills)
 [![License: WTFPL](https://img.shields.io/badge/license-WTFPL-blue.svg)](./LICENSE)
@@ -24,7 +24,7 @@ Works with Claude Code, Codex, Cursor, Pi, and Empryo. Needs Node.js 22+. Browse
 2. Open your agent in the same project. Use `/do-ducky` in Claude Code or Cursor, `$do-ducky` in Codex, or `/skill:do-ducky` in Pi. Follow the command with: “My test passes locally but fails in CI. Help me think it through.”
 3. Read the [install guide](./docs/global/start/install.md).
 
-For site development, see [site/README.md](./site/README.md).
+Maintaining or adding skills? See [Managing skills](./CONTRIBUTING.md#managing-skills). For site development, see [site/README.md](./site/README.md).
 
 ## Installation
 
@@ -36,11 +36,11 @@ Skills are split by install scope. **Global** skills help in any repo; install t
 
 ```bash
 # every global skill, once per machine
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global -g
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global -g -y
 
 # one stack, from inside a project (TypeScript projects add the shared typescript group)
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/typescript
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/frontend
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/typescript -y
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/frontend -y
 ```
 
 For example, in a React or Astro site, run the two `typescript` and `frontend` commands from the site's root.
@@ -53,7 +53,9 @@ npx skills add edheltzel/Do-Skills --skill=<skill-name>
 
 To install for specific agents, add `-a claude-code` or `-a claude-code -a pi`.
 
-Update: `npx skills update <skill>`
+`-y` skips the questions. Add `--list` instead to see what a group holds without installing it.
+
+Update everything global: `npx skills update -g -y`. Add `--discover` to also get skills added since you installed. Remove one: `npx skills remove <skill>`, with `-g` if it is global.
 
 If you use the same skills on several machines, include them in your [GAP](./docs/global/start/glossary.md#gap) distro.
 Pick skills by name with `gap add` using the names in [`gap-utility.toml`](./gap-utility.toml).

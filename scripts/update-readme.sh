@@ -63,6 +63,13 @@ process.stdout.write(group?.description ?? "");
 ' "$GROUPINGS_FILE" "$(scope_title "$1"): $(group_title "$2")"
 }
 
+# Another group in the same scope that this one relies on.
+group_pairs() {
+    case "$1/$2" in
+        project/frontend) echo "typescript" ;;
+    esac
+}
+
 is_promoted() {
     ! echo "$UNPROMOTED" | grep -qw "$1/$2"
 }
@@ -172,7 +179,11 @@ write_group_readme() {
         [ -n "$blurb" ] && printf '%s\n\n' "$blurb"
         printf '## Installation\n\n'
         printf 'Every skill in this group:\n\n'
-        printf '```bash\nnpx skills add %s/skills/%s/%s%s\n```\n\n' "$REPO_URL" "$scope" "$group" "$([ "$scope" = global ] && echo ' -g')"
+        printf '```bash\nnpx skills add %s/skills/%s/%s%s -y\n```\n\n' "$REPO_URL" "$scope" "$group" "$([ "$scope" = global ] && echo ' -g')"
+        printf 'See what is in it first, without installing:\n\n'
+        printf '```bash\nnpx skills add %s/skills/%s/%s --list\n```\n\n' "$REPO_URL" "$scope" "$group"
+        pairs=$(group_pairs "$scope" "$group")
+        [ -n "$pairs" ] && printf 'Install it together with [%s](../%s/).\n\n' "$(group_title "$pairs")" "$pairs"
         printf 'One skill by exact name:\n\n'
         printf '```bash\nnpx skills add edheltzel/Do-Skills --skill=<skill-name>\n```\n\n'
         if [ "$scope/$group" = project/frontend ]; then
@@ -215,11 +226,11 @@ for scope in $SCOPE_ORDER; do
     {
         printf '# %s Skills\n\n%s\n\n' "$(scope_title "$scope")" "$(scope_blurb "$scope")"
         if [ "$scope" = global ]; then
-            printf '## Installation\n\n```bash\nnpx skills add %s/skills/global -g\n```\n\n' "$REPO_URL"
+            printf '## Installation\n\n```bash\nnpx skills add %s/skills/global -g -y\n```\n\n' "$REPO_URL"
         else
             # Not the whole scope: with no skill at the top, the CLI falls back to a
             # full-depth walk and also picks up SKILL.md files bundled under references/.
-            printf '## Installation\n\nInstall one stack at a time, from inside the project:\n\n```bash\nnpx skills add %s/skills/project/<group>\n```\n\n' "$REPO_URL"
+            printf '## Installation\n\nInstall one stack at a time, from inside the project:\n\n```bash\nnpx skills add %s/skills/project/<group> -y\n```\n\n' "$REPO_URL"
         fi
         printf '## Groups\n\n| Group | Skills | Coverage | Skill names |\n|-------|--------|----------|-------------|\n'
         cat "$scope_rows"

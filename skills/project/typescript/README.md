@@ -7,7 +7,13 @@ Language-wide TypeScript - standards, refactoring, and type-driven design. Insta
 Every skill in this group:
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/typescript
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/typescript -y
+```
+
+See what is in it first, without installing:
+
+```bash
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/typescript --list
 ```
 
 One skill by exact name:

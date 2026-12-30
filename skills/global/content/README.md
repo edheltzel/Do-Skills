@@ -7,7 +7,13 @@ Audience-facing media - illustrations, diagrams, isometric explainer figures, re
 Every skill in this group:
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global/content -g
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global/content -g -y
+```
+
+See what is in it first, without installing:
+
+```bash
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global/content --list
 ```
 
 One skill by exact name:

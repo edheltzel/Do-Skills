@@ -7,7 +7,7 @@ Pay off only when a project uses that stack or product. Install into the project
 Install one stack at a time, from inside the project:
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/<group>
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/<group> -y
 ```
 
 ## Groups

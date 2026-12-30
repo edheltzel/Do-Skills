@@ -7,7 +7,13 @@ The idea-to-PR loop - brainstorm, plan, plan review, work, debug, and the do-it 
 Every skill in this group:
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global/loop -g
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global/loop -g -y
+```
+
+See what is in it first, without installing:
+
+```bash
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global/loop --list
 ```
 
 One skill by exact name:
