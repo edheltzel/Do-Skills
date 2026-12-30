@@ -7,18 +7,18 @@ Apply [writing-principles.md](writing-principles.md) when judging description qu
 ## Arguments
 
 - `output-path` (also `$ARGUMENTS`): file for review results. If omitted, default to `.review-output.md`.
-- `--base <branch>`: base branch for diff comparison (default: `main`)
+- `--base <branch>`: base branch for diff comparison (default: the repository's default branch)
 
 ## Workflow
 
 ### Step 1: Parse Arguments
 
-Extract the output path from `$ARGUMENTS`. If no path is provided, default to `.review-output.md`. Extract `--base` if provided, otherwise default to `main`.
+Extract the output path from `$ARGUMENTS`. If no path is provided, default to `.review-output.md`. Extract `--base` if provided. Otherwise use the output of `git rev-parse --abbrev-ref origin/HEAD`, such as `origin/main`; if that fails, use the branch that `git remote show origin` names as HEAD.
 
 ### Step 2: Identify Changed Skills
 
 ```bash
-git diff --name-only $(git merge-base HEAD <base>)..<HEAD> | grep -E '(SKILL\.md|skills/[^/]+/)'
+git diff --name-only $(git merge-base HEAD <base>)..HEAD | grep -E '(SKILL\.md|skills/[^/]+/)'
 ```
 
 Group changed files by skill directory. Each unique skill directory is a review target. If no skill files changed, write "No skill files changed" to the output path and stop.

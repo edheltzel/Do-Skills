@@ -234,7 +234,7 @@ bun "$SKILL/tools/Reconcile.ts" ... --apply                                     
 bun "$SKILL/tools/Reconcile.ts" --archetype KEY --repo OWNER/REPO                    # label sync only
 ```
 
-Full bootstrap walk-through: [ProjectSetup.md](references/ProjectSetup.md). Tests: `cd Tools && bun test`.
+Full bootstrap walk-through: [ProjectSetup.md](references/ProjectSetup.md). Tests: `cd tools && bun test`.
 
 ## Feedback Agent (overlay)
 
