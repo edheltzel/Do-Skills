@@ -162,6 +162,7 @@ Load each applicable skill below (e.g. load the [rust-code-review](rust-code-rev
 | Serde detected | [serde-code-review](serde-code-review/SKILL.md) |
 | Test files changed | [rust-testing-code-review](rust-testing-code-review/SKILL.md) |
 | Macro definitions in diff | [macros-code-review](macros-code-review/SKILL.md) |
+| New crate, workspace, or `Cargo.toml` layout changes | [rust-project-setup](rust-project-setup/SKILL.md) (a setup guide: use it as the reference for what good looks like) |
 | FFI code detected (extern, repr(C), bindgen) | [ffi-code-review](ffi-code-review/SKILL.md) |
 | Atomics, `UnsafeCell`, `unsafe impl Send/Sync`, `compare_exchange`, `crossbeam`, `arc-swap`, `parking_lot` | [rust-code-review](rust-code-review/SKILL.md) (load `references/concurrency-primitives.md`, `references/memory-ordering.md`, `references/lock-free-patterns.md`) |
 | Concurrency design changes (worker pools, channels, threads-vs-async restructuring) | [rust-code-review](rust-code-review/SKILL.md) (load `references/concurrency-models.md`) |
