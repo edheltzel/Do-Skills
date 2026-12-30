@@ -423,7 +423,7 @@ EXIT CODES:
 
 MORE INFO:
   Documentation: <skill-dir>/SKILL.md
-  Source: <skill-dir>/Tools/Generate.ts
+  Source: <skill-dir>/tools/Generate.ts
 `);
   process.exit(0);
 }
@@ -449,7 +449,7 @@ MORE INFO:
  *   --workflow=<bad-name>   → exit 1 listing valid workflow names.
  */
 function enforceWorkflowDiscipline(parsed: Partial<CLIArgs>): void {
-  const workflowsDir = join(import.meta.dir, "..", "Workflows");
+  const workflowsDir = join(import.meta.dir, "..", "workflows");
   let availableWorkflows: string[] = [];
   try {
     // readdirSync via Bun.readdirSync isn't a thing; use Node fs sync via dynamic

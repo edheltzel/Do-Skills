@@ -18,7 +18,7 @@ Turn what a product actually does into clear reasons to try it, useful paths int
 - Before reading account dashboards or APIs, agree the output contract from the request: authorized sources, permitted fields, excluded categories, audience, and deliverables. Use read-only access and source-side aggregates. Keep credentials in an approved runtime secret mechanism, never exports or public diffs.
 - Apply exclusions to every output, including screenshots, captions, and source appendices. If financial data is excluded, do not capture whole financial dashboards and redact later; select only allowed fields. Account access is not permission to publish its data.
 
-Use the [evidence ledger and audit template](reference/playbooks.md#evidence-and-audit). Freeze an as-of date; preserve concurrent work. Keep private evidence local and redact before sharing.
+Use the [evidence ledger and audit template](references/playbooks.md#evidence-and-audit). Freeze an as-of date; preserve concurrent work. Keep private evidence local and redact before sharing.
 
 ## 2. Choose an audience and a useful next action
 
@@ -41,7 +41,7 @@ Keep a claims register with the exact wording, source, scope, as-of date, owner,
 
 ## 4. Build a connected marketing path
 
-Choose only the channels warranted by the brief. Use the [channel playbooks](reference/playbooks.md#channel-playbooks) for implementation checks.
+Choose only the channels warranted by the brief. Use the [channel playbooks](references/playbooks.md#channel-playbooks) for implementation checks.
 
 - **Owned content:** turn shipped work into a useful announcement, tutorial, or comparison, with proof and a working next action. Prefer a question answered well to many near-duplicate pages.
 - **Search:** match search intent, show useful public content, and verify canonicals, indexing, sitemaps, links, and applicable structured data. No fabricated freshness dates.
@@ -55,7 +55,7 @@ If visual work needs product UI, use `do-design-system` when it is installed. Fo
 
 ## 5. Measure the intended value
 
-Define one qualified activation or business outcome per product before scaling a tactic. Use the [authorized analytics checks](reference/playbooks.md#authorized-account-analytics) and [experiment contract](reference/playbooks.md#measurement-contract).
+Define one qualified activation or business outcome per product before scaling a tactic. Use the [authorized analytics checks](references/playbooks.md#authorized-account-analytics) and [experiment contract](references/playbooks.md#measurement-contract).
 
 - Trace discovery → qualified visit → intended action → product success → retained or paid value. Define denominators, eligibility, attribution window, exclusions, and privacy-safe identity rules. Never put personal data in campaign parameters.
 - Reuse existing event names and helpers. Verify a real interaction emits the expected event once and reaches an authorized sink. Confirm consent behavior. Implementation and delivery are separate checks.
@@ -71,7 +71,7 @@ Define one qualified activation or business outcome per product before scaling a
 - Validate claims and links against the final artifact, not only the source notes. Check the actual user path on representative screen sizes, including errors and empty states.
 - Test relevant forms, redirects, campaign parameters, event delivery, consent, unsubscribe, and promotion expiry in a safe environment. Do not create real subscriptions, send campaigns, or spend money to prove a local change without permission.
 - For reports, provide source-linked findings, dated status, unknowns, takeaways, and prioritized experiments. For a large audit, prefer a visual HTML report to a wall of prose. Keep accessible text and an evidence appendix.
-- Maintain a [deliverable freshness contract](reference/playbooks.md#deliverable-freshness): every in-scope report, deck, script, narration, caption track, and final video must share the same evidence revision. A changed report does not update an already rendered video. Regenerate dependents, or explicitly label out-of-scope versions as historical.
+- Maintain a [deliverable freshness contract](references/playbooks.md#deliverable-freshness): every in-scope report, deck, script, narration, caption track, and final video must share the same evidence revision. A changed report does not update an already rendered video. Regenerate dependents, or explicitly label out-of-scope versions as historical.
 - Respect requested voice/provider and output formats. Check what actually rendered, including provenance, captions, timing, private-data exclusions, and representative frames; metadata alone is not proof.
 - Have an independent reviewer check facts, privacy, and execution when requested or required by project rules. Resolve findings; a failed check stays failed. Never claim a review that did not happen.
 - Deliver working artifacts and repeatable checks. When asked to open or reveal them, observe the actual visible document, selected file, or playing media; a successful launch command alone does not establish delivery.

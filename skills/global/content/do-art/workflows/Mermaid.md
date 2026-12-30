@@ -632,7 +632,7 @@ Do not add a signature or other text in the prompt. If ART_SIGNATURE is set, sta
 **Execute with optimal model for text-heavy diagrams:**
 
 ```bash
-bun run <skill-dir>/Tools/Generate.ts \
+bun run <skill-dir>/tools/Generate.ts \
   --workflow=Mermaid \
   --model nano-banana-pro \
   --prompt "[YOUR COMPREHENSIVE PROMPT]" \
@@ -656,7 +656,7 @@ GOING INTO BLOG/WEBSITE: Remove background for transparency
 **For blog/website use** — use the **Images skill** for background removal:
 
 ```bash
-bun <skill-dir>/Tools/RemoveBg.ts /path/to/mermaid-diagram.png
+bun <skill-dir>/tools/RemoveBg.ts /path/to/mermaid-diagram.png
 ```
 
 

@@ -17,8 +17,8 @@ Attack ideas, strategies, and plans. It can also judge one named option, or deve
 
 | Request | Workflow |
 |---------|----------|
-| Stress-test an existing argument | [ParallelAnalysis](Workflows/ParallelAnalysis.md) |
-| A defined goal whose alternatives still need to be built before a fair choice | [AdversarialValidation](Workflows/AdversarialValidation.md) |
+| Stress-test an existing argument | [ParallelAnalysis](workflows/ParallelAnalysis.md) |
+| A defined goal whose alternatives still need to be built before a fair choice | [AdversarialValidation](workflows/AdversarialValidation.md) |
 | A verdict on one named option | Judge, below |
 
 A code diff goes to `do-adversarial-review`, if installed. Instruction-file bloat goes to `do-bitter-pill`, if installed.
@@ -41,6 +41,6 @@ Before the attack, use `do-first-principles`, if installed, to split the argumen
 
 ## Adversarial validation
 
-Develop independent alternatives to one brief, compare them, and synthesize one coherent approach. The caller adopts it and does the later work. Details: [AdversarialValidation](Workflows/AdversarialValidation.md).
+Develop independent alternatives to one brief, compare them, and synthesize one coherent approach. The caller adopts it and does the later work. Details: [AdversarialValidation](workflows/AdversarialValidation.md).
 
 One named option that only needs a verdict is Judge. Several options that are already concrete skip generation and go straight to compare-and-synthesize. A settled decision stays settled.

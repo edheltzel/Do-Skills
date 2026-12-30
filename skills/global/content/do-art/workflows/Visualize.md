@@ -84,7 +84,7 @@ TRANSPARENT: Use Images skill to remove background for overlay use
 **For transparent background** — use the **Images skill** for background removal:
 
 ```bash
-bun <skill-dir>/Tools/RemoveBg.ts /path/to/visualization.png
+bun <skill-dir>/tools/RemoveBg.ts /path/to/visualization.png
 ```
 
 
@@ -581,7 +581,7 @@ Do not add a signature or other text in the prompt. If ART_SIGNATURE is set, sta
 **Construct command based on intent:**
 
 ```bash
-bun run <skill-dir>/Tools/Generate.ts \
+bun run <skill-dir>/tools/Generate.ts \
   --workflow=Visualize \
   --model [SELECTED_MODEL] \
   --prompt "[YOUR COMPREHENSIVE PROMPT]" \

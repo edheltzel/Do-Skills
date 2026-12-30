@@ -38,7 +38,7 @@ If a `REFERENCE` image is given, read it and capture background grade, accent co
 ### 2. Pick a real expression-matched face
 
 ```bash
-bun <skill-dir>/Tools/PickExpression.ts --dir "<ART_HEADSHOT_DIR>" --topic "<TOPIC>"
+bun <skill-dir>/tools/PickExpression.ts --dir "<ART_HEADSHOT_DIR>" --topic "<TOPIC>"
 # or: --sentiment skeptical|neutral|positive|curious|thinking|disgust|shock|surprise|casual
 ```
 
@@ -47,7 +47,7 @@ Returns a path under the headshot directory. Read it and confirm the expression 
 Optional face generation, only when the library has no fitting expression. Use real headshots as references:
 
 ```bash
-bun <skill-dir>/Tools/Generate.ts --workflow=StyleMatchedThumbnail --model nano-banana-pro \
+bun <skill-dir>/tools/Generate.ts --workflow=StyleMatchedThumbnail --model nano-banana-pro \
   --size 2K --aspect-ratio 1:1 --no-signature \
   --reference-image <headshot-a.png> --reference-image <headshot-b.png> \
   --prompt "Photorealistic head-and-shoulders portrait of the person in the references, <EXPRESSION>, looking at camera, plain near-black background, studio lighting, NO text." \
@@ -69,7 +69,7 @@ Default is a solid deep-navy field `#1A2744`. `ThumbnailText.ts` fills that itse
 Solo:
 
 ```bash
-bun <skill-dir>/Tools/ThumbnailText.ts \
+bun <skill-dir>/tools/ThumbnailText.ts \
   --face "<headshot from step 2>" --art "<diagram.png, optional>" \
   --kicker "A LOOK AT" --title "HOW AGENTS WORK" \
   --variant core --face-side right \
@@ -79,7 +79,7 @@ bun <skill-dir>/Tools/ThumbnailText.ts \
 Interview:
 
 ```bash
-bun <skill-dir>/Tools/ThumbnailText.ts --mode interview \
+bun <skill-dir>/tools/ThumbnailText.ts --mode interview \
   --kicker "A CONVERSATION WITH" --title "THE GUEST" --subtitle "ON THE TOPIC" \
   --face host.png --face2 guest.png --name1 "Host" --name2 "Guest" \
   --accent "#F5A623" --variant sponsored \

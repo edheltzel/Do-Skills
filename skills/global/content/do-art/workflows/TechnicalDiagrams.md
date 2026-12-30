@@ -216,7 +216,7 @@ All the art components, labels, and such should mostly look hand-drawn, similar 
 ### Generate Command
 
 ```bash
-bun run <skill-dir>/Tools/Generate.ts \
+bun run <skill-dir>/tools/Generate.ts \
   --workflow=TechnicalDiagrams \
   --model [SELECTED_MODEL] \
   --prompt "[PROMPT]" \

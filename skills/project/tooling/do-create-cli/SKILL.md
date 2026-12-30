@@ -36,9 +36,9 @@ Running the **WorkflowName** workflow in the **CreateCLI** skill to ACTION...
 
 | Workflow | Trigger | File |
 |----------|---------|------|
-| CreateCli | Create a new CLI tool from scratch | `Workflows/CreateCli.md` |
-| AddCommand | Add a new command to existing CLI | `Workflows/AddCommand.md` |
-| UpgradeTier | Upgrade CLI to higher tier | `Workflows/UpgradeTier.md` |
+| CreateCli | Create a new CLI tool from scratch | `workflows/CreateCli.md` |
+| AddCommand | Add a new command to existing CLI | `workflows/AddCommand.md` |
+| UpgradeTier | Upgrade CLI to higher tier | `workflows/UpgradeTier.md` |
 
 ---
 
@@ -168,9 +168,9 @@ Every generated CLI follows:
 **For detailed information, read these files:**
 
 ### Workflow Documentation
-- `Workflows/CreateCli.md` - Main CLI generation workflow (decision tree, 10-step process)
-- `Workflows/AddCommand.md` - Add commands to existing CLIs
-- `Workflows/UpgradeTier.md` - Migrate simple → complex
+- `workflows/CreateCli.md` - Main CLI generation workflow (decision tree, 10-step process)
+- `workflows/AddCommand.md` - Add commands to existing CLIs
+- `workflows/UpgradeTier.md` - Migrate simple → complex
 
 ### Reference Documentation
 - `FrameworkComparison.md` - Manual vs Commander vs oclif (with research)

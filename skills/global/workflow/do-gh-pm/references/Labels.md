@@ -39,7 +39,7 @@ Read the live taxonomy first — never assume — then reconcile toward the cano
 gh label list --repo OWNER/REPO --limit 200 --json name,color,description
 ```
 
-The reconcile engine's label-sync mode converges any repo to the canon above (`bun Tools/Reconcile.ts --archetype <key> --repo OWNER/REPO`; idempotent via `gh label create --force`), preserving existing `area:*` and archetype labels. Deletes only behind `--prune --confirm`.
+The reconcile engine's label-sync mode converges any repo to the canon above (`bun tools/Reconcile.ts --archetype <key> --repo OWNER/REPO`; idempotent via `gh label create --force`), preserving existing `area:*` and archetype labels. Deletes only behind `--prune --confirm`.
 
 ## Migration note
 

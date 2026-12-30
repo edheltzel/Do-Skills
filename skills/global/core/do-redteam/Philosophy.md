@@ -30,7 +30,7 @@ The most powerful critique is usually ONE core issue:
 | **Pentesters** | 8 | Adversarial thinking |
 | **Interns** | 8 | Fresh perspectives |
 
-Each agent type brings unique attack angles - see `Workflows/ParallelAnalysis.md` for full roster.
+Each agent type brings unique attack angles - see `workflows/ParallelAnalysis.md` for full roster.
 
 ---
 

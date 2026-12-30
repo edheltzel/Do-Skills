@@ -131,7 +131,7 @@ ls <logo-path>
 ### Step 4: Generate
 
 ```bash
-bun run <skill-dir>/Tools/Generate.ts \
+bun run <skill-dir>/tools/Generate.ts \
   --workflow=EmbossedLogoWallpaper \
   --model nano-banana-pro \
   --prompt "[CONSTRUCTED_PROMPT]" \

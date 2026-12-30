@@ -112,7 +112,7 @@ function printUsage(): void {
   console.log(`Interview-driven GitHub Projects scaffold.
 
 Usage:
-  bun Tools/Scaffold.ts --owner OWNER --repo OWNER/REPO --title TITLE \\
+  bun tools/Scaffold.ts --owner OWNER --repo OWNER/REPO --title TITLE \\
     --work-kind software|writing|research|personal|open-source \\
     --visibility public|private --contributors solo|external \\
     --cadence continuous|time-boxed --estimation yes|no \\

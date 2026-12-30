@@ -119,7 +119,7 @@ CRITICAL:
 ### Step 5: Generate Wallpaper
 
 ```bash
-bun run <skill-dir>/Tools/Generate.ts \
+bun run <skill-dir>/tools/Generate.ts \
   --workflow=LogoWallpaper \
   --model nano-banana-pro \
   --prompt "[CONSTRUCTED_PROMPT]" \

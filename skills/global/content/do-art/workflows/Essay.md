@@ -591,7 +591,7 @@ The strict pipeline:
 
 ```bash
 # 1. GENERATE → ALWAYS to <preview>/
-bun run <skill-dir>/Tools/Generate.ts \
+bun run <skill-dir>/tools/Generate.ts \
   --workflow=Essay \
   --model nano-banana-pro \
   --prompt "[YOUR PROMPT]" \
@@ -624,7 +624,7 @@ cd ~/your-site && git add public/images/[name].*
 Based on user's request and the mapping tables above, construct the CLI command:
 
 ```bash
-bun run <skill-dir>/Tools/Generate.ts \
+bun run <skill-dir>/tools/Generate.ts \
   --workflow=Essay \
   --model [SELECTED_MODEL from table] \
   --prompt "[PROMPT from Step 5]" \
@@ -647,7 +647,7 @@ The `--thumbnail` flag generates TWO versions:
 ```bash
 # Example: Generates both my-header.png AND my-header-thumb.png in <preview>/
 # 🚨 --output MUST point to <preview>/ — NEVER directly into cms/public/images/
-bun run <skill-dir>/Tools/Generate.ts \
+bun run <skill-dir>/tools/Generate.ts \
   --workflow=Essay \
   --model nano-banana-pro \
   --prompt "[YOUR PROMPT]" \
@@ -694,10 +694,10 @@ For non-blog images that only need transparency, or to remove backgrounds after 
 
 ```bash
 # Use the Images Skill for background removal
-bun <skill-dir>/Tools/RemoveBg.ts /path/to/output.png
+bun <skill-dir>/tools/RemoveBg.ts /path/to/output.png
 
 # Or batch process multiple images
-bun <skill-dir>/Tools/RemoveBg.ts image1.png image2.png image3.png
+bun <skill-dir>/tools/RemoveBg.ts image1.png image2.png image3.png
 ```
 
 
@@ -756,7 +756,7 @@ magick <preview>/[name]-trimmed.png -resize 1024x <preview>/[name]-resized.png
 
 # Stage C — verify margins are now ≤ 2% on every edge (sanity check; any model whitespace inside
 # the bbox stays, but cropping has eliminated background bleed).
-bun <skill-dir>/Tools/FillFrame.ts \
+bun <skill-dir>/tools/FillFrame.ts \
   <preview>/[name]-resized.png \
   <preview>/[name]-resized.png \
   --report-only \
@@ -788,7 +788,7 @@ Generated images at 2K resolution (2048x2048) are 6-8MB each - far too large for
 # Step 7.0 (above) has already trimmed the image to its bbox.
 
 # 7.0.5 — CUT TO TRUE ALPHA (mandatory; the model output is an opaque JPEG)
-bun <skill-dir>/Tools/RemoveBg.ts "<preview>/[name].jpg"   # → <preview>/[name].png with real alpha
+bun <skill-dir>/tools/RemoveBg.ts "<preview>/[name].jpg"   # → <preview>/[name].png with real alpha
 magick "<preview>/[name].png" -trim +repage -resize 1024x "<preview>/[name].png"
 
 # 7.1 — SIGNATURE, only when ART_SIGNATURE is set.

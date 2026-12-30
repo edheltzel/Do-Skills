@@ -296,7 +296,7 @@ Do not add a signature or other text in the prompt. If ART_SIGNATURE is set, sta
 ### Step 5: Execute Generation
 
 ```bash
-bun run <skill-dir>/Tools/Generate.ts \
+bun run <skill-dir>/tools/Generate.ts \
   --workflow=Comics \
   --model nano-banana-pro \
   --prompt "[YOUR PROMPT]" \

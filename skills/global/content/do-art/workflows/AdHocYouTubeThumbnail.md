@@ -114,7 +114,7 @@ Topic context: [EXTRACTED TOPIC]
 ### Generate Command
 
 ```bash
-bun run <skill-dir>/Tools/Generate.ts \
+bun run <skill-dir>/tools/Generate.ts \
   --workflow=AdHocYouTubeThumbnail \
   --model nano-banana-pro \
   --prompt "[BACKGROUND PROMPT]" \
@@ -213,7 +213,7 @@ bun <headshot-skill-dir>/Tools/Headshot.ts \
 ### Remove Background
 
 ```bash
-bun <skill-dir>/Tools/RemoveBg.ts <preview>/yt-headshot-${TIMESTAMP}.png
+bun <skill-dir>/tools/RemoveBg.ts <preview>/yt-headshot-${TIMESTAMP}.png
 ```
 
 ---
@@ -225,7 +225,7 @@ bun <skill-dir>/Tools/RemoveBg.ts <preview>/yt-headshot-${TIMESTAMP}.png
 ### Compose Command
 
 ```bash
-bun <skill-dir>/Tools/ComposeThumbnail.ts \
+bun <skill-dir>/tools/ComposeThumbnail.ts \
   --background <preview>/yt-bg-${TIMESTAMP}.png \
   --headshot <preview>/yt-headshot-${TIMESTAMP}.png \
   --title "[TITLE]" \

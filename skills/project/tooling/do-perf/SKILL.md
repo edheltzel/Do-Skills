@@ -63,7 +63,7 @@ npx playwright-core install chromium   # browser binaries for a web target
 
 Writing `perf-profile.mjs` is the only real work: name the phases people
 actually perform, and make the leak cycle end where it began. Read
-[reference/traps.md](reference/traps.md) first, in full. Every line in it cost
+[references/traps.md](references/traps.md) first, in full. Every line in it cost
 a failed review.
 
 These scripts have been run end to end against a real Electron build, not just
@@ -268,7 +268,7 @@ re-run.
   State the observed spread, and say plainly: where a timing and a count
   disagree, believe the count.
 - **State what the method cannot conclude.** Follow the leak-result limits in
-  [Reporting traps](reference/traps.md#reporting-traps).
+  [Reporting traps](references/traps.md#reporting-traps).
 - **List every change at `file:line` with the evidence that motivated it**,
   including the ones you reverted and why.
 

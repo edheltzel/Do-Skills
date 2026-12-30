@@ -18,7 +18,7 @@
  *   5. Reports margin metrics before/after so the workflow knows what shifted
  *
  * Usage:
- *   bun <skill-dir>/Tools/FillFrame.ts <input.png> <output.png>
+ *   bun <skill-dir>/tools/FillFrame.ts <input.png> <output.png>
  *     [--target-size 1024]
  *     [--bg-color "#000000"|auto]   # color to treat as background; "auto" samples corners
  *     [--fuzz 8]                    # tolerance percentage for bg detection

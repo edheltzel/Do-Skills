@@ -68,7 +68,7 @@ point the harness at.
 4. **Report.** `perf-report.mjs` interpolates both JSON files into one
    self-contained HTML page. Regressions print as loudly as wins.
 
-Read `reference/traps.md` before the first run. Bundle size is walked from the
+Read `references/traps.md` before the first run. Bundle size is walked from the
 module graph, not summed from the output directory. The leak cycle must return
 the app to the state it started in.
 

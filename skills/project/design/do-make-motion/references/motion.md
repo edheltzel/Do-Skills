@@ -2,7 +2,7 @@
 
 Every value in a frame is a pure function of the frame number. No CSS transitions, no timers, no `Math.random`
 without a seed, no state carried between frames. Add `* { transition: none !important }` to the composition.
-Values below are the `punchy` preset; `calm` is in `template/src/kit/theme.ts`.
+Values below are the `punchy` preset; `calm` is in `templates/src/kit/theme.ts`.
 
 ## Energy: more going on
 

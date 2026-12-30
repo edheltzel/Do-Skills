@@ -121,7 +121,7 @@ function printHelp(): void {
 ComposeThumbnail - YouTube Thumbnail Composition CLI
 
 USAGE:
-  bun <skill-dir>/Tools/ComposeThumbnail.ts [OPTIONS]
+  bun <skill-dir>/tools/ComposeThumbnail.ts [OPTIONS]
 
 REQUIRED:
   --background <path>     Background image (dramatic tech art)
@@ -139,7 +139,7 @@ OPTIONAL:
   --help, -h              Show this help message
 
 EXAMPLE:
-  bun <skill-dir>/Tools/ComposeThumbnail.ts \\
+  bun <skill-dir>/tools/ComposeThumbnail.ts \\
     --background <preview>/tech-background.png \\
     --headshot <preview>/headshot-nobg.png \\
     --title "AI AGENTS KILLING SOFTWARE" \\
