@@ -18,8 +18,10 @@ Extract the output path from `$ARGUMENTS`. If no path is provided, default to `.
 ### Step 2: Identify Changed Skills
 
 ```bash
-git diff --name-only $(git merge-base HEAD <base>)..HEAD | grep -E '(SKILL\.md|skills/[^/]+/)'
+{ git diff --name-only $(git merge-base HEAD <base>); git ls-files --others --exclude-standard; } | grep -E '(SKILL\.md|skills/[^/]+/)'
 ```
+
+This covers committed, uncommitted and new files.
 
 Group changed files by skill directory. Each unique skill directory is a review target. If no skill files changed, write "No skill files changed" to the output path and stop.
 
