@@ -7,8 +7,16 @@ Web frontend - Astro, CSS, React effects, design systems and their migration, to
 Every skill in this group:
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/frontend
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/frontend -y
 ```
+
+See what is in it first, without installing:
+
+```bash
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/frontend --list
+```
+
+Install it together with [TypeScript](../typescript/).
 
 One skill by exact name:
 

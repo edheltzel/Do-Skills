@@ -7,7 +7,13 @@ Swift and Apple platforms - macOS desktop apps, new Mac app scaffolds, iOS revie
 Every skill in this group:
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/swift
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/swift -y
+```
+
+See what is in it first, without installing:
+
+```bash
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/swift --list
 ```
 
 One skill by exact name:

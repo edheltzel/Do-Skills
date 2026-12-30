@@ -41,7 +41,7 @@ Reach for this when you want a launch video, feature demo, teaser, or explainer 
 
 Before anything else, say once that Remotion is free for individuals and companies of up to 3 people, and that a larger company needs a Remotion company licence (remotion.dev/license). Never decide that for them.
 
-Needs Node 22.6 or later, about 400 MB for Remotion and headless Chrome on first render, and ffmpeg (contact sheet, jump and energy checks, X export). A one-shot 20 s video is about two hours of agent time, mostly renders and review. Copy `template/` to the chosen folder (default `video/`), run `npm install`, and `npm run stills example` before writing anything. The video then lives in its own folder under `src/`, and the example is deleted. Commands are in `references/pipeline.md`.
+Needs Node 22.6 or later, about 400 MB for Remotion and headless Chrome on first render, and ffmpeg (contact sheet, jump and energy checks, X export). A one-shot 20 s video is about two hours of agent time, mostly renders and review. Copy `templates/` to the chosen folder (default `video/`), run `npm install`, and `npm run stills example` before writing anything. The video then lives in its own folder under `src/`, and the example is deleted. Commands are in `references/pipeline.md`.
 
 ## Roast, then measure
 

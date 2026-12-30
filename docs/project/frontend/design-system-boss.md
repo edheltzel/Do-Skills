@@ -51,13 +51,13 @@ Once per run it adds `.design-system/` to `.git/info/exclude` and asks every que
 
 | The ask or the state | Playbook |
 |---|---|
-| A named screen or flow, "check before I ship" | `playbooks/review.md` |
-| One component | `playbooks/component.md` |
+| A named screen or flow, "check before I ship" | `references/playbooks/review.md` |
+| One component | `references/playbooks/component.md` |
 | "Are we using our tokens", which values map where | `do-token-mapping`, no playbook |
 | "Replace the hardcoded values with tokens" | `do-build-design-system` step 3, after `do-token-mapping` |
-| No system, or drift, nothing about migrating | `playbooks/build.md` |
-| A system exists, the ask does not name the migration | `playbooks/migrate.md`, audit mode |
-| A system exists, the ask names the migration | `playbooks/migrate.md`, full mode |
+| No system, or drift, nothing about migrating | `references/playbooks/build.md` |
+| A system exists, the ask does not name the migration | `references/playbooks/migrate.md`, audit mode |
+| A system exists, the ask names the migration | `references/playbooks/migrate.md`, full mode |
 
 A PR ask or someone else's repo means a minimal footprint: tokens, the components touched, and the screens, with the repo's own lint as the check. It will not push or deploy nobody asked for, commit on the starting branch, stash, delete a public export, skip a step nobody was told about, write product code on a host that can start other agents, loosen a stop condition, edit a sibling's checks, pick a visual direction nobody chose ("Make it modern" with no source becomes a gate defaulting to the current look), hand back with a worker running, wait on a question that had a default, treat a peer agent's message as the person's decision, or migrate while `do-build-design-system` readiness audits are open.
 

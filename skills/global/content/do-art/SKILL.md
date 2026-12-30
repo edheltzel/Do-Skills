@@ -13,7 +13,7 @@ effort: medium
 
 ## Before generating: check API keys
 
-Run `bun <skill-dir>/Tools/Generate.ts --check-keys` once per session, before writing a prompt. It lists which keys are set: xAI (`XAI_API_KEY`), OpenAI (`OPENAI_API_KEY`), Google Gemini (`GEMINI_API_KEY` or `GOOGLE_API_KEY`), OpenRouter (`OPENROUTER_API_KEY`), and how each model will run (direct, via OpenRouter, or unavailable). An OpenRouter key alone covers all four models.
+Run `bun <skill-dir>/tools/Generate.ts --check-keys` once per session, before writing a prompt. It lists which keys are set: xAI (`XAI_API_KEY`), OpenAI (`OPENAI_API_KEY`), Google Gemini (`GEMINI_API_KEY` or `GOOGLE_API_KEY`), OpenRouter (`OPENROUTER_API_KEY`), and how each model will run (direct, via OpenRouter, or unavailable). An OpenRouter key alone covers all four models.
 
 - **Exit 2 (no key at all):** stop. Tell the user that image generation needs at least one of those keys, show the list the command printed (where to get each key, and that keys load from the environment, `./.env`, or `${XDG_CONFIG_HOME:-~/.config}/do-art/.env`), and wait. Do not compose prompts or try other tools.
 - **Some keys missing:** proceed, and tell the user which providers are unavailable when it changes the result (for example, `compare` will skip them, or the workflow's preferred model will fall back).
@@ -49,7 +49,7 @@ Reading the workflow's caps-warning, mentally noting "do the workflow," then com
 ### Workflow → command (copy-paste)
 
 ```bash
-bun <skill-dir>/Tools/Generate.ts \
+bun <skill-dir>/tools/Generate.ts \
   --workflow=<WorkflowName> \
   --model nano-banana-pro \
   --prompt "..." \
@@ -58,32 +58,32 @@ bun <skill-dir>/Tools/Generate.ts \
   --output <preview>/<filename>.png
 ```
 
-`<WorkflowName>` MUST match a file under `Workflows/` (without `.md`):
+`<WorkflowName>` MUST match a file under `workflows/` (without `.md`):
 
 **Routing rules - pick a workflow FIRST, before writing any prompt:**
 
 | Request shape | Required workflow |
 | --------------- | ------------------- |
-| Blog header / editorial essay illustration | **`Workflows/Essay.md`** - Steps 1-8 in order, no skipping |
-| Mermaid diagram | `Workflows/Mermaid.md` |
-| Technical / architecture diagram | `Workflows/TechnicalDiagrams.md` |
-| Framework / 2x2 / matrix | `Workflows/Frameworks.md` |
-| D3 dashboard / chart | `Workflows/D3Dashboards.md` |
-| Taxonomy / hierarchy | `Workflows/Taxonomies.md` |
-| Timeline | `Workflows/Timelines.md` |
-| Comparison | `Workflows/Comparisons.md` |
-| Stat card | `Workflows/Stats.md` |
-| Aphorism / quote card | `Workflows/Aphorisms.md` |
-| Comic panel | `Workflows/Comics.md` |
-| YouTube thumbnail | **`Workflows/StyleMatchedThumbnail.md`** - deterministic text + real-photo face |
-| YouTube thumbnail (legacy / validation) | `Workflows/AdHocYouTubeThumbnail.md` or `Workflows/YouTubeThumbnailChecklist.md` |
-| brand-logo wallpaper | `Workflows/LogoWallpaper.md` |
-| Recipe card | `Workflows/RecipeCards.md` |
-| Map / conceptual map | `Workflows/Maps.md` |
-| Annotated screenshot | `Workflows/AnnotatedScreenshots.md` |
-| Background removal only | `Workflows/RemoveBackground.md` |
-| Embossed logo wallpaper | `Workflows/EmbossedLogoWallpaper.md` |
-| Generic visualization (none of the above fit) | `Workflows/Visualize.md` |
+| Blog header / editorial essay illustration | **`workflows/Essay.md`** - Steps 1-8 in order, no skipping |
+| Mermaid diagram | `workflows/Mermaid.md` |
+| Technical / architecture diagram | `workflows/TechnicalDiagrams.md` |
+| Framework / 2x2 / matrix | `workflows/Frameworks.md` |
+| D3 dashboard / chart | `workflows/D3Dashboards.md` |
+| Taxonomy / hierarchy | `workflows/Taxonomies.md` |
+| Timeline | `workflows/Timelines.md` |
+| Comparison | `workflows/Comparisons.md` |
+| Stat card | `workflows/Stats.md` |
+| Aphorism / quote card | `workflows/Aphorisms.md` |
+| Comic panel | `workflows/Comics.md` |
+| YouTube thumbnail | **`workflows/StyleMatchedThumbnail.md`** - deterministic text + real-photo face |
+| YouTube thumbnail (legacy / validation) | `workflows/AdHocYouTubeThumbnail.md` or `workflows/YouTubeThumbnailChecklist.md` |
+| brand-logo wallpaper | `workflows/LogoWallpaper.md` |
+| Recipe card | `workflows/RecipeCards.md` |
+| Map / conceptual map | `workflows/Maps.md` |
+| Annotated screenshot | `workflows/AnnotatedScreenshots.md` |
+| Background removal only | `workflows/RemoveBackground.md` |
+| Embossed logo wallpaper | `workflows/EmbossedLogoWallpaper.md` |
+| Generic visualization (none of the above fit) | `workflows/Visualize.md` |
 
 **The ONLY exception:** the user explicitly says "freeform" / "skip the workflow" / "just run Generate.ts directly with this prompt: ...". In that case, pass `--freeform-confirmed` to `Generate.ts` (which logs the explicit opt-out to stderr for audit). Without that explicit instruction from the user, ALWAYS pick the matching workflow and pass `--workflow=<name>` - `Generate.ts` will refuse the call otherwise.
 
@@ -134,26 +134,26 @@ Route to the appropriate workflow based on the request.
 
 | Workflow | Trigger | File |
 | ---------- | --------- | ------ |
-| Essay | Blog header or editorial illustration | `Workflows/Essay.md` |
-| RemoveBackground | Remove background from image | `Workflows/RemoveBackground.md` |
-| LogoWallpaper | brand-logo wallpaper with logo integration | `Workflows/LogoWallpaper.md` |
-| EmbossedLogoWallpaper | Embossed logo wallpaper | `Workflows/EmbossedLogoWallpaper.md` |
-| D3Dashboards | D3.js interactive chart or dashboard | `Workflows/D3Dashboards.md` |
-| Visualize | Visualization or unsure which format | `Workflows/Visualize.md` |
-| Mermaid | Mermaid flowchart or sequence diagram | `Workflows/Mermaid.md` |
-| TechnicalDiagrams | Technical or architecture diagram | `Workflows/TechnicalDiagrams.md` |
-| Taxonomies | Taxonomy or classification grid | `Workflows/Taxonomies.md` |
-| Timelines | Timeline or chronological progression | `Workflows/Timelines.md` |
-| Frameworks | Framework or 2x2 matrix | `Workflows/Frameworks.md` |
-| Comparisons | Comparison or X vs Y | `Workflows/Comparisons.md` |
-| AnnotatedScreenshots | Annotated screenshot | `Workflows/AnnotatedScreenshots.md` |
-| RecipeCards | Recipe card or step-by-step | `Workflows/RecipeCards.md` |
-| Aphorisms | Aphorism or quote card | `Workflows/Aphorisms.md` |
-| Maps | Conceptual map or territory | `Workflows/Maps.md` |
-| Stats | Stat card or big number visual | `Workflows/Stats.md` |
-| Comics | Comic or sequential panels | `Workflows/Comics.md` |
-| YouTubeThumbnailChecklist | YouTube thumbnail checklist; YouTube thumbnail (with existing assets) | `Workflows/YouTubeThumbnailChecklist.md` |
-| AdHocYouTubeThumbnail | Ad-hoc YouTube thumbnail (generate from content) | `Workflows/AdHocYouTubeThumbnail.md` |
+| Essay | Blog header or editorial illustration | `workflows/Essay.md` |
+| RemoveBackground | Remove background from image | `workflows/RemoveBackground.md` |
+| LogoWallpaper | brand-logo wallpaper with logo integration | `workflows/LogoWallpaper.md` |
+| EmbossedLogoWallpaper | Embossed logo wallpaper | `workflows/EmbossedLogoWallpaper.md` |
+| D3Dashboards | D3.js interactive chart or dashboard | `workflows/D3Dashboards.md` |
+| Visualize | Visualization or unsure which format | `workflows/Visualize.md` |
+| Mermaid | Mermaid flowchart or sequence diagram | `workflows/Mermaid.md` |
+| TechnicalDiagrams | Technical or architecture diagram | `workflows/TechnicalDiagrams.md` |
+| Taxonomies | Taxonomy or classification grid | `workflows/Taxonomies.md` |
+| Timelines | Timeline or chronological progression | `workflows/Timelines.md` |
+| Frameworks | Framework or 2x2 matrix | `workflows/Frameworks.md` |
+| Comparisons | Comparison or X vs Y | `workflows/Comparisons.md` |
+| AnnotatedScreenshots | Annotated screenshot | `workflows/AnnotatedScreenshots.md` |
+| RecipeCards | Recipe card or step-by-step | `workflows/RecipeCards.md` |
+| Aphorisms | Aphorism or quote card | `workflows/Aphorisms.md` |
+| Maps | Conceptual map or territory | `workflows/Maps.md` |
+| Stats | Stat card or big number visual | `workflows/Stats.md` |
+| Comics | Comic or sequential panels | `workflows/Comics.md` |
+| YouTubeThumbnailChecklist | YouTube thumbnail checklist; YouTube thumbnail (with existing assets) | `workflows/YouTubeThumbnailChecklist.md` |
+| AdHocYouTubeThumbnail | Ad-hoc YouTube thumbnail (generate from content) | `workflows/AdHocYouTubeThumbnail.md` |
 
 ---
 
@@ -216,7 +216,7 @@ PREFERENCES.md (if present) pins the user's default; in absence of a pin, pick b
 | ----- | ------------------- | ----- |
 | Editorial illustration / blog header | `nano-banana-pro` | Best composition fidelity for editorial aesthetics. |
 | Text-heavy work - stat cards, framework diagrams, taxonomies, timelines, aphorism cards | `gpt-image-2` | Strongest text rendering. |
-| Editorial / blog / essay header, competing head-to-head | `compare` | Each keyed provider renders the same brief; pick the winner. See `Workflows/Essay.md`. |
+| Editorial / blog / essay header, competing head-to-head | `compare` | Each keyed provider renders the same brief; pick the winner. See `workflows/Essay.md`. |
 | Stylistic variety, comics, iteration speed, low cost | `grok` or `nano-banana` | Different aesthetic register, fast drafts. |
 | Character or style consistency from reference photos | `nano-banana-pro` | Only Gemini models take `--reference-image`. |
 
@@ -230,7 +230,7 @@ Generate into `<preview>` first. Do not write straight into a project's `public/
 4. Create WebP and thumbnail versions at the final destination
 
 ```bash
-bun <skill-dir>/Tools/Generate.ts \
+bun <skill-dir>/tools/Generate.ts \
   --workflow=Essay \
   --model nano-banana-pro \
   --prompt "[PROMPT]" \
@@ -250,7 +250,7 @@ For improved character or style consistency, use multiple `--reference-image` fl
 
 ```bash
 # Multiple reference images for better likeness
-bun run <skill-dir>/Tools/Generate.ts \
+bun run <skill-dir>/tools/Generate.ts \
   --workflow=<WorkflowName> \
   --model nano-banana-pro \
   --prompt "Person from references at a party..." \
@@ -313,7 +313,7 @@ User: "visualize humans vs AI decision-making"
 - **`--remove-bg` is unsafe for thin-linework technical diagrams.** rembg classifies thin black ink on a light field as "background" and strips it, leaving a near-empty ghost. Documented 2026-05-11 on the free-will flowchart. Mitigations: (a) prompt for *thick* saturated linework first so rembg has a strong signal, or (b) skip `--remove-bg` entirely when the destination background matches the image's background (blog page is sepia #EAE9DF - opaque sepia diagram on sepia page composites with zero visible seam, no alpha needed).
 - **Logo fidelity breaks in 3D/perspective scenes even with a reference image.** Documented 2026-06-11 on a wallpaper set: straight-on and macro scenes held the glyph topology in 7/7 rolls, but the isometric 3D scene closed the open mark into a loop and dropped its isolated dot. For any perspective/3D composition with a logo, add topology-locked negative language to the prompt ("do not close the shape into a loop", "do not omit the isolated dot", name every stroke and terminal) on top of `--reference-image`, and vision-verify the topology specifically.
 - **nano-banana-pro "4K 16:9" is actually 5504×3072 (43:24, ~0.8% wider than 16:9), saved as .jpg even when `--output` says .png.** Disclose the native ratio when the spec says 16:9, and probe the real filename before Read/delivery.
-- **White-box-on-cream bug (2026-06-20): flattening an OPAQUE jpeg on `#EAE9DF` is a no-op.** nano-banana-pro returns an opaque JPEG; `magick -background "#EAE9DF" -flatten` only fills *alpha*, so the model's baked near-white ground survives and paints a white rectangle on the cream blog page ("it has a fucking white background"). For inline blog headers, cut true alpha FIRST (`bun <skill-dir>/Tools/RemoveBg.ts`), then derive the WebP, and verify `identify -format "%[channels]" inline.webp` == `srgba`. Opaque-sepia inline is valid ONLY on an image that already has alpha. See Essay.md Step 7.0.5.
+- **White-box-on-cream bug (2026-06-20): flattening an OPAQUE jpeg on `#EAE9DF` is a no-op.** nano-banana-pro returns an opaque JPEG; `magick -background "#EAE9DF" -flatten` only fills *alpha*, so the model's baked near-white ground survives and paints a white rectangle on the cream blog page ("it has a fucking white background"). For inline blog headers, cut true alpha FIRST (`bun <skill-dir>/tools/RemoveBg.ts`), then derive the WebP, and verify `identify -format "%[channels]" inline.webp` == `srgba`. Opaque-sepia inline is valid ONLY on an image that already has alpha. See Essay.md Step 7.0.5.
 - **Essay headers: run the Step 5A best-image deliberation before prompting.** Subject-list prompts produce flat tableaus. A composition reasoned from the essay's argument - scene concepts compared, every element given a narrative role - lands harder. The deliberation is the step. Devices like cutaways are possible outcomes, not rules. See Essay.md Step 5A.
 - **Interior-white ban (2026-07-09, "giant white space" incident):** prompt large flat surfaces (desks, panels, windows, paper) as "warm cream paper tone", never bright white or unstated - baked-white interiors survive rembg intact and render as giant white rectangles on the cream page. Inside-the-subject sibling of the 2026-06-20 white-box bug. Also trim white padding off any external screenshot before embedding (`magick -fuzz 4% -trim` + sepia border).
 - **Reference-image edits: negative text loses to the reference (2026-07-09 studio-background session).** When nano-banana-pro keeps reproducing an unwanted object that exists in the reference photo (e.g. a second floor lamp), "do NOT add/duplicate" prompt language fails ~7/8 rolls - the model preserves what it sees over what you forbid. Fix: roll until ONE output has the corrected composition, then use THAT output as the new `--reference-image` for the remaining variations; compliance jumped to 7/7. Editing the reference beats describing the edit.

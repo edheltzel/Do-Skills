@@ -31,9 +31,9 @@ Route to the appropriate workflow based on the request.
 Running the **WorkflowName** workflow in the **FirstPrinciples** skill to ACTION...
 ```
 
-  - Break problem into fundamental parts → `Workflows/Deconstruct.md`
-  - Challenge assumptions systematically → `Workflows/Challenge.md`
-  - Rebuild solution from fundamentals → `Workflows/Reconstruct.md`
+  - Break problem into fundamental parts → `workflows/Deconstruct.md`
+  - Challenge assumptions systematically → `workflows/Challenge.md`
+  - Rebuild solution from fundamentals → `workflows/Reconstruct.md`
 
 ## Constraint Classification
 

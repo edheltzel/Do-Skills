@@ -42,7 +42,7 @@ whichever chord the drop puts under it, it never rubs.
 - A sparse tine line every other bar and on the V bar, ending on the leading tone or the b9 into the card.
 - The gate closes one beat before the card, about the same 0.8 s of break as punchy's.
 
-The template builds all of this from `MUSIC` in `audio/cues.mjs` (`template/audio/README.md` has the contract):
+The template builds all of this from `MUSIC` in `audio/cues.mjs` (`templates/audio/README.md` has the contract):
 the grid derives from fps, BPM, the drop and the end, and the key transposes everything.
 
 ## Effects

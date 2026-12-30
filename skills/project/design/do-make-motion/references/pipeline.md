@@ -2,7 +2,7 @@
 
 ## Project
 
-Copy `template/` from this skill into the person's project (default `video/`), then `npm install`. Each video gets
+Copy `templates/` from this skill into the person's project (default `video/`), then `npm install`. Each video gets
 its own folder under `src/`; scenes are never shared between videos, only `src/kit/`.
 
 ```

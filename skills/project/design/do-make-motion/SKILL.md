@@ -27,7 +27,7 @@ Needs Node 22.6 or later, about 400 MB for Remotion and its headless Chrome (dow
 for the contact sheet, the jump and energy checks and the X export. A one-shot run of a 20 s video takes about two
 hours of agent time, most of it renders and review passes; say so up front.
 
-Start from `template/`: copy it to the person's chosen folder (default `video/`), `npm install`, and render the
+Start from `templates/`: copy it to the person's chosen folder (default `video/`), `npm install`, and render the
 example once (`npm run stills example`) to prove the setup before writing anything. Then make the video in its own
 folder under `src/` and delete the example. `references/pipeline.md` has every command.
 
@@ -118,10 +118,10 @@ folder under `src/` and delete the example. `references/pipeline.md` has every c
 - `references/sound.md`: the beat grid, the synth, effects, mastering targets and checks. Load in step 8.
 - `references/review.md`: the roast briefs and the measured checks. Load in step 7.
 - `references/pipeline.md`: project layout, render commands, stills, the X export. Load in steps 5, 6 and 9.
-- `template/`: the starter project. `src/kit/` holds the theme (`theme.ts`: type, design.how's default, presets,
+- `templates/`: the starter project. `src/kit/` holds the theme (`theme.ts`: type, design.how's default, presets,
   contrast check, `mix`, font aliases), the motion parts (`motion.tsx`: ramp, scramble, Sampled, whipAt, Caption,
   Panel), scenes with whips and blur (`shot.tsx`), the pointer (`pointer.tsx`), font loading (`fonts.tsx`) and the
   soundtrack (`soundtrack.tsx`). `audio/` is the synth, renderer and checks (its README has the cues contract and the
-  effect palette). `template/scripts/render.mjs` renders stills, the review cut, the master and the X cut and runs the jump
-  and energy checks; `template/scripts/frame-jumps.mjs` and `template/scripts/energy.mjs` are those checks;
-  `template/scripts/theme-from-site.mjs` drafts a theme from a site. `src/example/` is a smoke test, not a video to copy.
+  effect palette). `templates/scripts/render.mjs` renders stills, the review cut, the master and the X cut and runs the jump
+  and energy checks; `templates/scripts/frame-jumps.mjs` and `templates/scripts/energy.mjs` are those checks;
+  `templates/scripts/theme-from-site.mjs` drafts a theme from a site. `src/example/` is a smoke test, not a video to copy.

@@ -7,7 +7,13 @@ Stack-agnostic foundations - review lenses, reasoning, rubber-duck thinking, tea
 Every skill in this group:
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global/core -g
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global/core -g -y
+```
+
+See what is in it first, without installing:
+
+```bash
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global/core --list
 ```
 
 One skill by exact name:

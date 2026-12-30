@@ -7,7 +7,13 @@ Backend engineering - Effect (TypeScript) services and code, and review for Effe
 Every skill in this group:
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/backend
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/backend -y
+```
+
+See what is in it first, without installing:
+
+```bash
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/backend --list
 ```
 
 One skill by exact name:

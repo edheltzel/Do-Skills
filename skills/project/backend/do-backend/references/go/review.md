@@ -51,8 +51,15 @@ Load each applicable skill below (open its `SKILL.md` and follow it).
 | BubbleTea detected | [bubbletea-code-review](bubbletea-code-review/SKILL.md) |
 | Wish SSH detected | [wish-ssh-code-review](wish-ssh-code-review/SKILL.md) |
 | Prometheus detected | [prometheus-go-code-review](prometheus-go-code-review/SKILL.md) |
+| Diff changes routing, server setup, shutdown, or package layout | [go-architect](go-architect/SKILL.md) |
+| Diff adds or changes HTTP middleware or request context | [go-middleware](go-middleware/SKILL.md) |
+| Diff adds or changes HTTP handlers or request validation | [go-web-expert](go-web-expert/SKILL.md) |
+| Diff adds worker pools, rate limits, or state shared between requests | [go-concurrency-web](go-concurrency-web/SKILL.md) |
+| Diff touches SQL, an ORM, connection pools, or migrations | [go-data-persistence](go-data-persistence/SKILL.md) |
 
-**Pass before Step 5:** You have loaded [go-code-review](go-code-review/SKILL.md) (and the Step 3 verification protocol). Load a **conditional** skill only when its row applies: `_test.go` in Step 1 diff → testing skill; BubbleTea/Wish/Prometheus skill only if the matching Step 2 `grep` returned at least one path (if `grep` returned nothing, do **not** load that skill).
+The last five are guides for writing code. Use them as the reference for what good looks like, not as a list of required changes.
+
+**Pass before Step 5:** You have loaded [go-code-review](go-code-review/SKILL.md) (and the Step 3 verification protocol). Load a **conditional** skill only when its row applies: `_test.go` in Step 1 diff → testing skill; BubbleTea/Wish/Prometheus skill only if the matching Step 2 `grep` returned at least one path (if `grep` returned nothing, do **not** load that skill); a "Diff …" row only if the changed lines match it.
 
 ## Step 5: Review
 

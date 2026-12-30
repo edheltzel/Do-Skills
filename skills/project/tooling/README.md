@@ -7,7 +7,13 @@ CLIs and lightweight tools - TypeScript CLI scaffolding, zero-dependency pattern
 Every skill in this group:
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/tooling
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/tooling -y
+```
+
+See what is in it first, without installing:
+
+```bash
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/project/tooling --list
 ```
 
 One skill by exact name:

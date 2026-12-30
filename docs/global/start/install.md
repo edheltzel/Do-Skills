@@ -49,10 +49,10 @@ Skills come in two scopes.
 
 Each scope is split into groups, which are folders of related skills. The global groups are core, loop, workflow, operations, and content. The project groups are typescript, frontend, design, backend, tooling, swift, and marketing.
 
-Every global skill, once per machine:
+Every global skill, once per machine. `-y` skips the questions:
 
 ```bash
-npx skills add edheltzel/Do-Skills/skills/global -g
+npx skills add edheltzel/Do-Skills/skills/global -g -y
 ```
 
 For the full [idea-to-PR workflow](../loop/it.md), install the global set so `do-it` can call skills such as `do-plan`. Sign in to the GitHub CLI (`gh`) and choose a repository where you can push a branch and open a pull request. Use the same command prefix as above with `do-it` instead of `do-ducky`.
@@ -60,8 +60,31 @@ For the full [idea-to-PR workflow](../loop/it.md), install the global set so `do
 One stack, from inside a project. For a frontend project, add the shared TypeScript group too:
 
 ```bash
-npx skills add edheltzel/Do-Skills/skills/project/typescript
-npx skills add edheltzel/Do-Skills/skills/project/frontend
+npx skills add edheltzel/Do-Skills/skills/project/typescript -y
+npx skills add edheltzel/Do-Skills/skills/project/frontend -y
+```
+
+Or pick one group. Run the project ones from inside the project:
+
+| Group | Scope | Install |
+| --- | --- | --- |
+| Core | global | `npx skills add edheltzel/Do-Skills/skills/global/core -g -y` |
+| Loop | global | `npx skills add edheltzel/Do-Skills/skills/global/loop -g -y` |
+| Workflow | global | `npx skills add edheltzel/Do-Skills/skills/global/workflow -g -y` |
+| Operations | global | `npx skills add edheltzel/Do-Skills/skills/global/operations -g -y` |
+| Content | global | `npx skills add edheltzel/Do-Skills/skills/global/content -g -y` |
+| TypeScript | project | `npx skills add edheltzel/Do-Skills/skills/project/typescript -y` |
+| Frontend | project | `npx skills add edheltzel/Do-Skills/skills/project/frontend -y` |
+| Design | project | `npx skills add edheltzel/Do-Skills/skills/project/design -y` |
+| Backend | project | `npx skills add edheltzel/Do-Skills/skills/project/backend -y` |
+| Tooling | project | `npx skills add edheltzel/Do-Skills/skills/project/tooling -y` |
+| Swift | project | `npx skills add edheltzel/Do-Skills/skills/project/swift -y` |
+| Marketing | project | `npx skills add edheltzel/Do-Skills/skills/project/marketing -y` |
+
+To see what a group holds without installing it, add `--list`:
+
+```bash
+npx skills add edheltzel/Do-Skills/skills/project/frontend --list
 ```
 
 To install one skill by name, use its exact listed name:
@@ -98,14 +121,22 @@ Look for `do-ducky` in the list. Run [your agent’s example](#start-small) in t
 ## Update
 
 ```bash
-npx skills update do-ducky
+npx skills update -g -y
 ```
 
-Replace `do-ducky` with any installed skill name.
+That updates every global skill. Leave out `-g` inside a project to update that project's skills, or name one skill: `npx skills update do-ducky`.
+
+An update does not install skills that were added to a group later. To get those, run the group's install command again. `--discover` also finds new skills, but it looks at the whole collection, not only the groups you chose.
 
 ## Remove
 
-Run `npx skills --help` and look for the `remove` command. At the time of writing it shows `remove [skills]`, but check your version before you rely on it.
+```bash
+npx skills remove do-ducky
+```
+
+Add `-g` for a skill you installed globally.
+
+To add or change skills in this collection, see [Managing skills](https://github.com/edheltzel/Do-Skills/blob/master/CONTRIBUTING.md#managing-skills).
 
 ## Read before you install
 

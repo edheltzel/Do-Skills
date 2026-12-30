@@ -1,6 +1,6 @@
 # Do-Skills
 
-Read CONTRIBUTING.md and .agents/writing-docs.md before changing skills or their docs. Regenerate catalogs with `bash scripts/update-readme.sh`; do not hand-edit generated README tables.
+Read CONTRIBUTING.md and .agents/writing-docs.md before changing skills or their docs. Regenerate catalogs with `bash scripts/update-readme.sh`; do not hand-edit generated README tables. To add, change, rename or delete a skill, follow [Managing skills](./CONTRIBUTING.md#managing-skills), including its layout rules.
 
 ## Frontend platform guidance
 

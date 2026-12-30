@@ -5,7 +5,7 @@ Useful in any repo, or none. Install once per machine with `-g`.
 ## Installation
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global -g
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global -g -y
 ```
 
 ## Groups

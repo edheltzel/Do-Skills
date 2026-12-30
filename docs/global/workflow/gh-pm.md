@@ -53,7 +53,7 @@ The bundled TypeScript tools run with Bun.
 
 `ProjectSetup` asks eight explicit questions: work kind, visibility, contributor model, cadence, estimation, roadmap, feedback intake, and Priority vocabulary. Those answers map deterministically to one of five archetypes plus ordered overlays.
 
-`Tools/Scaffold.ts` then composes the board:
+`tools/Scaffold.ts` then composes the board:
 
 1. Print a no-write plan.
 2. Copy a supplied golden project or create an empty project.

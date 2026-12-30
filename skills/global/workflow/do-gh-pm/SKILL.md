@@ -206,35 +206,35 @@ The board's intended shape is config-as-code: five **archetypes** (`templates/ar
 
 Pass the same numbers to the scaffold as `--source-owner Gentle-Art-Technologies --source-project N`. The owner match is case-insensitive, so `gentle-art-technologies` selects the same boards. `templates/golden.ts` records each board's number, node id, Ready filter, completed status, view inventory, and the manual steps that remain. The shared views are `Board by Status` (grouped by Status), a filtered `Ready` table, `Roadmap` (dated on Target Date), and the untouched default `View 1`. A copy of one of these boards already has those views, so the scaffold lists only views the copy does not have, such as an overlay's Feedback Intake. Grouping a newly created board by Status, the roadmap date field, and every workflow stay web-UI steps: the API can create a view and set its filter, but it cannot set group-by, sort, the roadmap date field, or `enabled` on a workflow. A fresh Roadmap view therefore includes setting its date field to Target Date. `open-source-repo` has no custom `Type` field; GitHub reserves that name for native issue types. Completed status comes from the resolved archetype after overlays, not from the copied board: Done except on Content Pipeline (Published) and Research Tracker (Concluded). Copying one archetype's board into another's setup still closes on the selected archetype.
 
-## Interview scaffold (`Tools/Scaffold.ts`)
+## Interview scaffold (`tools/Scaffold.ts`)
 
-`ProjectSetup` conducts eight explicit `AskUserQuestion` choices, and `Tools/scaffold-core.ts` deterministically maps them to an archetype, ordered overlays, visibility, and Priority scheme. `Tools/Scaffold.ts` is dry-run by default: it prints the create-or-copy, visibility, repository-link, reconcile-plan, and safe-apply operations without executing them.
+`ProjectSetup` conducts eight explicit `AskUserQuestion` choices, and `tools/scaffold-core.ts` deterministically maps them to an archetype, ordered overlays, visibility, and Priority scheme. `tools/Scaffold.ts` is dry-run by default: it prints the create-or-copy, visibility, repository-link, reconcile-plan, and safe-apply operations without executing them.
 
-After the user reviews that plan, `--apply` verifies `gh >= 2.94`, preflights feedback-file conflicts, copies a supplied golden project or creates an empty board, links the repository, runs `Tools/Reconcile.ts` in the target checkout (so the lockfile is not written into the installed skill), installs the optional feedback scaffold without overwriting differing files, and prints the views/workflows that remain manual. It never prunes live board data. See [ProjectSetup.md](references/ProjectSetup.md).
+After the user reviews that plan, `--apply` verifies `gh >= 2.94`, preflights feedback-file conflicts, copies a supplied golden project or creates an empty board, links the repository, runs `tools/Reconcile.ts` in the target checkout (so the lockfile is not written into the installed skill), installs the optional feedback scaffold without overwriting differing files, and prints the views/workflows that remain manual. It never prunes live board data. See [ProjectSetup.md](references/ProjectSetup.md).
 
 Run from the target checkout. `$SKILL` is the installed skill directory.
 
 ```bash
-bun "$SKILL/Tools/Scaffold.ts" --owner OWNER --repo OWNER/REPO --title "TITLE" \
+bun "$SKILL/tools/Scaffold.ts" --owner OWNER --repo OWNER/REPO --title "TITLE" \
   --work-kind software --visibility private --contributors solo \
   --cadence continuous --estimation no --roadmap no --feedback no \
   --priority p0-p3 --repo-path "$PWD"
 # review, then rerun the identical command with --apply
 ```
 
-## Reconcile engine (`Tools/Reconcile.ts`)
+## Reconcile engine (`tools/Reconcile.ts`)
 
-Converges a live board + repo labels toward a resolved spec, terraform-style: **snapshot** live state (GraphQL fields/options, `gh label list`) → **3-bucket diff** (create / update / delete, each op classified safe or destructive) → **plan** (default, dry-run) / **apply** (safe ops only) / **prune** (`--apply --prune --confirm` for destructive removals). Re-apply on a converged board is a no-op (idempotent). Diff logic lives in the pure, unit-tested `Tools/reconcile-core.ts`; the CLI shell only does I/O.
+Converges a live board + repo labels toward a resolved spec, terraform-style: **snapshot** live state (GraphQL fields/options, `gh label list`) → **3-bucket diff** (create / update / delete, each op classified safe or destructive) → **plan** (default, dry-run) / **apply** (safe ops only) / **prune** (`--apply --prune --confirm` for destructive removals). Re-apply on a converged board is a no-op (idempotent). Diff logic lives in the pure, unit-tested `tools/reconcile-core.ts`; the CLI shell only does I/O.
 
 Safety (plan §6): single-select option editing is a **full-list replace** in the API, so the engine always sends the merged union of live ∪ desired options with existing node ids carried forward — never a subset, never id churn. Option **removals** orphan item assignments → destructive, gated behind `--prune --confirm`, preceded by an exact "resets N item assignments" warning and a recovery snapshot. **Renames are never inferred** — `--rename "Field:Old=New"` does an explicit in-place, assignment-preserving rename. Extra live fields are flagged, never auto-deleted. After a board-mode apply (label-sync-only runs write no lockfile), a gitignored **lockfile** (`.agents/atlas/artifacts/<owner>-project-<n>.lock.json`) caches names→IDs + the spec hash for audit; live state stays ground truth.
 
 ```bash
-bun "$SKILL/Tools/Reconcile.ts" --project N --owner OWNER --archetype solo-software   # plan, from the target checkout
-bun "$SKILL/Tools/Reconcile.ts" ... --apply                                          # safe ops
-bun "$SKILL/Tools/Reconcile.ts" --archetype KEY --repo OWNER/REPO                    # label sync only
+bun "$SKILL/tools/Reconcile.ts" --project N --owner OWNER --archetype solo-software   # plan, from the target checkout
+bun "$SKILL/tools/Reconcile.ts" ... --apply                                          # safe ops
+bun "$SKILL/tools/Reconcile.ts" --archetype KEY --repo OWNER/REPO                    # label sync only
 ```
 
-Full bootstrap walk-through: [ProjectSetup.md](references/ProjectSetup.md). Tests: `cd Tools && bun test`.
+Full bootstrap walk-through: [ProjectSetup.md](references/ProjectSetup.md). Tests: `cd tools && bun test`.
 
 ## Feedback Agent (overlay)
 

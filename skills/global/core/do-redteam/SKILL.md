@@ -17,8 +17,8 @@ Attack ideas, strategies, and plans. It can also judge one named option, or deve
 
 | Request | Workflow |
 |---------|----------|
-| Stress-test an existing argument | [ParallelAnalysis](Workflows/ParallelAnalysis.md) |
-| A defined goal whose alternatives still need to be built before a fair choice | [AdversarialValidation](Workflows/AdversarialValidation.md) |
+| Stress-test an existing argument | [ParallelAnalysis](workflows/ParallelAnalysis.md) |
+| A defined goal whose alternatives still need to be built before a fair choice | [AdversarialValidation](workflows/AdversarialValidation.md) |
 | A verdict on one named option | Judge, below |
 
 A code diff goes to `do-adversarial-review`, if installed. Instruction-file bloat goes to `do-bitter-pill`, if installed.
@@ -37,10 +37,10 @@ Done when the verdict is delivered, or when you returned blocked. The caller dec
 
 The deliverable is a steelman a proponent would accept, and the strongest counter-argument that beats that steelman, not a strawman. Each is 8 points, 12-16 words a point, ranked by severity, with a remediation for each real weakness. Volume is not a finding. One core flaw beats a pile of nits.
 
-Before the attack, use `do-first-principles`, if installed, to split the argument and class constraints as hard, soft, or assumption. See [Integration](Integration.md) and [Philosophy](Philosophy.md).
+Before the attack, use `do-first-principles`, if installed, to split the argument and class constraints as hard, soft, or assumption. See [Integration](references/Integration.md) and [Philosophy](references/Philosophy.md).
 
 ## Adversarial validation
 
-Develop independent alternatives to one brief, compare them, and synthesize one coherent approach. The caller adopts it and does the later work. Details: [AdversarialValidation](Workflows/AdversarialValidation.md).
+Develop independent alternatives to one brief, compare them, and synthesize one coherent approach. The caller adopts it and does the later work. Details: [AdversarialValidation](workflows/AdversarialValidation.md).
 
 One named option that only needs a verdict is Judge. Several options that are already concrete skip generation and go straight to compare-and-synthesize. A settled decision stays settled.

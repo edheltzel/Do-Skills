@@ -7,7 +7,13 @@ Operating AI agents - delegation, handoffs, result reports, prompt audits, proje
 Every skill in this group:
 
 ```bash
-npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global/operations -g
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global/operations -g -y
+```
+
+See what is in it first, without installing:
+
+```bash
+npx skills add https://github.com/edheltzel/Do-Skills/tree/master/skills/global/operations --list
 ```
 
 One skill by exact name:

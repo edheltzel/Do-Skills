@@ -1,6 +1,6 @@
 # ProjectSetup — interview-driven board scaffold
 
-Bootstrap a GitHub Projects v2 board from eight explicit answers. The agent conducts the interview with `AskUserQuestion`; `Tools/Scaffold.ts` deterministically maps those answers to an archetype, overlays, visibility, and Priority scheme, then creates or copies a board, links the repository, runs the reconcile engine in plan and safe-apply modes, and prints the API-only residual checklist.
+Bootstrap a GitHub Projects v2 board from eight explicit answers. The agent conducts the interview with `AskUserQuestion`; `tools/Scaffold.ts` deterministically maps those answers to an archetype, overlays, visibility, and Priority scheme, then creates or copies a board, links the repository, runs the reconcile engine in plan and safe-apply modes, and prints the API-only residual checklist.
 
 The command is dry-run by default. Never add `--apply` until the user has reviewed the displayed plan.
 
@@ -65,7 +65,7 @@ Restate the resolved configuration before running the command.
 Run from the target repository checkout, not the installed skill directory. Invoke the tools by absolute path and pass that checkout as `--repo-path`. Reconcile writes `.agents/atlas/artifacts/` under the git root of its working directory; running it inside the installed skill dirties that copy.
 
 ```bash
-bun "$SKILL/Tools/Scaffold.ts" \
+bun "$SKILL/tools/Scaffold.ts" \
   --owner OWNER \
   --repo OWNER/REPO \
   --title "TITLE" \
@@ -104,7 +104,7 @@ The command performs this order:
 3. Copy the supplied golden project or create an empty project.
 4. Set visibility.
 5. Link the target repository.
-6. Run `Tools/Reconcile.ts` in plan mode.
+6. Run `tools/Reconcile.ts` in plan mode.
 7. Run it again with `--apply`, which executes safe field, option, and label changes only.
 8. Install the four feedback-agent files when selected, refusing to overwrite differing files.
 9. Print residual manual steps.
@@ -136,7 +136,7 @@ gh label list --repo OWNER/REPO --limit 200
 Then rerun the exact reconcile command from the scaffold output without `--apply`, from the same checkout. A converged board reports no safe changes. Extra live options are preserved by design. A fresh board's default `Todo` can be renamed assignment-safely only when `Backlog` does not already exist — a rename onto an existing option is rejected:
 
 ```bash
-bun "$SKILL/Tools/Reconcile.ts" --project PROJECT_NUM --owner OWNER \
+bun "$SKILL/tools/Reconcile.ts" --project PROJECT_NUM --owner OWNER \
   --archetype ARCHETYPE --priority PRIORITY \
   --rename "Status:Todo=Backlog" --apply
 ```

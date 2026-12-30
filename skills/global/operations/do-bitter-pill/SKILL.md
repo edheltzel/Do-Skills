@@ -17,8 +17,8 @@ The core test is: **Would a more capable model make this rule unnecessary?** If 
 
 | Workflow | Trigger | File |
 | --- | --- | --- |
-| Audit | full setup, repository, or instruction hierarchy | `Workflows/Audit.md` |
-| QuickCheck | one file or supplied rule block | `Workflows/QuickCheck.md` |
+| Audit | full setup, repository, or instruction hierarchy | `workflows/Audit.md` |
+| QuickCheck | one file or supplied rule block | `workflows/QuickCheck.md` |
 
 ## Instruction discovery
 
