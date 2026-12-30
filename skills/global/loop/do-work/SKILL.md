@@ -53,7 +53,7 @@ installed. Do not invent units. A feedback file with no `## Accepted` list is
 the same: return `status: needs-human` and name `do-git-pr-review-triage`, if
 installed.
 
-When a Muse handoff for the plan exists (`agent-handoff.json` beside `plan.md`, otherwise `<plan name>.agent-handoff.json`), compare its `approvalDigest` with `shasum -a 256 <plan>` before the first edit. When they differ, the plan changed after it was approved: return `status: needs-human` and say so, unless the user already told you to build it as it is.
+When a Muse handoff for the plan exists (`agent-handoff.json` beside `plan.md` or `plan.mdx`; for any other name, the file name without its extension plus `.agent-handoff.json`), compare its `approvalDigest` with `shasum -a 256 <plan>` before the first edit. When they differ, the plan changed after it was approved: return `status: needs-human` and say so, unless the user already told you to build it as it is.
 
 Before editing, read a unit's `Change:`, `Files:`, `Done when:` (plans), and
 `Verify:`. Run units in listed order, one at a time. A unit may touch only its
@@ -158,10 +158,10 @@ Reply with a number, the label, or what you want instead.
 
 Ask with the harness's blocking question tool when it has one, and drop the last line. Otherwise print the block and wait. A pick loads that skill now, in this session.
 
-Review in Muse: load the `do-muse` skill and run its `muse open <absolute path> --json`. It opens the file in the browser, saves comments in the same file, and waits for the user. When the shell limits how long a command runs, add `--timeout <seconds>`. The result is `{events, timedOut, nextSequence}`:
+Review in Muse: load the `do-muse` skill and run its `muse open <absolute path> --json`. It opens the file in the browser, saves comments in the same file, and waits for the user. When the shell limits how long a command runs, add `--timeout <seconds>`. The result is `{events, timedOut, nextSequence}`. One result can hold several events, and they are not sent again, so handle all of them before you wait again. After an approval, stop waiting:
 
 - `timedOut: true`, exit code 1: the user is not finished. Continue with `muse watch <absolute path> --json`, with the same timeout.
-- An event with `type: chat.message`: answer with `muse say <absolute path> --message "<text>"`, then wait again with `muse watch`.
+- An event with `type: chat.message`: answer with `muse say <absolute path> --message "<text>"`. When the result holds no `review.completed` event, wait again with `muse watch`.
 - A `review.completed` event: act on its `outcome`.
   - `approved` or `approved_with_notes`: read the notes, leave the file unchanged, and offer the Next rung. The file changed after approval when `shasum -a 256 <absolute path>` differs from `approvalDigest` in the handoff file. Then ask for approval again.
   - `changes_requested`: handle every item, answer each with `muse reply` or `muse resolve`, run `muse report <absolute path> <sequence> done`, then wait again with `muse watch`.
