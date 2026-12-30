@@ -45,7 +45,7 @@ The file is `docs/plans/YYYY-MM-DD-<topic>-plan.md`, or the directory the projec
 
 In interactive mode, after review passes with no blocker, `do-plan` runs an approval gate:
 
-- **Muse:** when the `do-muse` skill is installed, the skill opens the plan there automatically as an interactive review page. A `needs_revision` review sends the plan back through revision and [doc-review](./doc-review.md) before reopening. Leaving it unapproved drops to the Next menu, which still offers [work](./work.md).
+- **Muse:** when the `do-muse` skill is installed, the skill opens the plan file in your browser. Your comments are saved in the plan itself. Asking for changes sends the plan back through revision and [doc-review](./doc-review.md) before reopening. Leaving it unapproved drops to the Next menu, which still offers [work](./work.md).
 - **Empryo plan mode:** when running inside Empryo (detected by its tools), approval hands the plan to Empryo's `plan` tool, one step per unit. You get Empryo's Implement, Clear & Implement and Revise buttons and a saved `.empryo/plans/plan-*.md` copy. Implement and Clear & Implement build with [work](./work.md) from the plan file, so each unit's check still runs. If the agent cannot load Empryo's `plan` tool, you get the Next menu instead. With Muse installed too, you approve twice: once in Muse, then Implement in Empryo. Outside plan mode, Empryo rejects plans with fewer than 3 files, so the skill asks you to run `/mode plan` first. You can also ask to open Empryo's copy in Muse.
 - **Outside Empryo:** approval (or no Muse) leads to the Next menu with [work](./work.md).
 

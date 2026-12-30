@@ -68,11 +68,13 @@ Not installed: say the review did not run. Do not write `Review complete` yourse
 
 Interactive mode only, after the review finished with no blocker. Caller mode skips this section and Next.
 
-**Muse.** Installed means the `do-muse` skill from https://github.com/edheltzel/Muse is available. Open the plan there without asking: say "Use do-muse to make an interactive visual plan of <absolute plan path> and open its review" (see its `references/interactive-plans.md`). It writes `.agents/visual-plans/<slug>/` and serves its review page. End the turn and wait for the user to finish the review, then read `plan-state.json` in that folder. When `do-muse` is not installed, ask the user in chat to approve the plan or list changes, then treat the answer as `approved` or `needs_revision`.
+**Muse.** Installed means the `do-muse` skill is available ([edheltzel/Muse](https://github.com/edheltzel/Muse)). Open the plan there without asking: load the `do-muse` skill and run its `muse open <absolute path> --json`. It opens the file in the browser, saves comments in the same file, and waits until the user finishes. When the shell limits how long a command runs, add `--timeout <seconds>` and continue with `muse watch <absolute path> --json`. Read `outcome` in the result:
 
-- `needs_revision`: revise the plan from `comments.json`, run Review again, then open it in Muse again.
-- `approved`: continue to Empryo.
-- Any other status: go to Next.
+- `approved` or `approved_with_notes`: read the notes, leave the file unchanged, and continue to Empryo.
+- `changes_requested`: handle every item, answer each with `muse reply` or `muse resolve`, run Review again, run `muse report <absolute path> <sequence> done`, then wait again with `muse watch`.
+- No `outcome`: the user finished without approving. Go to Next.
+
+Approval covers the exact text of the file, so build from it as it is. It also writes `agent-handoff.json` and `agent-handoff.md` next to the plan. Do not commit them.
 
 Not installed: continue to Empryo.
 

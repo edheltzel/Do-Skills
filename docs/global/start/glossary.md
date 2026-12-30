@@ -39,7 +39,7 @@ The step where you review a plan before any code is written. You approve it, or 
 
 ## Muse
 
-An optional skill, `do-muse` ([edheltzel/Muse](https://github.com/edheltzel/Muse)), that turns a plan or requirements doc into an interactive review page. You comment, request revision, or approve it there. Skills offer it when it is installed.
+An optional skill, `do-muse` ([edheltzel/Muse](https://github.com/edheltzel/Muse)), that opens a plan or requirements doc in the browser. You comment, ask for changes, or approve it there, and the comments are saved in the file. Install it with `gap add -g edheltzel/Muse`; it needs Bun. Skills offer it when it is installed.
 
 ## Empryo
 

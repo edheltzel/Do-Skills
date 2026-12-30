@@ -149,11 +149,17 @@ Next: `do-commit` - local commit of the verified change, passing the plan or fee
 Other moves:
 1. `do-commit cpp` - commit, push, and open a PR when the change should leave the machine.
 2. `do-behavioral-testing` - the change lacks tests, if installed.
-3. Review in Muse - annotate or approve the plan or feedback file first. (Only when that artifact is a file and Muse is installed.)
+3. Review in Muse - annotate or approve the plan or feedback file first. (Only when that artifact is a file and the `do-muse` skill is installed.)
 4. Stop - the change is already in the checkout.
 
 Reply with a number, the label, or what you want instead.
 
 Ask with the harness's blocking question tool when it has one, and drop the last line. Otherwise print the block and wait. A pick loads that skill now, in this session.
 
-Review in Muse: when the `do-muse` skill is installed, ask it the portable way: "Use do-muse to make an interactive visual plan of <path> and open its review" (see its `references/interactive-plans.md`). It writes `.agents/visual-plans/<slug>/` and serves a review page. End the turn and wait for the user to finish the review, then read `plan-state.json` in that folder. `approved`: offer the Next rung. `needs_revision`: revise `<path>` from `comments.json`, then offer review again. Any other status: show the block again. When `do-muse` is not installed, skip this and ask the user in chat to approve or list changes.
+Review in Muse: load the `do-muse` skill and run its `muse open <absolute path> --json`. It opens the file in the browser, saves comments in the same file, and waits until the user finishes. When the shell limits how long a command runs, add `--timeout <seconds>` and continue with `muse watch <absolute path> --json`. Read `outcome` in the result:
+
+- `approved` or `approved_with_notes`: read the notes, leave the file unchanged, and offer the Next rung.
+- `changes_requested`: handle every item, answer each with `muse reply` or `muse resolve`, run `muse report <absolute path> <sequence> done`, then wait again with `muse watch`.
+- No `outcome`: the user finished without approving. Show the block again.
+
+Approval writes `agent-handoff.json` and `agent-handoff.md` next to the file. Do not commit them.
