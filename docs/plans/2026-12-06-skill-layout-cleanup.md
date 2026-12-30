@@ -161,5 +161,6 @@ Phase 6 had already landed in `df371e4`. The rest follows the defaults, with the
 - Phase 1: `kit/` in `anatomy` and `template/` in `do-new-mac-app` keep their upstream names, because their scripts and update steps depend on them. CONTRIBUTING.md records the exception.
 - Phase 2: `do-pr-description/template.md`, added after the plan, moved into `references/` too.
 - Phase 4: `do-gtm` and `do-perf` also got the upstream MIT license they lacked. `do-astro` has a SOURCE.md but no license text, because its upstream repository has none.
-- Phase 5: 13 guides linked, 4 deleted (`review-tui`, `react-flow-implementation`, `react-router-v7`, `shadcn-ui`).
+- Phase 5: 14 guides linked, 3 deleted (`review-tui`, `react-flow-implementation`, `shadcn-ui`).
+- Phase 7: the docs say to run a group's install command again for new skills, not `--discover`, which scans the whole repository.
 - Phase 8: `npx skills use <local folder>@<name>` does not work, so CONTRIBUTING.md uses `--skill <name>`.

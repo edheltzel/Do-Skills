@@ -55,7 +55,7 @@ To install for specific agents, add `-a claude-code` or `-a claude-code -a pi`.
 
 `-y` skips the questions. Add `--list` instead to see what a group holds without installing it.
 
-Update everything global: `npx skills update -g -y`. Add `--discover` to also get skills added since you installed. Remove one: `npx skills remove <skill>`, with `-g` if it is global.
+Update everything global: `npx skills update -g -y`. To get skills added to a group since then, run its install command again. Remove one: `npx skills remove <skill>`, with `-g` if it is global.
 
 If you use the same skills on several machines, include them in your [GAP](./docs/global/start/glossary.md#gap) distro.
 Pick skills by name with `gap add` using the names in [`gap-utility.toml`](./gap-utility.toml).

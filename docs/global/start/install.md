@@ -126,11 +126,7 @@ npx skills update -g -y
 
 That updates every global skill. Leave out `-g` inside a project to update that project's skills, or name one skill: `npx skills update do-ducky`.
 
-New skills added to a group later are not installed by a plain update. Add `--discover` to get them:
-
-```bash
-npx skills update -g -y --discover
-```
+An update does not install skills that were added to a group later. To get those, run the group's install command again. `--discover` also finds new skills, but it looks at the whole collection, not only the groups you chose.
 
 ## Remove
 

@@ -24,6 +24,9 @@ git diff --name-only $(git merge-base HEAD main)..HEAD | grep -E '\.(tsx?|jsx?|m
 # surface is delegated to the review-remix-v2 skill in Step 4.
 grep -E '"@remix-run/(react|node|cloudflare|deno|serve)"' package.json | head -3
 
+# Detect React Router v7, including framework mode
+grep -E '"(react-router|react-router-dom|@react-router/dev)": *"[^0-9]*7' package.json | head -3
+
 # Detect React Flow
 grep -r "@xyflow/react\|ReactFlow\|useNodesState" --include="*.tsx" -l | head -3
 
@@ -66,6 +69,7 @@ Read each applicable skill below (open its `SKILL.md`) so its guidance is in con
 
 | Condition | Skill |
 |-----------|-------|
+| React Router v7 detected | [react-router-v7](references/react-router-v7/SKILL.md), for framework mode, generated route types and the three router modes |
 | @xyflow/react detected | [react-flow-code-review](references/react-flow-code-review/SKILL.md); look up API details in [react-flow](references/react-flow/SKILL.md) |
 | @xyflow/react detected, and the diff adds sub-flows, drag and drop, undo, or custom connection lines | [react-flow-advanced](references/react-flow-advanced/SKILL.md) |
 | @xyflow/react detected, and the diff changes how flow state is stored or synced | [react-flow-architecture](references/react-flow-architecture/SKILL.md) |
@@ -207,7 +211,7 @@ Advance in order; do not skip a **pass condition** by restating it informally.
 
 1. **Scope recorded** — **Pass when:** You have the output of the Step 1 command (or an explicit substitute path list) naming what is in scope for this review.
 2. **Protocol + branch skills loaded** — **Pass when:** [review-verification-protocol](references/review-verification-protocol.md) and [shadcn-code-review](references/shadcn-code-review/SKILL.md) are loaded, **and** either (a) Step 2 found Remix v2 and [review-remix-v2](references/review-remix-v2/SKILL.md) is loaded (without [react-router-code-review](references/react-router-code-review/SKILL.md)), or (b) Step 2 found no Remix v2 and [react-router-code-review](references/react-router-code-review/SKILL.md) is loaded — before first severity judgment.
-3. **Conditional skills** — **Pass when:** For each Step 2 detection row (Remix v2, @xyflow/react, dagre, AI Elements, Zustand, Tailwind v4, test files), you either loaded the listed skill or recorded that detection was negative (which command returned no matches).
+3. **Conditional skills** — **Pass when:** For each Step 2 detection row (Remix v2, React Router v7, @xyflow/react, dagre, AI Elements, Zustand, Tailwind v4, test files), you either loaded the listed skill or recorded that detection was negative (which command returned no matches).
 4. **Critical/Major evidence** — **Pass when:** Each such finding cites `FILE:LINE` that exists in the tree and meets the Step 6 pass rule for that finding type.
 5. **Single output** — **Pass when:** The Issues section uses one continuous numbering sequence and this deliverable satisfies Step 7 single-pass completeness (no withheld issue types or rounds).
 

@@ -106,8 +106,7 @@ Load each applicable skill below (read its `SKILL.md`).
 | App Intents detected | [app-intents-code-review](references/app-intents-code-review/SKILL.md) |
 | HealthKit detected | [healthkit-code-review](references/healthkit-code-review/SKILL.md) |
 | WatchKit detected | [watchos-code-review](references/watchos-code-review/SKILL.md) |
-| Animation code detected | [ios-animation-code-review](references/ios-animation-code-review/SKILL.md); look up API details in [ios-animation-implementation](references/ios-animation-implementation/SKILL.md) |
-| The diff includes an animation spec or design doc | [ios-animation-design](references/ios-animation-design/SKILL.md) |
+| Animation code detected | [ios-animation-code-review](references/ios-animation-code-review/SKILL.md); look up API details in [ios-animation-implementation](references/ios-animation-implementation/SKILL.md). When the project has a written animation spec, or the timing and easing need judging, also [ios-animation-design](references/ios-animation-design/SKILL.md) |
 
 ## Step 6: Review
 

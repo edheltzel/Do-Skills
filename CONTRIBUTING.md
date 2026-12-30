@@ -72,7 +72,7 @@ description: A clear description of what this skill does and when to use it
 After a change merges, use the tool that installed the skill:
 
 - GAP: `gap update do-skills`, then `gap sync`. If `gap status` shows drift, run `/do-skill-drift`. Do not use `gap pin`.
-- Skills CLI: `npx skills update -g -y`. Add `--discover` for skills added to a group since then.
+- Skills CLI: `npx skills update -g -y`. For skills added to a group since then, run the group's install command again. `--discover` looks at the whole repository, not one group.
 
 ### Rename a skill
 
